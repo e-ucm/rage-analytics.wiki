@@ -1,7 +1,7 @@
 Welcome to the rage-analytics wiki!
 
 Rage-analytics describes an architecture designed to allow applications to easily manage the authorization and authentication process for their users. The design aims to solve the user management problem between different applications, centralizing in a single point the signup process. 
-A project ( [A2](https://github.com/e-ucm/a2) ) holds the authorization & authentication functionality as well as the users and applications management (registration, login, password recovery, etc.). Applications have to tell the main project ( [A2](https://github.com/e-ucm/a2) ) what roles and resources need authorization. 
+A project ([A2](https://github.com/e-ucm/a2)) holds the authorization & authentication functionality as well as the users and applications management (registration, login, password recovery, etc.). Applications have to tell the main project ([A2](https://github.com/e-ucm/a2)) what roles and resources need authorization. 
 After an application (e.g. [analytics-backend](https://github.com/e-ucm/rage-analytics-backend)) is connected with the main project, all the requests directed to the application (e.g. from different clients) should pass through the main project ([A2](https://github.com/e-ucm/a2)) first, who decides if the request is correctly authenticated and has the proper authorization before forwarding it to the application.
 
 Check out the [[Quickstart]] guide.
