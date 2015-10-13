@@ -8,6 +8,8 @@ If everything went successfully, you should have the docker containers up and ru
 
 Check out the Signup page of the frontend (default route `http://localhost:3350/signup`) and create one account for a developer, teacher and student.
 
+![1](https://cloud.githubusercontent.com/assets/5657407/10457685/a872f218-71c7-11e5-911c-8b5979d12a0a.png)
+
 To better understand the following steps we must explain each of the following roles:
 
 1. The developer creates the games and knows how the game is programmed underneath. He knows how the xAPI statements are sent to the collector, what realtime data is being processed and where the game is located - the server that provides the HTML5 game files. He must configure the game with the `tracking code` provided when a new game is created, setting up the correct game host-link and creating an `analysis model` for the realtime dashboard.
