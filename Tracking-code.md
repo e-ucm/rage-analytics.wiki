@@ -1,5 +1,7 @@
 The tracking code is provided when the developer creates a new game and is used to link a player with a given game model. We use the tracking code to know which data is stored in what collection. 
 
+![12](https://cloud.githubusercontent.com/assets/5657407/10457712/b7fc4662-71c7-11e5-8f9c-de91b5189f0c.png)
+
 To be able to correctly send data to the collector endpoint you must follow these steps:
 
 1. Issue a `GET localhost:3000/api/proxy/gleaner/start/:trackingCode` with the provided tracking code. Receive in the response the authorization token (`authToken`) needed to identify the following requests.
