@@ -1,6 +1,7 @@
 The tracking code is provided when the developer creates a new game and is used to link a player with a given game model. We use the tracking code to know which data is stored in what collection. 
 
 To be able to correctly send data to the collector endpoint you must follow these steps:
+
 1. Issue a `GET localhost:3000/api/proxy/gleaner/start/:trackingCode` with the provided tracking code. Receive in the response the authorization token (`authToken`) needed to identify the following requests.
 2. Issue as many `POST localhost:3000/api/proxy/gleaner/track` with an authorization header (`<Authorization:authToken>`) and your tracking data inside the body of the request following the [xAPI statement JSON format] (https://github.com/adlnet/xAPI-Spec/blob/master/xAPI.md#statement).
 
