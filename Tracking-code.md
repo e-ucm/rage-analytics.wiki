@@ -17,3 +17,5 @@ In the game [LostInSpace](https://github.com/e-ucm/lostinspace) the `collectorHo
 
 and the `trackingCode` provided when creating a new game.
 
+![image](https://cloud.githubusercontent.com/assets/5658058/10462334/76d8a092-71de-11e5-8b57-5f011d0d578e.png)
+
