@@ -8,7 +8,7 @@ If everything went successfully, you should have the docker containers up and ru
 
 Check out the Signup page of the frontend (default route `http://localhost:3350/signup`) and create one account for a developer, teacher and student.
 
-![8](https://cloud.githubusercontent.com/assets/5657407/10457704/b2d4b85e-71c7-11e5-8a3e-b1fc838a380b.png)
+![9](https://cloud.githubusercontent.com/assets/5657407/10457705/b3f25f48-71c7-11e5-89ac-0e97ed3c077b.png)
 
 To better understand the following steps we must explain each of the following roles:
 
@@ -19,6 +19,9 @@ To better understand the following steps we must explain each of the following r
 #### Developer steps ####
 
 1. Create a game and make it public.
+
+![image](https://cloud.githubusercontent.com/assets/5658058/10462405/d14eac9c-71de-11e5-8917-fbf2d33d75e5.png)
+
 2. Set up the provided [[Tracking code]], the game link and `collectorHost` values.
 3. Define a [[Realtime analysis model]]
 
