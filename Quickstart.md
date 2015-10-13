@@ -4,3 +4,12 @@ If everything went successfully, you should have the docker containers up and ru
 
 ![image](https://cloud.githubusercontent.com/assets/5658058/10453565/7c62f818-71ad-11e5-9b2c-bdd6fddf7aae.png)
 
+### Trying the analytics platform ###
+
+Check out the Signup page of the frontend (default route `http://localhost:3350/signup`) and create one account for a developer, teacher and student.
+
+To better understand the following stepts we must explain each of the following roles:
+
+1. The developer creates the games and knows how the game is programmed underneath. He knows how the xAPI statements are sent to the collector, what realtime data is being processed and where the game is located - the server that provides the HTML5 game files. He must configure the game with the `tracking code` provided when a new game is created, setting up the correct game host-link and creating an `analysis model` for the realtime dashboard.
+2. The professor creates/starts/closes classes for a specific game and manages the players that can join that class in order to see their data in real time.
+3. The student plays the game and gets tracked.
