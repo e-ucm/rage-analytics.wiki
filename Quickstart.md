@@ -63,6 +63,9 @@ You can add new roles or edit the permissions of the current.
 
 ![rolesview](https://cloud.githubusercontent.com/assets/5657407/10539400/a09d39d8-73ff-11e5-8213-3cdbf8851372.png)
 
+Each role has resources, the resource is the path that the user with the role can use. 
+Each resource has permissions, the permission specifics what kind of petition with the resource the user can do : POST, PUT, DELETE, GET or * (all)
+
 ### Applications tab
 
 You can add and edit the applications that use the [A2](https://github.com/e-ucm/a2) module.
