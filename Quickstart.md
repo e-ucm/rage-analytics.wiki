@@ -42,4 +42,4 @@ Roles are defined as follows:
 
 ### Other info ###
 
-If you want know how to manage users, roles and applications by the A2 interface see [[A2 Admin view]]
+If you want know how to manage users, roles and applications by the A2 interface you can see the [[A2 Admin view]]
