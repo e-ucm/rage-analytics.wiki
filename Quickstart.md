@@ -4,7 +4,7 @@ If you run into problems, the delays in the [launch script](https://github.com/e
 
 Once all docker containers are up and running correctly, you should have something similar to the following architecture:
 
-![docker containers and dependencies in rage-analytics](https://cloud.githubusercontent.com/assets/5658058/10542929/d728a610-741b-11e5-9275-0c8409674e8a.jpg)
+![docker containers and dependencies in rage-analytics](https://cloud.githubusercontent.com/assets/2271676/10543524/d4dd656e-741e-11e5-87b0-9018a9b251e2.png)
 
 ### Trying the analytics platform ###
 
