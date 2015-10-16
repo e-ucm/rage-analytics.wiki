@@ -37,37 +37,37 @@ To better understand the following steps we must explain each of the following r
 
 #### Student steps ####
 
-1. Play the game available when you log in (if you want play in a class and it doesn't allow the anonymous users).
+1. Play the game, available when you log in.
 
 
 ### The administration frontend ###
 
-The [A2](https://github.com/e-ucm/a2) project has a administration view for manage the users, roles and the applications (for admin role).
+The [A2](https://github.com/e-ucm/a2) project has a administration view to manage the users, roles and the applications. The `admin` role is required to use this frontend.
 
 ![a2manage](https://cloud.githubusercontent.com/assets/5657407/10539189/282d4458-73fe-11e5-9232-4ccc2377a90f.png)
 
-### Users tab
+#### Users tab ####
 
-In the user tab you can change the roles and the info of each user.
+In the users tab you can change the roles and other user information.
 
 ![userstab](https://cloud.githubusercontent.com/assets/5657407/10539331/257dfb5c-73ff-11e5-9bac-aeec8227f0df.png)
 
-### Roles tab
+#### Roles tab ####
 
-You can add new roles or edit the permissions of the current.
+The roles and permissions can be changed from here.
 
 ![rolesview](https://cloud.githubusercontent.com/assets/5657407/10539400/a09d39d8-73ff-11e5-8213-3cdbf8851372.png)
 
-Each role has resources, the resource is the path that the user with the role can use. 
-Each resource has permissions, the permission specifics what kind of petition with the resource the user can do : POST, PUT, DELETE, GET or * (all)
+Each role has resources, the resource is the path that the user with the role can access. 
+Each resource has permissions, the permission specifies what kind of request the user can do at a given resource: POST, PUT, DELETE, GET or * (all)
 
-### Applications tab
+#### Applications tab ####
 
 You can add and edit the applications that use the [A2](https://github.com/e-ucm/a2) module.
 
 ![applicationsview](https://cloud.githubusercontent.com/assets/5657407/10539399/a09ce780-73ff-11e5-947e-8a5758593148.png)
 
-For add a new application the admin has two options, the first is add the application by script, whrite it clicking in the "Raw" button, of using textfields and boxes with the "Wizard" button.
+To add a new application the admin has two options, (1) add the application from a script, whrite it clicking in the "Raw" button, of using textfields and boxes with the "Wizard" button.
 
 Each application has various fields:
 * name
