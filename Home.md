@@ -17,5 +17,5 @@ The ([A2](https://github.com/e-ucm/a2)) project holds the authorization & authen
 
 After, an application (in our case the [analytics-backend](https://github.com/e-ucm/rage-analytics-backend)) is connected with the main project, all the requests directed to the application (e.g. from different clients) should pass through the ([A2](https://github.com/e-ucm/a2)) first, who decides if the request is correctly authenticated and has the proper authorization before forwarding it to the application.
 
-Check out the [[Quickstart]] guide!.
+Check out the [[Quickstart]] guide!
 
