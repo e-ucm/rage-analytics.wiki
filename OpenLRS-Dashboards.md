@@ -1,0 +1,1 @@
+![openlrsdashboard](https://cloud.githubusercontent.com/assets/5657407/10545179/adab365c-7427-11e5-8e7e-d9029dd63066.png)
