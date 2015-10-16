@@ -47,4 +47,6 @@ To better understand the following steps we must explain each of the following r
 
 ### The administration frontend ###
 
-The [A2](https://github.com/e-ucm/a2) project has a administration view for manage the users, roles and the applications.
+The [A2](https://github.com/e-ucm/a2) project has a administration view for manage the users, roles and the applications (for admin role).
+
+![a2manage](https://cloud.githubusercontent.com/assets/5657407/10539189/282d4458-73fe-11e5-9232-4ccc2377a90f.png)
