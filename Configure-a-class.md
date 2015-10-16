@@ -6,4 +6,6 @@ With the anonymous checkbox you decided if all player can belong to the class or
 
 ![image](https://cloud.githubusercontent.com/assets/5658058/10537303/2708b2f4-73f1-11e5-947b-9bd98762db15.png)
 
-For specefic who belong to the class, the teacher can add the username of the player (the player have to have account in the [rage-analytics-tracker](https://github.com/e-ucm/rage-analytics-tracker)
+For specefic who belong to the class, the teacher can add the username of the player (the player have to have account in the [rage-analytics-tracker](https://github.com/e-ucm/rage-analytics-tracker)).
+
+![addstudent](https://cloud.githubusercontent.com/assets/5657407/10538021/fc524fb6-73f5-11e5-9948-a1da9a78663c.png)
