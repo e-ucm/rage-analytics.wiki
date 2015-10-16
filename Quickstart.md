@@ -18,9 +18,7 @@ To better understand the following steps we must explain each of the following r
 
 #### Developer steps ####
 
-1. Create a game and make it public.
-
-![image](https://cloud.githubusercontent.com/assets/5658058/10462405/d14eac9c-71de-11e5-8917-fbf2d33d75e5.png)
+1. Create a game and make it public. ![image](https://cloud.githubusercontent.com/assets/5658058/10462405/d14eac9c-71de-11e5-8917-fbf2d33d75e5.png)
 
 2. Set up the provided [[Tracking code]], the game link and `collectorHost` values.
 
@@ -31,9 +29,7 @@ To better understand the following steps we must explain each of the following r
 
 #### Teacher steps ####
 
-1. Create a class for a game.
-
-![image](https://cloud.githubusercontent.com/assets/5658058/10537265/d825ba24-73f0-11e5-918f-3daf47a119aa.png) 
+1. Create a class for a game. ![image](https://cloud.githubusercontent.com/assets/5658058/10537265/d825ba24-73f0-11e5-918f-3daf47a119aa.png) 
 
 2. [[Set up a class]].
 
