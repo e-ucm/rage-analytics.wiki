@@ -8,6 +8,10 @@ The dashboards display information about the state of a learning class initiated
 
 ![image](https://cloud.githubusercontent.com/assets/5658058/10538086/5f4aa28a-73f6-11e5-894b-a2528a8a0886.png)
 
-The `PLAYERS` tab shows information (progress, score, warnings and alerts) about each player in particular.
+The `PLAYERS` tab shows information (progress, score, warnings and alerts) about each student in particular.
 
 ![image](https://cloud.githubusercontent.com/assets/5658058/10538714/bf725f1e-73fa-11e5-9dfc-db51d267886e.png)
+
+By clicking on a student we can see more details about its current gameplay state.
+
+![image](https://cloud.githubusercontent.com/assets/5658058/10538794/4f0655f4-73fb-11e5-8a7d-18a4da364b36.png)
