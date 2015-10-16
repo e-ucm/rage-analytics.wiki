@@ -59,7 +59,7 @@ The roles and permissions can be changed from here.
 ![rolesview](https://cloud.githubusercontent.com/assets/5657407/10539400/a09d39d8-73ff-11e5-8213-3cdbf8851372.png)
 
 Each role has resources, the resource is the path that the user with the role can access. 
-Each resource has permissions, the permission specifies what kind of request the user can do at a given resource: POST, PUT, DELETE, GET or * (all)
+Each resource has permissions, the permission specifies what kind of request the user can do at a given resource: POST, PUT, DELETE, GET or * (all). More info. can be found [here](https://github.com/e-ucm/a2/wiki/Roles).
 
 #### Applications tab ####
 
@@ -79,3 +79,5 @@ The registered applications has the following fields:
 * Permissions, the resource permissions.
 * Routes allowing unidentified requests, routes accessible without authentication. This can be a useful feature for applications that want to receive requests to some routes by not authenticated users.
 * Auto-roles, an array of roles that can be used to Sign Up the users.
+
+More info. about the applications can be found [here](https://github.com/e-ucm/a2/wiki/Applications).
