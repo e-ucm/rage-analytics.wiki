@@ -24,8 +24,6 @@ To better understand the following steps we must explain each of the following r
 
 2. Set up the provided [[Tracking code]], the game link and `collectorHost` values.
 
-![trackcode](https://cloud.githubusercontent.com/assets/5657407/10537391/c33a8026-73f1-11e5-81ca-92f616906b73.png)
-
 3. Define a [[Realtime analysis model]]
 
 #### Teacher steps ####
