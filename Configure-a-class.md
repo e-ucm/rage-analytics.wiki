@@ -9,3 +9,6 @@ With the anonymous checkbox you decided if all player can belong to the class or
 For specefic who belong to the class, the teacher can add the username of the player (the player have to have account in the [rage-analytics-frontend](https://github.com/e-ucm/rage-analytics-frontend)).
 
 ![addstudent](https://cloud.githubusercontent.com/assets/5657407/10538021/fc524fb6-73f5-11e5-9948-a1da9a78663c.png)
+
+The teacher, also can add a class from [CSV](https://en.wikipedia.org/wiki/Comma-separated_values) file.
+We are working to allow several formats of file and separator characters, for now the file have to be a list of usernames separated by commas.
