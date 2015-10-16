@@ -4,4 +4,7 @@ The realtime dashboards are visualizations created as a result of aplying a defi
 
 A class can be seen as a set of students playing the game during a period of time. A class can be started and stopped by the teacher. When the teacher starts the class the [rage-analytics-realtime module](https://github.com/e-ucm/rage-analytics-realtime) starts processing the xAPI statements sent from the students in order to create the data needed for the realtime dashboards.
 
-The dashboards display information about the state of a learning class initiated by a teacher.
+The dashboards display information about the state of a learning class initiated by a teacher. The average score and class progress is displayed in the main tab (`ALL`). The progress is displayed as a percentage and the score is a grade ranging from A (highest score) to F (lowest grade). A small summary about the `Warnings` and `Alerts` of the class can be seen here.
+
+![image](https://cloud.githubusercontent.com/assets/5658058/10538086/5f4aa28a-73f6-11e5-894b-a2528a8a0886.png)
+
