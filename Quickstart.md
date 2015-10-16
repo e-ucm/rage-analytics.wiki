@@ -32,7 +32,7 @@ To better understand the following steps we must explain each of the following r
 
 ![image](https://cloud.githubusercontent.com/assets/5658058/10537265/d825ba24-73f0-11e5-918f-3daf47a119aa.png) 
 
-2. Enable anonymous players.
+2. [[Configure a class]].
 
 ![image](https://cloud.githubusercontent.com/assets/5658058/10537303/2708b2f4-73f1-11e5-947b-9bd98762db15.png)
 
