@@ -12,3 +12,5 @@ For specefic who belong to the class, the teacher can add the username of the pl
 
 The teacher, also can add a class from [CSV](https://en.wikipedia.org/wiki/Comma-separated_values) file.
 We are working to allow several formats of file and separator characters, for now the file have to be a list of usernames separated by commas.
+
+![fileclass](https://cloud.githubusercontent.com/assets/5657407/10538213/4af549f6-73f7-11e5-804c-90de92264d22.png)
