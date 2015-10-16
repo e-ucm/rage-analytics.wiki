@@ -8,3 +8,6 @@ The dashboards display information about the state of a learning class initiated
 
 ![image](https://cloud.githubusercontent.com/assets/5658058/10538086/5f4aa28a-73f6-11e5-894b-a2528a8a0886.png)
 
+The `PLAYERS` tab shows information (progress, score, warnings and alerts) about each player in particular.
+
+![image](https://cloud.githubusercontent.com/assets/5658058/10538714/bf725f1e-73fa-11e5-9dfc-db51d267886e.png)
