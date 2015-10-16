@@ -32,9 +32,12 @@ To better understand the following steps we must explain each of the following r
 
 1. Create a class for a game.
 
-![image](https://cloud.githubusercontent.com/assets/5658058/10537265/d825ba24-73f0-11e5-918f-3daf47a119aa.png) and 
+![image](https://cloud.githubusercontent.com/assets/5658058/10537265/d825ba24-73f0-11e5-918f-3daf47a119aa.png) 
 
 2. Enable anonymous players.
+
+![image](https://cloud.githubusercontent.com/assets/5658058/10537303/2708b2f4-73f1-11e5-947b-9bd98762db15.png)
+
 3. Wait for the students to play the game in order to see the real-time dashboards.
 
 #### Student steps ####
