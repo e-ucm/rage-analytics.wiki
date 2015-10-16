@@ -27,8 +27,12 @@ To better understand the following steps we must explain each of the following r
 
 #### Teacher steps ####
 
-1. Create a class for a game and enable anonymous players.
-2. Wait for the students to play the game in order to see the real-time dashboards.
+1. Create a class for a game.
+
+![image](https://cloud.githubusercontent.com/assets/5658058/10537265/d825ba24-73f0-11e5-918f-3daf47a119aa.png) and 
+
+2. Enable anonymous players.
+3. Wait for the students to play the game in order to see the real-time dashboards.
 
 #### Student steps ####
 
