@@ -70,3 +70,13 @@ Each resource has permissions, the permission specifics what kind of petition wi
 You can add and edit the applications that use the [A2](https://github.com/e-ucm/a2) module.
 
 ![applicationsview](https://cloud.githubusercontent.com/assets/5657407/10539399/a09ce780-73ff-11e5-947e-8a5758593148.png)
+
+For add a new application the admin has two options, the first is add the application by script, whrite it clicking in the "Raw" button, of using textfields and boxes with the "Wizard" button.
+
+Each application has various fields:
+* name
+* prefix
+* host
+* roles
+* anonymous
+* autoroles
