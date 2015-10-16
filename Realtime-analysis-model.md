@@ -31,9 +31,15 @@ An example of a realtime analysis model can be seen here:
 
 ![image](https://cloud.githubusercontent.com/assets/5658058/10462894/7c3b3a56-71e1-11e5-9789-ef352a36162d.png)
 
-We're configuring the following information:
+The realtime analysis model can only be defined by a `developer` since only he knows what variables and xAPI statements are sent from the game.
+
+To define a realtime analysis model we must configure the following information:
 
 1. `Alias` is the name a given player will receive.
 2. `Score` how the player's score is computed. A good practice is to track a variable called `score` so that you can easily set up this value like this `this.var.score`.
 3. `Max Score` is the maximum achievable score (used to compute a score percentage).
 4. `Progress` How the progress of the player is computed (should be a float value between 0 and 1).
+
+Now that we've configured the basic information we can start defining as many warning and alerts as we want.
+
+5. A `Warning` is a message displayed when a condition is satisfied. It is considered to be less urgent than an alert and might not require inmediate action from the teacher. E.g. you can have an `inactivity` variable (measured in seconds) tracked from the game and display the message `This user might be inactive` when the condition `this.var.inactivity > 60` is satisfied.
