@@ -1,6 +1,6 @@
-Welcome to the rage-analytics wiki!
+# RAGE Analytics environment
 
-Rage-analytics describes an architecture designed to allow applications to easily manage the authorization and authentication process for their users. The design aims to solve the user management problem between different applications, centralizing in a single point the signup process. 
+This architecture is designed to allow applications to easily manage the authorization and authentication process for their users. The design aims to solve the user management problem between different applications, centralizing in a single point the signup process. 
 
 Rage-analytics is composed by several modules:
 
