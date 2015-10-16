@@ -55,7 +55,7 @@ The [A2](https://github.com/e-ucm/a2) project has a administration view for mana
 
 In the user tab you can change the roles and the info of each user.
 
-![3](https://cloud.githubusercontent.com/assets/5657407/10457695/ac6a5942-71c7-11e5-928b-579d973d8816.png)
+![userstab](https://cloud.githubusercontent.com/assets/5657407/10539331/257dfb5c-73ff-11e5-9bac-aeec8227f0df.png)
 
 ### Roles tab
 
