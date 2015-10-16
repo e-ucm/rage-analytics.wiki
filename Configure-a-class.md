@@ -1,0 +1,1 @@
+![configureclass](https://cloud.githubusercontent.com/assets/5657407/10537605/42d267e4-73f3-11e5-83a2-2a1ea69b6d87.png)
