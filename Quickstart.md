@@ -40,3 +40,6 @@ Roles are defined as follows:
 
 1. Play the game, available when you log in.
 
+### Other info ###
+
+If you want know how to manage users, roles and applications by the A2 interface see [[A2 Admin view]]
