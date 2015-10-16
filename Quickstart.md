@@ -1,20 +1,22 @@
-Start by following the steps described in the [README.md](https://github.com/e-ucm/rage-analytics/blob/master/README.md) file.
+Start by following the steps described in the [readme](https://github.com/e-ucm/rage-analytics/blob/master/README.md) file; this will get docker and docker-compose installed, download the required docker containers, and attempt to launch them. 
 
-If everything went successfully, you should have the docker containers up and running correctly with the following architecture.
+If you run into problems, the delays in the [launch script](https://github.com/e-ucm/rage-analytics/blob/master/launch-all.sh#L83) are probably too low for your system. You can download and edit this file to increase them, and bring all containers down and relaunch them by running the updated script; or you can relaunch failed containers manually; use `docker-compose up <service-names>`. Beware: if you relaunch a container `A` that is being linked from another running container `B`, the link will be broken, and will only be restored if you stop and relaunch `B`.
+
+Once all docker containers are up and running correctly, you should have something similar to the following architecture:
 
 ![image](https://cloud.githubusercontent.com/assets/5658058/10453565/7c62f818-71ad-11e5-9b2c-bdd6fddf7aae.png)
 
 ### Trying the analytics platform ###
 
-Check out the Signup page of the frontend (default route `http://localhost:3350/signup`) and create one account for a developer, teacher and student.
+Check out the Signup page of the Frontend (default route `http://localhost:3350/signup`) and create one account for a developer, a teacher and a student (you can select what type of account to create by choosing the correct icon on top of the "create my account" button).
 
 ![9](https://cloud.githubusercontent.com/assets/5657407/10457705/b3f25f48-71c7-11e5-89ac-0e97ed3c077b.png)
 
-To better understand the following steps we must explain each of the following roles:
+Roles are defined as follows:
 
-1. The developer creates the games and knows how the game is programmed underneath. He knows how the xAPI statements are sent to the collector, what realtime data is being processed and where the game is located - the server that provides the HTML5 game files. He must configure the game with the `tracking code` provided when a new game is created, setting up the correct game host-link and creating an `analysis model` for the realtime dashboard.
-2. The teacher creates/starts/closes classes for a specific game and manages the players that can join that class in order to see their data in real time.
-3. The student plays the game and gets tracked.
+1. A **developer** creates the games and knows how the game is programmed underneath. He sends xAPI statements to the collector (using the [tracker library](https://github.com/e-ucm/rage-analytics-tracker) to simplify and automate the process), what real-time data is being processed, and can configure the game with the `tracking code` provided when a new game is created, setting up the correct game host-link and creating an `analysis model` for the real-time dashboard.
+2. A **teacher** creates, starts and closes _classes_ (which group game-play sessions for a particular version of the game, a particular set of student players, and during a limited time-period) for a game and manages the players that can join that class in order to see their data in real time.
+3. A **student** plays the game and gets tracked.
 
 #### Developer steps ####
 
@@ -25,7 +27,6 @@ To better understand the following steps we must explain each of the following r
 3. Define a [[Realtime analysis model]]
 
 4. [[Add a game link]] where the students can play the game (this link will appear in the students view)
-
 
 #### Teacher steps ####
 
@@ -39,10 +40,9 @@ To better understand the following steps we must explain each of the following r
 
 1. Play the game, available when you log in.
 
-
 ### The administration frontend ###
 
-The [A2](https://github.com/e-ucm/a2) project has a administration view to manage the users, roles and the applications. The `admin` role is required to use this frontend.
+The [A2](https://github.com/e-ucm/a2) project has a administration view to manage the users, roles and the applications. The user that logs into a2 must have the `admin` role in order to access these options. In the default installation, a `root` user with password `root` is created when the application is first launched (default admin user and password are configurable both in a2 and through docker-compose.yml environment variables).
 
 ![a2manage](https://cloud.githubusercontent.com/assets/5657407/10539189/282d4458-73fe-11e5-9232-4ccc2377a90f.png)
 
@@ -67,7 +67,7 @@ You can add and edit the applications that use the [A2](https://github.com/e-ucm
 
 ![applicationsview](https://cloud.githubusercontent.com/assets/5657407/10539399/a09ce780-73ff-11e5-947e-8a5758593148.png)
 
-To add a new application the admin has two options, (1) add the application from a script (`Raw` button), or (2) using textfields and boxes (`Wizard` button).
+To add a new application the admin has two options, (1) add the application from a script (`Raw` button), or (2) using text-fields and boxes (`Wizard` button).
 
 The registered applications has the following fields:
 
@@ -78,4 +78,4 @@ The registered applications has the following fields:
 * Resources, the role resources.
 * Permissions, the resource permissions.
 * Routes allowing unidentified requests, routes accessible without authentication. This can be a useful feature for applications that want to receive requests to some routes by not authenticated users.
-* Autoroles, an array of roles that can be used to Sign Up the users.
+* Auto-roles, an array of roles that can be used to Sign Up the users.
