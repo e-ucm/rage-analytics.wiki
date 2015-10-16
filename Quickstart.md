@@ -61,6 +61,10 @@ In the user tab you can change the roles and the info of each user.
 
 You can add new roles or edit the permissions of the current.
 
+![rolesview](https://cloud.githubusercontent.com/assets/5657407/10539400/a09d39d8-73ff-11e5-8213-3cdbf8851372.png)
+
 ### Applications tab
 
 You can add and edit the applications that use the [A2](https://github.com/e-ucm/a2) module.
+
+![applicationsview](https://cloud.githubusercontent.com/assets/5657407/10539399/a09ce780-73ff-11e5-947e-8a5758593148.png)
