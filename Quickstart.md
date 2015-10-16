@@ -42,7 +42,9 @@ To better understand the following steps we must explain each of the following r
 
 #### Student steps ####
 
-1. Play the game available when you log in (if you want play in a class and the class don't allow the anonymous users).
+1. Play the game available when you log in (if you want play in a class and it doesn't allow the anonymous users).
 
 
 ### The administration frontend ###
+
+The [A2](https://github.com/e-ucm/a2) project has a administration view for manage the users, roles and the applications.
