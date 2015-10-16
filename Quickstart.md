@@ -36,7 +36,7 @@ To better understand the following steps we must explain each of the following r
 
 ![image](https://cloud.githubusercontent.com/assets/5658058/10537265/d825ba24-73f0-11e5-918f-3daf47a119aa.png) 
 
-2. [[Configure a class]].
+2. [[Set up a class]].
 
 3. Wait for the students to play the game in order to see the [[Real-time Dashboards]].
 
