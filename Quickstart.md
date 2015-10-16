@@ -67,12 +67,15 @@ You can add and edit the applications that use the [A2](https://github.com/e-ucm
 
 ![applicationsview](https://cloud.githubusercontent.com/assets/5657407/10539399/a09ce780-73ff-11e5-947e-8a5758593148.png)
 
-To add a new application the admin has two options, (1) add the application from a script, whrite it clicking in the "Raw" button, of using textfields and boxes with the "Wizard" button.
+To add a new application the admin has two options, (1) add the application from a script (`Raw` button), or (2) using textfields and boxes (`Wizard` button).
 
-Each application has various fields:
-* name
-* prefix
-* host
-* roles
-* anonymous
-* autoroles
+The registered applications has the following fields:
+
+* Name, the application name (irrelevant).
+* Prefix, a word used to differentiate between applications resources if they have the same roles. The application prefix must be a unique string.
+* Host, the application host. The host must also be unique within all the applications.
+* Roles needed by the applications in order to work properly.
+* Resources, the role resources.
+* Permissions, the resource permissions.
+* Routes allowing unidentified requests, routes accessible without authentication. This can be a useful feature for applications that want to receive requests to some routes by not authenticated users.
+* Autoroles, an array of roles that can be used to Sign Up the users.
