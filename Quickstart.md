@@ -28,6 +28,8 @@ Roles are defined as follows:
 
 4. [[Add a game link]] where the students can play the game (this link will appear in the students view)
 
+5. Wait for the people to play the game in order to see the OpenLRS Dashboards.
+
 #### Teacher steps ####
 
 1. Create a class for a game. ![image](https://cloud.githubusercontent.com/assets/5658058/10537265/d825ba24-73f0-11e5-918f-3daf47a119aa.png) 
