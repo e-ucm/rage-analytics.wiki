@@ -5,7 +5,9 @@ The realtime dashboards are visualizations created as a result of aplying a defi
 A class can be seen as a set of students playing the game during a period of time. A class can be started and stopped by the teacher.
 
 ![image](https://cloud.githubusercontent.com/assets/5658058/10539476/1a13d402-7400-11e5-9a0a-de6c70c759dd.png) 
+
 ![image](https://cloud.githubusercontent.com/assets/5658058/10539543/75d92454-7400-11e5-8ed2-0b7d7d7f3a8e.png)
+
 ![image](https://cloud.githubusercontent.com/assets/5658058/10539559/9c9ffd60-7400-11e5-8899-7ead86f350d6.png)
 
 When the teacher starts the class the [rage-analytics-realtime module](https://github.com/e-ucm/rage-analytics-realtime) starts processing the xAPI statements sent from the students in order to create the data needed for the realtime dashboards.
