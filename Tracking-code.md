@@ -1,4 +1,4 @@
-The tracking code is provided when the developer creates a new game and is used to link a player with a given game model. We use the tracking code to know which data is stored in what collection. 
+The tracking code is provided when the developer registers a new game (via the **frontend**) and is used to link a player with a given game version. We use the tracking code to know which data is stored in what collection. 
 
 ![12](https://cloud.githubusercontent.com/assets/5657407/10457712/b7fc4662-71c7-11e5-8f9c-de91b5189f0c.png)
 
