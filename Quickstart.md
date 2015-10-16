@@ -52,10 +52,13 @@ The [A2](https://github.com/e-ucm/a2) project has a administration view for mana
 ![a2manage](https://cloud.githubusercontent.com/assets/5657407/10539189/282d4458-73fe-11e5-9232-4ccc2377a90f.png)
 
 ### Users tab
+
 In the user tab you can change the roles and the info of each user.
 
 ### Roles tab
 
+You can add new roles or edit the permissions of the current.
 
 ### Applications tab
 
+You can add and edit the applications that use the [A2](https://github.com/e-ucm/a2) module.
