@@ -26,9 +26,8 @@ To better understand the following steps we must explain each of the following r
 
 3. Define a [[Realtime analysis model]]
 
-4. You can add a link about where the players can play the game (this link will appear in the student view)
+4. [[Add a game link]] where the students can play the game (this link will appear in the students view)
 
-![link](https://cloud.githubusercontent.com/assets/5657407/10538892/faf55978-73fb-11e5-8cd7-49a6a13f41fd.png)
 
 #### Teacher steps ####
 
