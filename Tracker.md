@@ -16,7 +16,7 @@ This storage writes the traces in a local file. It needs the path where the trac
 # Generating traces
 Once storage is configured, you can start sending traces. These are the types of traces you can send:
 * `screen(String screenId)`: The player has entered in a new screen of the game, uniquely identified by `screenId`. Examples of `screenId`: `menu`, `credits`, `game`...
-* `choice(String choiceId, String optionId)`: The player has choose an option between several available. You can use this to track selections in menus or in option dialogues.
+* `choice(String choiceId, String optionId)`: The player has chosen an option between several available. You can use this to track selections in menus or in option dialogues.
 * `zone(String zoneId)`: The player has entered in a "physical" area inside the virtual word of the game, uniquely identified by `zoneId`. Examples of `zoneId`: `level-1`, `boss-fight-1`, `potions-store`...
 * `var(String var, Object newValue)`: A significant variable in the game, uniquely identified by `var`, has changed its value to `newValue`. This could be used, for instance, to log that the variable `score` was set to `1000`.
 
