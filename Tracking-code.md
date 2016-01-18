@@ -11,11 +11,7 @@ To be able to correctly send data to the collector endpoint you must follow thes
 
 The [rage-analytics-tracker](https://github.com/e-ucm/rage-analytics-tracker) automatically [issues a request](https://github.com/e-ucm/rage-analytics-tracker/blob/master/core/gleaner-tracker/src/main/java/es/eucm/gleaner/tracker/Tracker.java#L170) to the `collectorHost/start/:trackingCode` in order to receive an `authorization token` used to identify the client.
 
-In the game [LostInSpace](https://github.com/e-ucm/lostinspace) the `collectorHost` and the `trackingCode` are automatically parsed from this [file](https://github.com/e-ucm/lostinspace/blob/master/assets/track.txt) with the format `collectorHost;trackingCode`. This means that in order to set up the tracking code all you need to do is edit this file with the value of the `collectorHost` provided when registering the server-side application [rage-analytics-backend](https://github.com/e-ucm/rage-analytics-backend)
-
-![image](https://cloud.githubusercontent.com/assets/5658058/10462261/01ec6052-71de-11e5-866c-04e25a96ffcb.png)
-
-and the `trackingCode` provided when creating a new game.
+In the game [LostInSpace](https://github.com/e-ucm/lostinspace) the `collectorHost` and the `trackingCode` are automatically parsed from this [file](https://github.com/e-ucm/lostinspace/blob/master/assets/track.txt) with the format `collectorHost;trackingCode`. This means that in order to set up the tracking code all you need to do is edit this file with the value of the `collectorHost` provided when registering the server-side application [rage-analytics-backend](https://github.com/e-ucm/rage-analytics-backend) and the `trackingCode` provided when creating a new game.
 
 ![image](https://cloud.githubusercontent.com/assets/5658058/10462334/76d8a092-71de-11e5-8b57-5f011d0d578e.png)
 
