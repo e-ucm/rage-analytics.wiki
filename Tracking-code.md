@@ -7,6 +7,10 @@ To be able to correctly send data to the collector endpoint you must follow thes
 1. Issue a `POST localhost:3000/api/proxy/gleaner/collector/start/:trackingCode` with the provided tracking code. Receive in the response the authorization token (`authToken`) needed to identify the following requests.
 2. Issue as many `POST localhost:3000/api/proxy/gleaner/collector/track` with an authorization header (`<Authorization:authToken>`) and your tracking data inside the body of the request following the [xAPI statement JSON format] (https://github.com/adlnet/xAPI-Spec/blob/master/xAPI.md#statement).
 
+
+***
+
+
 ### Setting up the tracking code ###
 
 The [rage-analytics-tracker](https://github.com/e-ucm/rage-analytics-tracker) automatically [issues a request](https://github.com/e-ucm/rage-analytics-tracker/blob/master/core/gleaner-tracker/src/main/java/es/eucm/gleaner/tracker/Tracker.java#L170) to the `collectorHost/start/:trackingCode` in order to receive an `authorization token` used to identify the client.
@@ -15,3 +19,16 @@ In the game [LostInSpace](https://github.com/e-ucm/lostinspace) the `collectorHo
 
 ![image](https://cloud.githubusercontent.com/assets/5658058/10462334/76d8a092-71de-11e5-8b57-5f011d0d578e.png)
 
+
+***
+
+
+Note that the `trackingCode` is obtained by issuing a `GET` [API call](http://e-ucm.github.io/rage-analytics-backend/#api-Games-GetVersions) to `/api/games/:gameId/versions/:versionId` which returns the following response:
+
+```
+{
+    "_id": "559a447831b76cec185bf513",
+    "gameId": "559a447831b7acec185bf513",
+    "trackingCode": "575acfd9557ab538177a958awbg5le01tzh93sor"
+}
+```
