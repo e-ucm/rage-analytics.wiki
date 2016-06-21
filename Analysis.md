@@ -1,0 +1,1 @@
+RAGE Analytics provides a way of defining the type of analysis that is performed over the received data and configuring the resulting analysis.
