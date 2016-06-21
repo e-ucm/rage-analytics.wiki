@@ -55,3 +55,5 @@ Once we have selected the index and visualizations that you want to display to t
 # Test the Configuration
 
 Following the previous steps, we have correctly configured the dashboards available to an user with the “teacher” role. If we wish to test the visualizations and the available analysis we can add a statements file with xAPI Statement straces (JSON-formatted ). The format of the JSON is defined here: https://github.com/e-ucm/rage-analytics-backend/blob/master/routes/sessions.js#L338. 
+
+Once a game has correctly been configured, the defined visualizations (dashboards) will be available for the teacher when a “class” (session) is created.
