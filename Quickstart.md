@@ -24,7 +24,9 @@ Roles are defined as follows:
 
 2. Set up the provided [[Tracking code]], the game link and `collectorHost` values.
 
-3. Define a [[Realtime analysis model]]
+3. Define a [[Realtime analysis model]].
+
+4. Define an [[Analysis]] model.
 
 4. [[Add a game link]] where the students can play the game (this link will appear in the students view)
 
