@@ -37,7 +37,7 @@ A default analysis package is provided.
 * The default realtime.jar file is generated from [RAGE Analytics Realtime]() project and the topology used can be found [here](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/gleaner/realtime/topologies/RealtimeTopology.java).
 The default topology uses the [Storm Trident API](http://storm.apache.org/releases/1.0.1/Trident-tutorial.html) to:
 1. Connect to Kafka queue using the `zookeeperURL` provided by the `flux.yml` file.
-1. Start consuming data from Kafka, filter and transform it depending on the received format (Variables, Reachables, Completables, Alternatives). More info. about the [tracking-model](https://github.com/e-ucm/xapi-seriousgames).
+1. Start consuming data from Kafka, filter and transform it depending on the received format ([Completables](https://github.com/e-ucm/xapi-seriousgames/blob/master/README.md#1341-completable), [Reachables](https://github.com/e-ucm/xapi-seriousgames/blob/master/README.md#1341-reachable), [Variables](https://github.com/e-ucm/xapi-seriousgames/blob/master/README.md#1342-variables) and [Alternatives](https://github.com/e-ucm/xapi-seriousgames/blob/master/README.md#1343-alternatives)). More info. about the [tracking-model](https://github.com/e-ucm/xapi-seriousgames).
 1. Persist the analyzed data to Mongo and Elasticsearch so that we can start configuring visualizations.
 
 # Select the Index
