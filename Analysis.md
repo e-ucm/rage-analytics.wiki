@@ -33,7 +33,7 @@ The ‘flux.yml’ file can contain some variables that might be useful for the 
 A default analysis package is provided.
 
 * An example of the default ‘flux.yml’ file can be found here: https://github.com/e-ucm/rage-analytics-backend/blob/master/default-flux.yml 
-* The default realtime.jar file is generated from [RAGE Analytics Realtime]() project and the topology used can be found [here](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/gleaner/realtime/topologies/RealtimeTopology.java).
+* The default realtime.jar file is generated from [RAGE Analytics Realtime](https://github.com/e-ucm/rage-analytics-realtime) project and the topology used can be found [here](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/gleaner/realtime/topologies/RealtimeTopology.java).
 
 
 The default topology uses the [Storm Trident API](http://storm.apache.org/releases/1.0.1/Trident-tutorial.html) to:
@@ -45,7 +45,7 @@ The default topology uses the [Storm Trident API](http://storm.apache.org/releas
 
 # Select the Index
 ![2_select_index](https://cloud.githubusercontent.com/assets/5658058/16236615/505cf8c0-37d9-11e6-9e29-22610856feb7.png)
-This index is used by Kibana to know in what fields the analysis is stored. We can create a file with our own index and upload it or write it in the text area, this text area has a index by default as an example.
+This index is used by Kibana to know in what fields the analysis is storing. We can create a file with our own index and upload it or directly write it inside the JSON text area. This text area has the default index as an example.
 
 ## The Default Index
 
@@ -54,6 +54,8 @@ This index is used by Kibana to know in what fields the analysis is stored. We c
 We have to upload the visualizations that we want to use to show the analysis, for that, we can upload a file with the visualization, or write it in the textarea. The visualization is stored in the server as template and they can be used in several games. All added visualizations will be displayed as a list. We can choose what visualizations we want to use in the current game.
 
 ## How to Create Your Own Visualizations
+
+We use Kibana as our dashboard engine. Kibana is a powerful dashboard configuration tool and we can use it to define our own customized visualizations. Kibana has a [user guide](https://www.elastic.co/guide/en/kibana/5.0/visualize.html) about visualizations configuration. Once we have configured our dashboard, we will have to [export](https://www.elastic.co/guide/en/kibana/5.0/managing-saved-objects.html) the information related with the attached index and the visualization as JSON objects and import them into RAGE.
 
 ## The Default Visualizations
 
