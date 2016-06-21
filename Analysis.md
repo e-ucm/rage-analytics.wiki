@@ -42,8 +42,16 @@ The default topology uses the [Storm Trident API](http://storm.apache.org/releas
 
 # Select the Index
 
+This index is used by Kibana to know in what fields the analysis is stored. We can create a file with our own index and upload it or write it in the text area, this text area has a index by default as an example.
+
 # Select Visualizations
+
+We have to upload the visualizations that we want to use to show the analysis, for that, we can upload a file with the visualization, or write it in the textarea. The visualization is stored in the server as template and they can be used in several games. All added visualizations will be displayed as a list. We can choose what visualizations we want to use in the current game.
 
 # Configure Fields
 
+Once we have selected the index and visualizations that you want to display to the teacher, we have to choose which fields will use each visualization. Displayed as a table, with a visualization field list, we can use the dropdowns to select the fields of our analysis (index). We can upload a single display for different games, and configure fields that must be used in each game.
+
 # Test the Configuration
+
+Following the previous steps, we have correctly configured the dashboards available to an user with the “teacher” role. If we wish to test the visualizations and the available analysis we can add a statements file with xAPI Statement straces (JSON-formatted ). The format of the JSON is defined here: https://github.com/e-ucm/rage-analytics-backend/blob/master/routes/sessions.js#L338. 
