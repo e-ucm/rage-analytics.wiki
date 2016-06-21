@@ -2,10 +2,9 @@ RAGE Analytics provides a way of defining the type of analysis that is performed
 
 
 # Select the Analysis
-
 This steps allows the developer to define a customized analysis package (described below) that will be used to process the analysis data. 
 
---image
+![1_select_analysis](https://cloud.githubusercontent.com/assets/5658058/16236614/505a8c16-37d9-11e6-922f-cf98d3b5a9d5.png)
 
 ## The Analysis package
 
@@ -22,12 +21,12 @@ A zip file with a 'realtime.jar' (analysis) and 'flux.yml' (configuration) files
 ### flux.yml
 
 The ‘flux.yml’ file can contain some variables that might be useful for the analysis:
-* zookeeperURL
-* mongoHost
+* zookeeperURL: used to connect to the kafka queue to consume traces.
+* mongoHost: Mongo DB info. to persist the results.
 * mongoPort
 * mongoDB
 * sessionId: this is a unique Id that must be used as the index name when writing the analysis documents to elasticsearch.
-* elasticsearchUrl: used to connect to elasticsearch (the default elasticsearch port is 9200)
+* elasticsearchUrl: used to connect to elasticsearch (the default elasticsearch port is 9200) and persist the results.
 
 ### The Default Package
 
@@ -35,25 +34,35 @@ A default analysis package is provided.
 
 * An example of the default ‘flux.yml’ file can be found here: https://github.com/e-ucm/rage-analytics-backend/blob/master/default-flux.yml 
 * The default realtime.jar file is generated from [RAGE Analytics Realtime]() project and the topology used can be found [here](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/gleaner/realtime/topologies/RealtimeTopology.java).
+
+
 The default topology uses the [Storm Trident API](http://storm.apache.org/releases/1.0.1/Trident-tutorial.html) to:
-1. Connect to Kafka queue using the `zookeeperURL` provided by the `flux.yml` file.
-1. Start consuming data from Kafka, filter and transform it depending on the received format ([Completables](https://github.com/e-ucm/xapi-seriousgames/blob/master/README.md#1341-completable), [Reachables](https://github.com/e-ucm/xapi-seriousgames/blob/master/README.md#1341-reachable), [Variables](https://github.com/e-ucm/xapi-seriousgames/blob/master/README.md#1342-variables) and [Alternatives](https://github.com/e-ucm/xapi-seriousgames/blob/master/README.md#1343-alternatives)). More info. about the [tracking-model](https://github.com/e-ucm/xapi-seriousgames).
-1. Persist the analyzed data to Mongo and Elasticsearch so that we can start configuring visualizations.
+
+
+1.  Connect to Kafka queue using the `zookeeperURL` provided by the `flux.yml` file.
+1.  Start consuming data from Kafka, filter and transform it depending on the received format ([Completables](https://github.com/e-ucm/xapi-seriousgames/blob/master/README.md#1341-completable), [Reachables](https://github.com/e-ucm/xapi-seriousgames/blob/master/README.md#1341-reachable), [Variables](https://github.com/e-ucm/xapi-seriousgames/blob/master/README.md#1342-variables) and [Alternatives](https://github.com/e-ucm/xapi-seriousgames/blob/master/README.md#1343-alternatives)). More info. about the [tracking-model](https://github.com/e-ucm/xapi-seriousgames).
+1.  Persist the analyzed data to Mongo and Elasticsearch so that we can start configuring visualizations.
 
 # Select the Index
-
+![2_select_index](https://cloud.githubusercontent.com/assets/5658058/16236615/505cf8c0-37d9-11e6-9e29-22610856feb7.png)
 This index is used by Kibana to know in what fields the analysis is stored. We can create a file with our own index and upload it or write it in the text area, this text area has a index by default as an example.
 
-# Select Visualizations
+## The Default Index
 
+# Select Visualizations
+![3_select_visualizations](https://cloud.githubusercontent.com/assets/5658058/16236616/505f0700-37d9-11e6-914e-f34ad928f39c.png)
 We have to upload the visualizations that we want to use to show the analysis, for that, we can upload a file with the visualization, or write it in the textarea. The visualization is stored in the server as template and they can be used in several games. All added visualizations will be displayed as a list. We can choose what visualizations we want to use in the current game.
 
-# Configure Fields
+## How to Create Your Own Visualizations
 
+## The Default Visualizations
+
+# Configure Fields
+![4_configure_fields](https://cloud.githubusercontent.com/assets/5658058/16236617/5065250e-37d9-11e6-9073-2aba0b16c4e6.png)
 Once we have selected the index and visualizations that you want to display to the teacher, we have to choose which fields will use each visualization. Displayed as a table, with a visualization field list, we can use the dropdowns to select the fields of our analysis (index). We can upload a single display for different games, and configure fields that must be used in each game.
 
 # Test the Configuration
-
+![all_session](https://cloud.githubusercontent.com/assets/5658058/16236604/4f932978-37d9-11e6-9421-c1546b9e7a36.png)
 Following the previous steps, we have correctly configured the dashboards available to an user with the “teacher” role. If we wish to test the visualizations and the available analysis we can add a statements file with xAPI Statement straces (JSON-formatted ). The format of the JSON is defined here: https://github.com/e-ucm/rage-analytics-backend/blob/master/routes/sessions.js#L338. 
 
 Once a game has correctly been configured, the defined visualizations (dashboards) will be available for the teacher when a “class” (session) is created.
