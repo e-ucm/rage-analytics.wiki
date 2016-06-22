@@ -20,6 +20,20 @@ A zip file with a 'realtime.jar' (analysis) and 'flux.yml' (configuration) files
 
 The 'realtime.jar' contains the classes (and dependencies) referenced within the 'flux.yml' configuration file. It may also contain the complete topology used in the analysis and launched by Flux, [more info.](https://github.com/apache/storm/blob/master/external/flux/README.md#existing-topologies).
 
+The [RAGE Analytics Backend](https://github.com/e-ucm/rage-analytics-backend) transforms the received xAPI Statements into data that will be sent to the realtime analysis. The received data from the [RAGE Analytics Tracker clients](https://github.com/e-ucm/unity-tracker) is transformed to the following JSON format:
+
+```
+{
+     event: 'var', 'choice', 'zone', 'set', 'increase', 'decrease',...
+     target: <the event target>,
+     value: <the new value of the target>,
+     gameplayId: '12321...',
+     versionId: '12343234...'
+}
+```
+
+This transformation process is performed [here](https://github.com/e-ucm/rage-analytics-backend/blob/master/lib/tracesConverter.js). Some tests demmonstrating this process can be found [here](https://github.com/e-ucm/rage-analytics-backend/blob/master/test/tests/tracesConverterTest.js).
+
 ### flux.yml
 
 The 'flux.yml' file can contain some variables that might be useful for the analysis:
