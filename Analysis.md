@@ -18,15 +18,42 @@ A zip file with a 'realtime.jar' (analysis) and 'flux.yml' (configuration) files
 
 ### realtime.jar
 
+The 'realtime.jar' contains the classes (and dependencies) referenced within the 'flux.yml' configuration file. It may also contain the complete topology used in the analysis and launched by Flux, [more info.](https://github.com/apache/storm/blob/master/external/flux/README.md#existing-topologies).
+
 ### flux.yml
 
-The ‘flux.yml’ file can contain some variables that might be useful for the analysis:
+The 'flux.yml' file can contain some variables that might be useful for the analysis:
 * zookeeperURL: used to connect to the kafka queue to consume traces.
 * mongoHost: Mongo DB info. to persist the results.
 * mongoPort
 * mongoDB
 * sessionId: this is a unique Id that must be used as the index name when writing the analysis documents to elasticsearch.
 * elasticsearchUrl: used to connect to elasticsearch (the default elasticsearch port is 9200) and persist the results.
+
+
+The most basic information contained inside the 'flux.yml' file is:
+
+```yml
+# required, otherwise it wont work
+name: "{{sessionId}}"    
+
+# values substituted when the topology will be launched
+config:                  
+  topology.workers: 1
+  topology.max.spout.pending: 1000
+  zookeeperUrl: "{{zookeeperURL}}"
+  mongoHost: "{{mongoHost}}"
+  mongoPort: {{mongoPort}}
+  mongoDB: "{{mongoDB}}"
+  sessionId: "{{sessionId}}"
+  elasticsearchUrl: "{{elasticsearchUrl}}"
+
+# spout, bolts and streams definitions. Example: https://github.com/apache/storm/blob/master/external/flux/README.md#basic-word-count-example
+# or topology Source. Example: https://github.com/apache/storm/blob/master/external/flux/README.md#existing-topologies
+topologySource:
+  className: "es.eucm.gleaner.realtime.RealTime"
+```
+
 
 ### The Default Package
 
@@ -36,7 +63,7 @@ A default analysis package is provided.
 * The default realtime.jar file is generated from [RAGE Analytics Realtime](https://github.com/e-ucm/rage-analytics-realtime) project and the topology used can be found [here](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/gleaner/realtime/topologies/RealtimeTopology.java).
 
 
-The default topology uses the [Storm Trident API](http://storm.apache.org/releases/1.0.1/Trident-tutorial.html) to:
+The default topology uses the [Storm Trident API](http://storm.apache.org/releases/1.0.1/Trident-tutorial.html). The default topology is launched using the [Flux Trident API Support](https://github.com/apache/storm/blob/master/external/flux/README.md#micro-batching-trident-api-support). The default topology does the following operations:
 
 
 1.  Connect to Kafka queue using the `zookeeperURL` provided by the `flux.yml` file.
