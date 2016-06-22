@@ -76,6 +76,8 @@ This index is used by Kibana to know in what fields the analysis is storing. We 
 
 ## The Default Index
 
+A default index is registered when the system starts. The default index is configured to connect Kibana default visualizations with the results from the Storm Flux realtime analysis. An example of the default index can be [found here](https://github.com/e-ucm/rage-analytics-backend/blob/master/lib/kibana/defaultIndex.js).
+
 # Select Visualizations
 ![3_select_visualizations](https://cloud.githubusercontent.com/assets/5658058/16236616/505f0700-37d9-11e6-914e-f34ad928f39c.png)
 We have to upload the visualizations that we want to use to show the analysis, for that, we can upload a file with the visualization, or write it in the textarea. The visualization is stored in the server as template and they can be used in several games. All added visualizations will be displayed as a list. We can choose what visualizations we want to use in the current game.
@@ -85,6 +87,8 @@ We have to upload the visualizations that we want to use to show the analysis, f
 We use Kibana as our dashboard engine. Kibana is a powerful dashboard configuration tool and we can use it to define our own customized visualizations. Kibana has a [user guide](https://www.elastic.co/guide/en/kibana/5.0/visualize.html) about visualizations configuration. Once we have configured our dashboard, we will have to [export](https://www.elastic.co/guide/en/kibana/5.0/managing-saved-objects.html) the information related with the attached index and the visualization as JSON objects and import them into RAGE.
 
 ## The Default Visualizations
+
+A default visualizations are registered when the system starts. The default visualizations use the default index (also registered when the system starts) to query data from Elasticsearch and display the data in a predefined format. The default visualizations can be [found here](https://github.com/e-ucm/rage-analytics-backend/blob/master/lib/kibana/defaultVisualizations.js).
 
 # Configure Fields
 ![4_configure_fields](https://cloud.githubusercontent.com/assets/5658058/16236617/5065250e-37d9-11e6-9073-2aba0b16c4e6.png)
