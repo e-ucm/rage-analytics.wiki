@@ -8,6 +8,7 @@ This steps allows the developer to define a customized analysis package (describ
 
 ## The Analysis package
 
+An analysis takes data from any source (for example, interaction data from games) and stores it for later visualization.
 The analysis package is a .zip package composed of the following files. 
 
 A zip file with a 'realtime.jar' (analysis) and 'flux.yml' (configuration) files, e.g.:
@@ -87,6 +88,7 @@ The default topology uses the [Storm Trident API](http://storm.apache.org/releas
 # Select the Index
 ![2_select_index](https://cloud.githubusercontent.com/assets/5658058/16236615/505cf8c0-37d9-11e6-9e29-22610856feb7.png)
 This index is used by Kibana to know in what fields the analysis is storing. We can create a file with our own index and upload it or directly write it inside the JSON text area. This text area has the default index as an example.
+Kibana and Elastic Search use "Index Patterns" to describe the structure of the data that they display or query. Your analysis should bundle an Index Pattern for you to use here.
 
 ## The Default Index
 
@@ -95,6 +97,8 @@ A default index is registered when the system starts. The default index is confi
 # Select Visualizations
 ![3_select_visualizations](https://cloud.githubusercontent.com/assets/5658058/16236616/505f0700-37d9-11e6-914e-f34ad928f39c.png)
 We have to upload the visualizations that we want to use to show the analysis, for that, we can upload a file with the visualization, or write it in the textarea. The visualization is stored in the server as template and they can be used in several games. All added visualizations will be displayed as a list. We can choose what visualizations we want to use in the current game.
+
+Visualization templates describe families of graphics and plots; a Visualization Template, when, combined with fields from an Index Pattern, fully describes a visualization, which can then be populated with data.
 
 ## How to Create Your Own Visualizations
 
