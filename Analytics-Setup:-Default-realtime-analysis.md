@@ -1,4 +1,10 @@
-A realtime analysis model is defined by the developer for each game. The realtime analysis model is used to define how to visualize the realtime data (realtime dashboards during a class).
+### Deprecation Warning
+
+_Options related to adding and configuring game analytics are  currently being revised, to improve integration with the new [Kibana](https://www.elastic.co/products/kibana)-based dashboards_. 
+
+***
+
+A realtime analysis model is defined by the developer for each game. The realtime analysis model is used by the default analysis to define how realtime data will be visualized (in [[realtime dashboards|Game Analytics Dashboard: Real time analytics]] during a class).
 
 When the xAPI statements are sent to the [rage-analytics-realtime](https://github.com/e-ucm/rage-analytics-realtime) module they are [transformed](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/gleaner/realtime/topologies/RealtimeTopology.java#L30) to keep the gameplay state for each player, with the following format.
 
@@ -27,20 +33,21 @@ When the xAPI statements are sent to the [rage-analytics-realtime](https://githu
 }
 ```
 
-An example of a realtime analysis model can be seen here:
 
 ![image](https://cloud.githubusercontent.com/assets/5658058/10462894/7c3b3a56-71e1-11e5-9789-ef352a36162d.png)
 
-The realtime analysis model can only be defined by a `developer` since only he knows what variables and xAPI statements are sent from the game.
+**Figure 1**.: An example realtime analysis model for the default realtime analysis.
 
-To define a realtime analysis model we must configure the following fields in a JavaScript-like language:
+The realtime analysis model can only be defined by a `developer` since only game developers know what variables and xAPI statements are sent from the game. 
+
+To define a realtime analysis model that is compatible with the default analysis we must configure the following fields in a JavaScript-like language:
 
 1. `Alias` is the name a given player will receive.
 2. `Score` how the player's score is computed. A good practice is to track a variable called `score` so that you can easily set up this value like this `this.var.score`.
 3. `Max Score` is the maximum achievable score (used to compute a score percentage).
 4. `Progress` How the progress of the player is computed (should be a float value between 0 and 1).
 
-Now that we've configured the basic information we can start defining as many warning and alerts as we want.
+Now that we have configured the basic information we can start defining as many warning and alerts as we want.
 
 1. A `Warning` is a message displayed when a condition is satisfied. It is considered to be less urgent than an alert and might not require inmediate action from the teacher. E.g. you can have an `inactivity` variable (measured in seconds) tracked from the game and display the message `This user might be inactive` when the condition `this.var.inactivity > 60` is satisfied. Has the following fields:
     * `Message` string to be shown when the condition is satisfied (true).
