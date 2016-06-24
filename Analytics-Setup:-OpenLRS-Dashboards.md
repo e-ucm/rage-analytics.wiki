@@ -4,6 +4,8 @@ The OpenLRS dashboards are visualizations created as a result of aplying a simpl
 
 ![openlrsdashboard](https://cloud.githubusercontent.com/assets/5657407/10545179/adab365c-7427-11e5-8e7e-d9029dd63066.png)
 
+**Figure 1**.: OpenLRS dashboards for a sample game.
+
 There are different dashboards available:
 * Verb popularity and count.
 * The actors with the highest amount of statements used.
