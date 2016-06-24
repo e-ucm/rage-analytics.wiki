@@ -1,14 +1,29 @@
-The realtime dashboards are visualizations created as a result of aplying a defined [[Realtime analysis model]] to the gameplay state data produced by the [rage-analytics-realtime module](https://github.com/e-ucm/rage-analytics-realtime).
+### Deprecation Warning
 
-### The class ###
+_Realtime analytics is currently being revised, to integrate it with the new [Kibana](https://www.elastic.co/products/kibana)-based dashboards_
 
-A class can be seen as a set of students playing the game during a period of time. A class can be started and stopped by the teacher.
+***
 
+The realtime dashboards are visualizations created as a result of applying a defined [[Realtime analysis model]] to the gameplay state data produced by the [rage-analytics-realtime module](https://github.com/e-ucm/rage-analytics-realtime).
+
+### Class ###
+
+A class can be seen as a set of students playing the game during a period of time. A class can be started and stopped by the teacher that created it.
+
+***
 ![image](https://cloud.githubusercontent.com/assets/5658058/10539476/1a13d402-7400-11e5-9a0a-de6c70c759dd.png) 
+
+(a closed class)
 
 ![image](https://cloud.githubusercontent.com/assets/5658058/10539543/75d92454-7400-11e5-8ed2-0b7d7d7f3a8e.png)
 
+(opening up a class; displays while analytics are being set up)
+
 ![image](https://cloud.githubusercontent.com/assets/5658058/10539559/9c9ffd60-7400-11e5-8899-7ead86f350d6.png)
+
+(a class that is currently open)
+
+***
 
 When the teacher starts the class the [rage-analytics-realtime module](https://github.com/e-ucm/rage-analytics-realtime) starts processing the xAPI statements sent from the students in order to create the data needed for the realtime dashboards.
 
