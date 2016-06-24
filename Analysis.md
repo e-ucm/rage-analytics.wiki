@@ -135,6 +135,14 @@ Following the previous steps, we have correctly configured the dashboards availa
 [statements.txt](https://github.com/RotaruDan/rage-analytics/files/326087/statements.txt) is an example file with
 data that can be used to test the visualizations.
 
-A dashboard with the selected visualizations will be displayed. Note that we will have to define the time range used by the dashboard and the auto-refresh rate.
+A dashboard with the selected visualizations will be displayed. 
+
+Note that if the visualizations display zero results, (e.g. 'No results found' message): 
+
+![no_results](https://cloud.githubusercontent.com/assets/5658058/16336580/d648b76c-3a0e-11e6-859e-d8b41a618db8.png)
+
+This can be caused because of the lack of data to fil lthe given visualization, in which case we will need to use a bigger testing set, or it can be caused because the data uses a different timeframe that the established by the dashboard. In order to set a personalized timeframe, we will have to define the time range used by the dashboard and, posibly, the auto-refresh rate.
+
+![time_frame](https://cloud.githubusercontent.com/assets/5658058/16336581/d6490636-3a0e-11e6-864a-f17316dcf40d.png)
 
 Once a game has correctly been configured, the defined visualizations (dashboards) will be available for the teacher when a “class” (session) is created.
