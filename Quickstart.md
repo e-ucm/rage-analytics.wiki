@@ -4,11 +4,15 @@ Once all docker containers are up and running correctly, you should have somethi
 
 ![docker containers and dependencies in rage-analytics](https://cloud.githubusercontent.com/assets/5658058/14140714/fb5b18d8-f67a-11e5-9b9c-41efd9277ee1.png)
 
+**Figure 1**.: docker containers and dependencies; slightly outdated.
+
 ### Trying the analytics platform ###
 
 Check out the Signup page of the Frontend (default route `http://localhost:3000/api/proxy/signup`) and create one account for a developer, a teacher and a student (you can select what type of account to create by choosing the correct icon on top of the "create my account" button).
 
 ![9](https://cloud.githubusercontent.com/assets/5657407/10457705/b3f25f48-71c7-11e5-89ac-0e97ed3c077b.png)
+
+**Figure 2**.: sign-up page. _Access to this page should only be available to properly authorized users in production environments_
 
 Roles are defined as follows:
 
@@ -19,6 +23,8 @@ Roles are defined as follows:
 #### Developer steps ####
 
 1. Create a game and make it public. ![image](https://cloud.githubusercontent.com/assets/5658058/10462405/d14eac9c-71de-11e5-8917-fbf2d33d75e5.png)
+
+**Figure 3**.: Creating games as a developer. 
 
 2. Set up the provided [[Tracking code]], the game link and `collectorHost` values.
 
@@ -33,6 +39,8 @@ Roles are defined as follows:
 #### Teacher steps ####
 
 1. Create a class for a game. ![image](https://cloud.githubusercontent.com/assets/5658058/10537265/d825ba24-73f0-11e5-918f-3daf47a119aa.png) 
+
+**Figure 3**.: Creating classes as a teacher.
 
 2. [[Set up a class]].
 
