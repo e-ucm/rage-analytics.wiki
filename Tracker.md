@@ -14,11 +14,21 @@ This storage sends the traces to an analysis server. The [RAGE Analytics Backend
 This storage writes the traces in a local file. It needs the path where the traces should be stored.
 
 # Generating traces
-Once the storage is configured, you can start sending traces. These are the types of traces you can send:
-* `screen(String screenId)`: The player has entered in a new screen of the game, uniquely identified by `screenId`. Examples of `screenId`: `menu`, `credits`, `game`...
-* `choice(String choiceId, String optionId)`: The player has chosen an option between several available. You can use this to track selections in menus or in option dialogues.
-* `zone(String zoneId)`: The player has entered in a "physical" area inside the virtual word of the game, uniquely identified by `zoneId`. Examples of `zoneId`: `level-1`, `boss-fight-1`, `potions-store`...
-* `var(String var, Object newValue)`: A significant variable in the game, uniquely identified by `var`, has changed its value to `newValue`. This could be used, for instance, to log that the variable `score` was set to `1000`.
+
+The tracker exposes an API designed to collect, analyze and visualize the data. The  API consists on defining a set of **game objects**. A game object represents an element of the game on which players can perform one or several types of interactions. Some examples of player's interactions are:
+
+* start or complete (interaction) a level (game object)
+* increase or decrease (interaction) the number of coins (game object)
+* select or unlock (interaction) a power-up (game object)
+
+A **gameplay** is the flow of interactions that a player performs over these game objects in a sequential order.
+
+The main typed of game objects supported are:
+
+* [Completable](https://github.com/e-ucm/unity-tracker/blob/master/Assets/Format/CompletableTracker.cs)
+* [Accessible](https://github.com/e-ucm/unity-tracker/blob/master/Assets/Format/AccessibleTracker.cs)
+* [Alternative](https://github.com/e-ucm/unity-tracker/blob/master/Assets/Format/AlternativeTracker.cs)
+* [TrackedGameObject](https://github.com/e-ucm/unity-tracker/blob/master/Assets/Format/GameObjectTracker.cs).
 
 # Implementations
 
