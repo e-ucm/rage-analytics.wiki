@@ -8,7 +8,7 @@ Once all docker containers are up and running correctly, you should have somethi
 
 ### Trying the analytics platform ###
 
-Check out the Signup page of the Frontend (default route `http://localhost:3000/api/proxy/signup`) and create one account for a developer, a teacher and a student (you can select what type of account to create by choosing the correct icon on top of the "create my account" button).
+Check out the Signup page of the Frontend (default route `http://localhost:3000/api/proxy/afront/signup`; the `http://localhost:3000` part is the address where A2 can be found; all other RAGE Analytics services should be accessed using this prefix) and create one account for a developer, a teacher and a student (you can select what type of account to create by choosing the correct icon on top of the "create my account" button).
 
 ![9](https://cloud.githubusercontent.com/assets/5657407/10457705/b3f25f48-71c7-11e5-89ac-0e97ed3c077b.png)
 
