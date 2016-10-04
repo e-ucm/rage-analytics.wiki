@@ -8,7 +8,7 @@ Rage-analytics is composed by several modules:
 2. [rage-analytics-backend](https://github.com/e-ucm/rage-analytics-backend) - Data collection and analysis. Collects data sent by the tracker.
 3. [rage-analytics-realtime](https://github.com/e-ucm/rage-analytics-realtime) - Default real-time analysis used by rage-analytics-backend
 3. [rage-analytics-frontend](https://github.com/e-ucm/rage-analytics-frontend) - Analysis configuration and dashboards
-4. Other projects such as [LostInSpace](https://github.com/e-ucm/lostinspace), [easy-collections](https://github.com/e-ucm/easy-collections), [dockerized-storm](https://github.com/e-ucm/dockerized-storm), and so on.
+4. Other projects such as [LostInSpace](https://github.com/e-ucm/lostinspace), [Countrix](https://github.com/e-ucm/countrix), [easy-collections](https://github.com/e-ucm/easy-collections), [dockerized-storm](https://github.com/e-ucm/dockerized-storm), and so on.
 
 ![image](https://cloud.githubusercontent.com/assets/5658058/10453220/cf1e8db8-71aa-11e5-9907-4e9d1440c3d8.png)
 
