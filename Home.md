@@ -1,6 +1,5 @@
 Welcome to the Rage-Analytics Wiki!
 
-  * **Wiki Style Guide**
   * **Developer's Guide**
     * [[Introduction]]
     * [[Quickstart]]
@@ -24,3 +23,4 @@ Welcome to the Rage-Analytics Wiki!
     * [[Back end collector]]
   * Articles
     * Getting Help
+    *  **[[Wiki Style Guide]]**
