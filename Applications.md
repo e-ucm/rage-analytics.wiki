@@ -1,0 +1,17 @@
+Applications are other services that use this module to manage their users authentication and authorization. For instance, [rage-analytics-backend](https://github.com/e-ucm/rage-analytics-backend) is an application that uses this module. In order to do that has to be registered (hooked up) correctly. 
+
+To register an application a set of fields must be specified. A `prefix` that identifies the application (e.g. `gleaner`) to avoid problems between the applications routes, a `host` base route for their services (e.g. `http://localhost:3300/api/`) and  what roles, resources and permissions are going to need (in the example of [rage-analytics-backend](https://github.com/e-ucm/rage-analytics-backend) there are ‘students’ ‘teachers’ and ‘developers’). An application can also pass routes that are not protected (unidentified users can access them). 
+
+All this [information](https://github.com/e-ucm/a2/blob/master/routes/applications.js#L82) about the application is needed by this module in order to be able to correctly forward the requests received to the correct application:
+
+* Name, the application name (irrelevant).
+* Prefix, a word used to differentiate between applications resources if they have the same roles. The application prefix must be a unique string.
+* Host, the application host. The host must also be unique within all the applications.
+* Roles needed by the applications in order to work properly.
+* Resources, the role resources.
+* Permissions, the resource permissions.
+* Routes allowing unidentified requests, routes accessible without authentication. This can be a useful feature for applications that want to receive requests to some routes by not authenticated users.
+* Auto-roles, an array of roles that can be used to Sign Up the users.
+
+When an application is hooked up we can make request from a frontend (or client) to the application across this module. On this way the application has authentication and authorization. 
+Also, all applications that use the module will have the same users database, so a user of [rage-analytics-backend](https://github.com/e-ucm/rage-analytics-backend) can use the same account in other registered applications.
