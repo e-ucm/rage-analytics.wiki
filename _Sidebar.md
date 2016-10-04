@@ -12,6 +12,6 @@
   * **Real time analytics**
     * Analytics Dashboard
     * Default analytics
-  * Back-end collector
+  * [[Back end collector]]
   * Articles
     * Getting Help
