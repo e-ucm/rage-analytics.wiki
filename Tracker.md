@@ -28,11 +28,11 @@ The main typed of game objects supported are:
 * [Completable](https://github.com/e-ucm/unity-tracker/blob/master/Tracker/Format/CompletableTracker.cs)
 * [Accessible](https://github.com/e-ucm/unity-tracker/blob/master/Tracker/Format/AccessibleTracker.cs)
 * [Alternative](https://github.com/e-ucm/unity-tracker/blob/master/Tracker/Format/AlternativeTracker.cs)
-* [TrackedGameObject](https://github.com/e-ucm/unity-tracker/blob/master/Tracker/Format/GameObjectTracker.cs).
+* [TrackedGameObject](https://github.com/e-ucm/unity-tracker/blob/master/Tracker/Format/GameObjectTracker.cs)
 
 # Implementations
 
 The tracker is implemented in the following technologies:
 
-* Unity [GitHub Repo](https://github.com/e-ucm/unity-tracker)
-* Libgdx (Java) [GitHub Repo](https://github.com/e-ucm/libgdx-tracker)
+* Unity ([GitHub Repo](https://github.com/e-ucm/unity-tracker))
+* Libgdx (Java) ([GitHub Repo](https://github.com/e-ucm/libgdx-tracker))
