@@ -14,4 +14,4 @@ All this [information](https://github.com/e-ucm/a2/blob/master/routes/applicatio
 * Auto-roles, an array of roles that can be used to Sign Up the users.
 
 When an application is hooked up we can make request from a frontend (or client) to the application across this module. This way the application will have authentication and authorization. 
-Also, all applications that use the module will have the same users database, so a user of [rage-analytics-backend](https://github.com/e-ucm/rage-analytics-backend) can use the same account in other registered applications.
+Also, all applications used by the module will have the same users' database, so any user of [rage-analytics-backend](https://github.com/e-ucm/rage-analytics-backend) can use the same account in other registered applications.
