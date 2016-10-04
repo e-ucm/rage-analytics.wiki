@@ -10,9 +10,9 @@
     * [[Proxy]]
     * [[Roles]]
   * **Analysis Setup**
-    * [[Analytics Setup: Adding game links]]
-    * [[Analytics Setup: Default realtime analysis]]
-    * [[Analytics Setup: OpenLRS Dashboards]]
+    * [[Adding game links]]
+    * [[Default realtime analysis]]
+    * [[OpenLRS Dashboards]]
   * **Real time analytics**
     * [[Analytics Dashboard: Real time analytics]]
   * **Back end**
