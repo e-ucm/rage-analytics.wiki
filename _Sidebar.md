@@ -6,6 +6,7 @@
     * [[Analysis]]
   * **A2**
     * [[A2 Admin view]]
+    * [[JSON Web Token]]
     * [[Applications]]
     * [[Architecture]]
     * [[Proxy]]
