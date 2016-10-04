@@ -1,21 +1,21 @@
-You can integrate the **tracker** in your code to start generating traces from your game. These traces will be normally sent to an analysis server, however, you can also configure the tracker to store them locally for other purposes (debugging, manual analysis...).
+You can integrate the **tracker** in your code to start generating traces from your game. These traces will be usually sent to an analysis server, however, you can also configure the tracker to store them locally for other purposes (debugging, manual analysis...).
 
-To make the tracker work you need to do two things: configure the storage and start sending some traces.
+To make the tracker work you need to configure the storage and start sending traces.
 
 # Storage types
 
 ## Network Storage
-This storage sends the traces to an analysis server. The [RAGE Analytics Backend](https://github.com/e-ucm/rage-analytics-backend) server expects the tracker to be configured using the xAPI traces format. It needs the following configuration parameters:
+This storage sends the traces to an analysis server. The [Analytics Back-end](https://github.com/e-ucm/rage-analytics-backend) server expects the tracker to be configured using the xAPI traces format. It needs the following configuration parameters:
 
-* **Host**: where the server is at. This value usually looks like <rage_server_hostmane>/api/proxy/gleaner/collector. The [collector](https://github.com/e-ucm/rage-analytics-backend/wiki/Collector) is an endpoint designed to retrieve traces and send them to the analysis pipeline.
-* **Tracking code**: an unique tracking code identifying the game. [This code is created in the frontend](https://github.com/e-ucm/rage-analytics/wiki/Tracking-code), when creating a new game.
+* **Host**: of the server. This value usually looks like <rage_server_hostmane>/api/proxy/gleaner/collector. The [collector](https://github.com/e-ucm/rage-analytics/wiki/Back-end-collector) is an endpoint designed to retrieve traces and send them to the analysis pipeline.
+* **Tracking code**: an unique tracking code identifying the game. [This code](https://github.com/e-ucm/rage-analytics/wiki/Tracking-code) is created in the frontend when creating a new game.
 
 ## Local Storage
 This storage writes the traces in a local file. It needs the path where the traces should be stored.
 
 # Generating traces
 
-The tracker exposes an API designed to collect, analyze and visualize the data. The  API consists on defining a set of **game objects**. A game object represents an element of the game on which players can perform one or several types of interactions. Some examples of player's interactions are:
+The tracker exposes an API designed to collect, analyze and visualize the data. The API defines a set of **game objects** which represent elements of the game on which players can perform one or several types of interactions. Some examples of player's interactions are:
 
 * start or complete (interaction) a level (game object)
 * increase or decrease (interaction) the number of coins (game object)
@@ -25,10 +25,10 @@ A **gameplay** is the flow of interactions that a player performs over these gam
 
 The main typed of game objects supported are:
 
-* [Completable](https://github.com/e-ucm/unity-tracker/blob/master/Assets/Format/CompletableTracker.cs)
-* [Accessible](https://github.com/e-ucm/unity-tracker/blob/master/Assets/Format/AccessibleTracker.cs)
-* [Alternative](https://github.com/e-ucm/unity-tracker/blob/master/Assets/Format/AlternativeTracker.cs)
-* [TrackedGameObject](https://github.com/e-ucm/unity-tracker/blob/master/Assets/Format/GameObjectTracker.cs).
+* [Completable](https://github.com/e-ucm/unity-tracker/blob/master/Tracker/Format/CompletableTracker.cs)
+* [Accessible](https://github.com/e-ucm/unity-tracker/blob/master/Tracker/Format/AccessibleTracker.cs)
+* [Alternative](https://github.com/e-ucm/unity-tracker/blob/master/Tracker/Format/AlternativeTracker.cs)
+* [TrackedGameObject](https://github.com/e-ucm/unity-tracker/blob/master/Tracker/Format/GameObjectTracker.cs).
 
 # Implementations
 
