@@ -4,6 +4,7 @@
     * [[Introduction]]
     * [[Quickstart]]
     * [[Tracker]]
+    * [[Analysis]]
   * **A2**
     * [[A2 Admin view]]
     * [[Applications]]
