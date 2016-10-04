@@ -20,6 +20,4 @@
     * [[Real time dashboards]]
   * **Back end**
     * [[Back end collector]]
-  * Articles
-    * Getting Help
-    * **[[Wiki Style Guide]]**
+  * **[[Wiki Style Guide]]**
