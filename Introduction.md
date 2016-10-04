@@ -5,7 +5,7 @@ The RAGE Analytics Environment collects, analyzes and displays analytics data fr
 Rage-analytics is composed by several modules:
 
 1. [A2](https://github.com/e-ucm/a2) - Authentication & Authorization
-2. [rage-analytics-backend](https://github.com/e-ucm/rage-analytics-backend) - Data collection and analysis. Collects data sent by the tracker.
+2. [rage-analytics-backend](https://github.com/e-ucm/rage-analytics-backend) - Data collection and analysis. Collects data sent by the [tracker](https://github.com/e-ucm/rage-analytics-tracker).
 3. [rage-analytics-realtime](https://github.com/e-ucm/rage-analytics-realtime) - Default real-time analysis used by rage-analytics-backend
 3. [rage-analytics-frontend](https://github.com/e-ucm/rage-analytics-frontend) - Analysis configuration and dashboards
 4. Other projects such as [LostInSpace](https://github.com/e-ucm/lostinspace), [Countrix](https://github.com/e-ucm/countrix), [easy-collections](https://github.com/e-ucm/easy-collections), [dockerized-storm](https://github.com/e-ucm/dockerized-storm), and so on.
