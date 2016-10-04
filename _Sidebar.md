@@ -10,7 +10,7 @@
     * [[Proxy]]
     * [[Roles]]
   * **Real time analytics**
-    * Analytics Dashboard
+    * [[Analytics-Dashboard:-Real-time-analytics]]
     * Default analytics
   * [[Back end collector]]
   * Articles
