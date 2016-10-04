@@ -5,6 +5,7 @@
     * Quickstart
     * Contributing
   * **A2**
+    * [[A2 Admin view]]
     * [[Applications]]
     * [[Architecture]]
     * [[Proxy]]
