@@ -1,5 +1,4 @@
 # Table of Contents
-  * **[[Wiki Style Guide]]**
   * **Developer's Guide**
     * [[Introduction]]
     * [[Quickstart]]
@@ -23,3 +22,4 @@
     * [[Back end collector]]
   * Articles
     * Getting Help
+    * **[[Wiki Style Guide]]**
