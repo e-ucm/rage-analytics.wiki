@@ -13,6 +13,7 @@
   * **Analysis Setup**
     * [[Adding game links]]
     * [[Tracking code]]
+    * [[Set up a class]]
     * [[Default realtime analysis]]
     * [[OpenLRS Dashboards]]
   * **Real time analytics**
