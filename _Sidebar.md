@@ -2,8 +2,7 @@
   * **Wiki Style Guide**
   * **Developer's Guide**
     * [[Introduction]]
-    * Quickstart
-    * Contributing
+    * [[Quickstart]]
   * **A2**
     * [[A2 Admin view]]
     * [[Applications]]
