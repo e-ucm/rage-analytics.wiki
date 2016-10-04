@@ -11,6 +11,7 @@
     * [[Roles]]
   * **Analysis Setup**
     * [[Adding game links]]
+    * [[Tracking code]]
     * [[Default realtime analysis]]
     * [[OpenLRS Dashboards]]
   * **Real time analytics**
