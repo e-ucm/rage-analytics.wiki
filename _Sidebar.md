@@ -14,7 +14,7 @@
     * [[Default realtime analysis]]
     * [[OpenLRS Dashboards]]
   * **Real time analytics**
-    * [[Analytics Dashboard: Real time analytics]]
+    * [[Real time dashboards]]
   * **Back end**
     * [[Back end collector]]
   * Articles
