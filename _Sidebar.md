@@ -8,9 +8,9 @@
     * [[A2 Admin view]]
     * [[JSON Web Token]]
     * [[Applications]]
+    * [[Roles]]
     * [[Architecture]]
     * [[Proxy]]
-    * [[Roles]]
   * **Analysis Setup**
     * [[Adding game links]]
     * [[Tracking code]]
