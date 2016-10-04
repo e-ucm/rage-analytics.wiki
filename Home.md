@@ -8,9 +8,10 @@ Welcome to the Rage-Analytics Wiki!
   * **A2**
     * [[A2 Admin view]]
     * [[Applications]]
+    * [[Roles]]
     * [[Architecture]]
     * [[Proxy]]
-    * [[Roles]]
+    * [[JSON Web Token]]
   * **Analysis Setup**
     * [[Adding game links]]
     * [[Tracking code]]
