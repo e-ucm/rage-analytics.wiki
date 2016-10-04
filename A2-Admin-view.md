@@ -21,18 +21,7 @@ This tab allows to add and edit the applications used by the [A2](https://github
 To add a new application the admin has two options: (1) add the application from a script (`Raw` button) or
  (2) use text-fields and boxes (`Wizard` button).
 
-The registered applications have the following fields:
-
-* Name: a name given to the application.
-* Prefix: a word used to differentiate between applications resources if they have the same roles. The application prefix must be a unique string.
-* Host: the application host. The host must also be unique within all the applications.
-* Roles: needed by the applications in order to work properly. They include:
-  * Resources: the role resources.
-  * Permissions: the resource permissions.
-* Routes allowing unidentified requests: routes accessible without authentication. This can be a useful feature for applications that want to receive requests to some routes by not authenticated users.
-* Auto-roles, an array of roles that can be used to Sign Up the users.
-
-More information about the applications can be found [here](https://github.com/e-ucm/rage-analytics/wiki/Applications).
+More information about the applications, including their fields, can be found [here](https://github.com/e-ucm/rage-analytics/wiki/Applications).
 
 #### Roles tab ####
 
