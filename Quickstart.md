@@ -4,11 +4,11 @@ Once all docker containers are up and running correctly, you should have somethi
 
 ![docker containers and dependencies in rage-analytics](https://cloud.githubusercontent.com/assets/5658058/14140714/fb5b18d8-f67a-11e5-9b9c-41efd9277ee1.png)
 
-**Figure 1**.: docker containers and dependencies; slightly outdated.
+**Figure 1**.: docker containers and dependencies.
 
 ### Trying the analytics platform ###
 
-Check out the Signup page of the Frontend (default route `http://localhost:3000/api/proxy/afront/signup`; the `http://localhost:3000` part is the address where A2 can be found; all other RAGE Analytics services should be accessed using this prefix) and create one account for a developer, a teacher and a student (you can select what type of account to create by choosing the correct icon on top of the "create my account" button).
+Check out the Signup page of the Frontend: its default route is `http://localhost:3000/api/proxy/afront/signup`. A2 can be found at `http://localhost:3000`; all other RAGE Analytics services should be accessed using this prefix. At the Signup page you may create one account for a developer, a teacher and a student, selecting the type of account by choosing the corresponding icon.
 
 ![9](https://cloud.githubusercontent.com/assets/5657407/10457705/b3f25f48-71c7-11e5-89ac-0e97ed3c077b.png)
 
@@ -22,10 +22,6 @@ Roles are defined as follows:
 
 #### Developer steps ####
 
-![image](https://cloud.githubusercontent.com/assets/5658058/10462405/d14eac9c-71de-11e5-8917-fbf2d33d75e5.png)
-
-**Figure 3**.: Creating games as a developer. 
-
 1. Create a game and make it public (see Figure 3). 
 
 2. Set up the provided [[Tracking code]], the game link and `collectorHost` values.
@@ -38,17 +34,21 @@ Roles are defined as follows:
 
 6. Wait for the people to play the game in order to see the [[OpenLRS dashboards|OpenLRS-Dashboards]].
 
+![image](https://cloud.githubusercontent.com/assets/5658058/10462405/d14eac9c-71de-11e5-8917-fbf2d33d75e5.png)
+
+**Figure 3**.: Creating games as a developer. 
+
 #### Teacher steps ####
-
-![image](https://cloud.githubusercontent.com/assets/5658058/10537265/d825ba24-73f0-11e5-918f-3daf47a119aa.png) 
-
-**Figure 4**.: Creating classes as a teacher.
 
 1. Create a class for a game (see Figure 4). 
 
 2. [[Set up a class]].
 
 3. Wait for the students to play the game in order to see the [[real-time Dashboards | Real time dashboards]].
+
+![image](https://cloud.githubusercontent.com/assets/5658058/10537265/d825ba24-73f0-11e5-918f-3daf47a119aa.png) 
+
+**Figure 4**.: Creating classes as a teacher.
 
 #### Student steps ####
 
