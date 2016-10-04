@@ -13,5 +13,5 @@ All this [information](https://github.com/e-ucm/a2/blob/master/routes/applicatio
 * Routes allowing unidentified requests: routes accessible without authentication. This can be a useful feature for applications that want to receive requests to some routes by not authenticated users.
 * Auto-roles, an array of roles that can be used to Sign Up the users.
 
-When an application is hooked up we can make request from a frontend (or client) to the application across this module. On this way the application has authentication and authorization. 
+When an application is hooked up we can make request from a frontend (or client) to the application across this module. This way the application will have authentication and authorization. 
 Also, all applications that use the module will have the same users database, so a user of [rage-analytics-backend](https://github.com/e-ucm/rage-analytics-backend) can use the same account in other registered applications.
