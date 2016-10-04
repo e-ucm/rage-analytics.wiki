@@ -3,6 +3,7 @@
   * **Developer's Guide**
     * [[Introduction]]
     * [[Quickstart]]
+    * [[Tracker]]
   * **A2**
     * [[A2 Admin view]]
     * [[Applications]]
