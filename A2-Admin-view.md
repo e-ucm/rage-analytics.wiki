@@ -21,7 +21,7 @@ This tab allows to add and edit the applications used by the [A2](https://github
 To add a new application the admin has two options: (1) add the application from a script (`Raw` button) or
  (2) use text-fields and boxes (`Wizard` button).
 
-More information about the applications, including their fields, can be found [here](https://github.com/e-ucm/rage-analytics/wiki/Applications).
+More information about the applications, including their fields, can be found in the [Applications wiki page](https://github.com/e-ucm/rage-analytics/wiki/Applications).
 
 #### Roles tab ####
 
