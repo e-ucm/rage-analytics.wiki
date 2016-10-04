@@ -2,7 +2,7 @@ The `Collector` endpoint is designed so that different tracking-clients can send
 
 The `Collector` endpoint exposes two main REST API calls that must be done in the correct order to be able to correctly send data:
 
-1.-  **POST `/api/collector/start/:trackingCode`**: this method must be invoked once every time a new tracking-session starts (for instance, a player connects to the game and we must send log data).
+1.-  **POST `/api/collector/start/:trackingCode`**: this method must be invoked once every time a new tracking session starts (for instance, a player connects to the game and we must send log data).
 
 _Requirements_:
 
