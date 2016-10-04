@@ -29,5 +29,7 @@ Roles and permissions can be changed in the roles tab.
 
 ![rolesview](https://cloud.githubusercontent.com/assets/5657407/10539400/a09d39d8-73ff-11e5-8213-3cdbf8851372.png)
 
-Each role has resources i.e. paths that the user with the role can access. Each resource has permissions which specify the kind of request the user can perform at a given resource: POST, PUT, DELETE, GET or * (all). More info. can be found in the [Roles wiki page](https://github.com/e-ucm/rage-analytics/wiki/Roles).
+Each role has resources i.e. paths that the user with the role can access. Each resource has permissions which specify the kind of request the user can perform at a given resource: POST, PUT, DELETE, GET or * (all). 
+
+More information about roles can be found in the [Roles wiki page](https://github.com/e-ucm/rage-analytics/wiki/Roles).
 
