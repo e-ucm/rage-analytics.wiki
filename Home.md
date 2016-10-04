@@ -18,8 +18,7 @@ Welcome to the Rage-Analytics Wiki!
     * [[Set up a class]]
     * [[Default realtime analysis]]
     * [[OpenLRS Dashboards]]
-  * **Real time analytics**
     * [[Real time dashboards]]
   * **Back end**
     * [[Back end collector]]
-  *  **[[Wiki Style Guide]]**
+  * **[[Wiki Style Guide]]**
