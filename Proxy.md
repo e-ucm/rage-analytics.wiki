@@ -1,4 +1,4 @@
-Once an application is registered with an unique prefix, A2 will serve as proxy for that application. Applications can also tell A2 which routes should be forward through proxy and which not.
+Once an application is registered with an unique prefix, A2 will serve as proxy for that application. Applications can also tell A2 which routes should be forwarded through proxy and which not.
 
 The next figure displays the main dependencies of A2 and steps followed when forwarding client requests through proxy:
 
