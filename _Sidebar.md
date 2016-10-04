@@ -6,9 +6,9 @@
     * Contributing
   * **A2**
     * [[Applications]]
-    * Architecture
-    * Proxy
-    * Roles
+    * [[Architecture]]
+    * [[Proxy]]
+    * [[Roles]]
   * **Real time analytics**
     * Analytics Dashboard
     * Default analytics
