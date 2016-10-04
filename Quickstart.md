@@ -30,13 +30,13 @@ Roles are defined as follows:
 
 2. Set up the provided [[Tracking code]], the game link and `collectorHost` values.
 
-3. Define a [[realtime analysis model|Analytics Setup: Default realtime analysis]].
+3. Define a [[realtime analysis model|Default-realtime-analysis]].
 
 4. Define an [[Analysis]] model.
 
-5. [[Add a game link|Analytics Setup: Adding game links]] where the students can play the game (this link will appear in the students view)
+5. [[Add a game link|Adding-game-links]] where the students can play the game (this link will appear in the students view)
 
-6. Wait for the people to play the game in order to see the [[OpenLRS dashboards|Analytics Setup: OpenLRS Dashboards]].
+6. Wait for the people to play the game in order to see the [[OpenLRS dashboards|OpenLRS-Dashboards]].
 
 #### Teacher steps ####
 
@@ -48,7 +48,7 @@ Roles are defined as follows:
 
 2. [[Set up a class]].
 
-3. Wait for the students to play the game in order to see the [[real-time Dashboards | Analytics Dashboard: Real time analytics]].
+3. Wait for the students to play the game in order to see the [[real-time Dashboards | Real time dashboards]].
 
 #### Student steps ####
 
