@@ -5,7 +5,7 @@
     * Quickstart
     * Contributing
   * **A2**
-    * Application
+    * [[Applications]]
     * Architecture
     * Proxy
     * Roles
