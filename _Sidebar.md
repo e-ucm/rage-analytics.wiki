@@ -6,9 +6,9 @@
     * [[Analysis]]
   * **A2**
     * [[A2 Admin view]]
-    * [[JSON Web Token]]
     * [[Applications]]
     * [[Roles]]
+    * [[JSON Web Token]]
     * [[Architecture]]
     * [[Proxy]]
   * **Analysis Setup**
