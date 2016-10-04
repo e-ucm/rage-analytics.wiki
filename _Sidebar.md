@@ -17,7 +17,6 @@
     * [[Set up a class]]
     * [[Default realtime analysis]]
     * [[OpenLRS Dashboards]]
-  * **Real time analytics**
     * [[Real time dashboards]]
   * **Back end**
     * [[Back end collector]]
