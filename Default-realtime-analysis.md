@@ -10,26 +10,170 @@ When the xAPI statements are sent to the [rage-analytics-realtime](https://githu
 
 ```javascript
 {
-               "var": {            // Each 'var updated' statement ends up here.
-                   "score": 296,
-                   "hasPickedValuableItem": true,
-                   "timeSpentInLevel": 1820000,
-                   "alias": "somePlayerAlias"
-               },
-               "zone": "zone7",    // The last 'zone' statement
-               "interact": {       // Interactions counting
-                   "tutorialButton": 2,
-                   "helpButton": 9
-               },
-               "choice": {         // Choices counting
-                   "preferredFood": {
-                       "pizza": 4
-                  },
-                   "favouriteItem": {
-                       "healthPotion": 9,
-                       "rusticSword": 4
-                   }
-               }
+
+        "progressed": { // progressed xAPI verb
+            "level": { // level xAPI activity type
+                "Atragantamiento": {
+                    "progress": 1
+                },
+                "Inconsciente": {
+                    "progress": 1
+                },
+                "DolorToracico": {
+                    "progress": 1
+                }
+            },
+            "serious-game": { // serious-game xAPI activity type
+                "JuegoCompleto": {
+                    "progress": 1
+                }
+            }
+        },
+        "selected": { // selected xAPI verb
+            "menu": { // menu xAPI activity type
+                "Inicio": {
+                    "Atragantamiento": 1,
+                    "Inconsciente": 1,
+                    "DolorToracico": 1
+                },
+                "ResumenAT": {
+                    "ResumenVideoHeimlich": 1,
+                    "Inicio": 1,
+                    "ResumenVideoIniciarTos": 1
+                },
+                "ResumenINC": {
+                    "Inicio": 1
+                },
+                "ResumenDT": {
+                    "Inicio": 1
+                }
+            },
+            "alternative": { // alternative xAPI activity type
+                "IniciarTos": {
+                    "Incorrect": 2,
+                    "VideoInciarTos": 1
+                },
+                "ColocacionHeimlich": {
+                    "ManosHeimlich": 1
+                },
+                "ManosHeimlich": {
+                    "ManosPechoHeimlich": 1
+                },
+                "ManosPechoHeimlich": {
+                    "VideoHeimlich": 1
+                },
+                "FormasEstimular": {
+                    "Incorrect": 1,
+                    "VideoEstimular": 1
+                },
+                "DondeCabeza": {
+                    "DondeMirar": 1,
+                    "DondeCabeza": 3
+                },
+                "DondeMirar": {
+                    "VideoMirarOirSentir": 1
+                },
+                "Posiciones": {
+                    "Incorrect": 2,
+                    "VideoCambiarPosicion": 2
+                },
+                "ComoAsistir": {
+                    "DolorToracico": 1
+                }
+            },
+            "question": { // question xAPI activity type
+                "ATNombreManiobra": {
+                    "Heimlich": 1
+                },
+                "NumeroEmergencias": {
+                    "112": 1
+                },
+                "INCQueSucede": {
+                    "Un hombre está inconsciente en el suelo": 1,
+                    "Hay un tio tirado en el suelo": 1
+                },
+                "INCAyuda": {
+                    "No hace falta  se como proceder": 1
+                },
+                "DTQueSucede": {
+                    "¡Un hombre se está cogiendo el pecho y no puede respirar!": 1
+                },
+                "DTAyuda": {
+                    "No es necesario  se como proceder": 1
+                },
+                "INCQueHacerSilla": {
+                    "Recostar en el suelo": 1
+                }
+            }
+        },
+        "initialized": { // initialized xAPI verb
+            "level": { // level xAPI activity type
+                "Atragantamiento": 1,
+                "Inconsciente": 1,
+                "DolorToracico": 1
+            },
+            "serious-game": { // serious-game xAPI activity type
+                "JuegoCompleto": 3
+            }
+        },
+        "interacted": { // interacted xAPI verb
+            "non-player-character": { // non-player-character xAPI activity type
+                "Persona": 2,
+                "Victima": 7,
+                "Telefono": 2,
+                "PersonaParada": 9,
+                "PersonaSentada": 3
+            }
+        },
+        "accessed": { // accessed xAPI verb
+            "cutscene": { // cutscene xAPI activity type
+                "VideoInciarTos": 1,
+                "VideoHeimlich": 1,
+                "ResumenVideoIniciarTos": 1,
+                "ResumenVideoHeimlich": 1,
+                "VideoEstimular": 1,
+                "VideoCambiarPosicion": 2,
+                "VideoMirarOirSentir": 1
+            },
+            "area": { // area xAPI activity type
+                "FinAtragantamiento": 1,
+                "Final": 1,
+                "MensajeBuenTrabajo": 1
+            }
+        },
+        "skipped": { // skipped xAPI verb
+            "cutscene": { // cutscene xAPI activity type
+                "VideoInciarTos": 1,
+                "VideoHeimlich": 1,
+                "ResumenVideoIniciarTos": 1,
+                "VideoEstimular": 1,
+                "ResumenVideoHeimlich": 1,
+                "VideoMirarOirSentir": 1,
+                "VideoCambiarPosicion": 2
+            }
+        },
+        "completed": { // completed xAPI verb
+            "level": { // level xAPI activity type
+                "Atragantamiento": {
+                    "success": true,
+                    "score": 0.9
+                },
+                "Inconsciente": {
+                    "success": true,
+                    "score": 0.7
+                },
+                "DolorToracico": {
+                    "success": true,
+                    "score": 0.4
+                }
+            },
+            "serious-game": { // serious-game xAPI activity type
+                "JuegoCompleto": {
+                    "success": true,
+                    "score": 0.6666667
+                }
+            }
+        }
 }
 ```
 
