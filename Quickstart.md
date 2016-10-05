@@ -2,8 +2,7 @@ Start by following the steps described in the [readme](https://github.com/e-ucm/
 
 Once all docker containers are up and running correctly, you should have something similar to the following architecture:
 
-![docker containers and dependencies in rage-analytics](https://cloud.githubusercontent.com/assets/5658058/14140714/fb5b18d8-f67a-11e5-9b9c-41efd9277ee1.png)
-
+![architecture-3-style-unified-and-updated pptx 5](https://cloud.githubusercontent.com/assets/19714314/19107320/eae01d18-8aeb-11e6-9ae6-a39cb1986d1c.png)
 **Figure 1**.: docker containers and dependencies.
 
 ### Trying the analytics platform ###
