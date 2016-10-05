@@ -4,7 +4,7 @@ _Options related to adding and configuring game analytics are  currently being r
 
 ***
 
-A realtime analysis model is defined by the developer for each game. The realtime analysis model is used by the default analysis to define how realtime data will be visualized (in [[realtime dashboards|Game Analytics Dashboard: Real time analytics]] during a class).
+A realtime analysis model is defined by the developer for each game. The realtime analysis model is used by the default analysis to define how realtime data will be visualized (in [[real time dashboards]] during a class).
 
 When the xAPI statements are sent to the [rage-analytics-realtime](https://github.com/e-ucm/rage-analytics-realtime) module they are [transformed](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/gleaner/realtime/topologies/RealtimeTopology.java#L30) to keep the gameplay state for each player, with the following format.
 
