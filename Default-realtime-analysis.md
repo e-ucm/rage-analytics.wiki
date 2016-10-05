@@ -10,7 +10,6 @@ When the xAPI statements are sent to the [rage-analytics-realtime](https://githu
 
 ```javascript
 {
-
         "progressed": { // progressed xAPI verb
             "level": { // level xAPI activity type
                 "Atragantamiento": {
@@ -177,26 +176,22 @@ When the xAPI statements are sent to the [rage-analytics-realtime](https://githu
 }
 ```
 
+The realtime analysis model can only be defined by a `developer` since only game developers know what variables and xAPI statements are sent from the game. 
+
+To define a realtime analysis model that is compatible with the default analysis we must configure the field `Alias`, i.e. the name a given player will receive.
+
+Now that we have configured the basic information we can start defining as many warning and alerts as we want:
+
+1. A `Warning` is a message displayed when a condition is satisfied. It is considered to be less urgent than an alert and might not require immediate action from the teacher. E.g. you can have an `inactivity` variable (measured in seconds) tracked from the game and display the message `This user might be inactive` when the condition `this.var.inactivity > 60` is satisfied. Has the following fields:
+    * `Message` string to be shown when the condition is satisfied (true).
+    * `Condition` a JavaScript expression returning `true` or `false`.
+2. An `Alert` is a message that requires immediate action from the teacher.
+    * `Message` string to be displayed if the `Value` is higher than the `Maximum difference` field.
+    * `Value` a JavaScript expression that should return a numeric value.
+    * `Maximum difference` a numeric field compared to the `Value` field.
+
+The developer can access and modify this information through the configuration view:
 
 ![image](https://cloud.githubusercontent.com/assets/5658058/10462894/7c3b3a56-71e1-11e5-9789-ef352a36162d.png)
 
 **Figure 1**.: An example realtime analysis model for the default realtime analysis.
-
-The realtime analysis model can only be defined by a `developer` since only game developers know what variables and xAPI statements are sent from the game. 
-
-To define a realtime analysis model that is compatible with the default analysis we must configure the following fields in a JavaScript-like language:
-
-1. `Alias` is the name a given player will receive.
-2. `Score` how the player's score is computed. A good practice is to track a variable called `score` so that you can easily set up this value like this `this.var.score`.
-3. `Max Score` is the maximum achievable score (used to compute a score percentage).
-4. `Progress` How the progress of the player is computed (should be a float value between 0 and 1).
-
-Now that we have configured the basic information we can start defining as many warning and alerts as we want.
-
-1. A `Warning` is a message displayed when a condition is satisfied. It is considered to be less urgent than an alert and might not require inmediate action from the teacher. E.g. you can have an `inactivity` variable (measured in seconds) tracked from the game and display the message `This user might be inactive` when the condition `this.var.inactivity > 60` is satisfied. Has the following fields:
-    * `Message` string to be shown when the condition is satisfied (true).
-    * `Condition` a JavaScript expression returning `true` or `false`.
-2. An `Alert` is a message that requires inmediate action from the teacher.
-    * `Message` string to be displayed if the `Value` is higher than the `Maximum difference` field.
-    * `Value` a JavaScript expression that should return a numeric value.
-    * `Maximum difference` a numeric field compared to the `Value` field.
