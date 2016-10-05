@@ -84,10 +84,11 @@ The default topology uses the [Storm Trident API](http://storm.apache.org/releas
 1.  Persist the analyzed data to Mongo and Elasticsearch so that we can start configuring visualizations.
 
 # Select the Index
+Kibana uses this index to know where it should store the data. We can create a file with our own index and upload it or directly write it inside the JSON text area. This text area has the default index as an example.
+
 ![2_select_index](https://cloud.githubusercontent.com/assets/5658058/16236615/505cf8c0-37d9-11e6-9e29-22610856feb7.png)
 **Figure 2**.: index selection.
 
-Kibana uses this index to know where it should store the data. We can create a file with our own index and upload it or directly write it inside the JSON text area. This text area has the default index as an example.
 Kibana and Elastic Search use "Index Patterns" to describe the structure of the data that they display or query. Your analysis should bundle an Index Pattern.
 
 ## The Default Index
@@ -95,10 +96,10 @@ Kibana and Elastic Search use "Index Patterns" to describe the structure of the 
 A default index is registered when the system starts. The default index is configured to connect Kibana default visualizations with the results from the Storm Flux realtime analysis. An example of the default index can be found [here](https://github.com/e-ucm/rage-analytics-backend/blob/master/lib/kibana/defaultIndex.js).
 
 # Select Visualizations
+We have to upload the visualizations that we want to use to show the results of the analysis. For that, we can upload a file with the visualization or write it in the textarea. The visualization is stored in the server as a template so they can be used in several games. All added visualizations will be displayed as a list. We can choose what visualizations we want to use in the current game.
+
 ![3_select_visualizations](https://cloud.githubusercontent.com/assets/5658058/16236616/505f0700-37d9-11e6-914e-f34ad928f39c.png)
 **Figure 3**.: visualizations selection.
-
-We have to upload the visualizations that we want to use to show the results of the analysis. For that, we can upload a file with the visualization or write it in the textarea. The visualization is stored in the server as a template so they can be used in several games. All added visualizations will be displayed as a list. We can choose what visualizations we want to use in the current game.
 
 Visualization templates describe families of graphics and plots; a Visualization Template, when, combined with fields from an Index Pattern, fully describes a visualization, which can then be populated with data.
 
@@ -154,24 +155,25 @@ Examples of some of the default visualizations:
 **Figure 13**.: activity per session visualization.
 
 # Configure Fields
+Once we have selected the index and visualizations that you want to display to the teacher, we have to choose which fields each visualization will use. Displayed as a table, with a visualization field list, we can select the fields of our analysis (index). We can upload a single display for different games, and configure fields that must be used in each game.
+
 ![4_configure_fields](https://cloud.githubusercontent.com/assets/5658058/16236617/5065250e-37d9-11e6-9073-2aba0b16c4e6.png)
-Once we have selected the index and visualizations that you want to display to the teacher, we have to choose which fields will use each visualization. Displayed as a table, with a visualization field list, we can use the dropdowns to select the fields of our analysis (index). We can upload a single display for different games, and configure fields that must be used in each game.
+**Figure 14**.: fields configuration.
 
 # Test the Configuration
+Following the previous steps, we have correctly configured the dashboards available to a user with the teacher role. If we wish to test the visualizations and the available analysis we can add a statements file with xAPI straces (JSON-formatted). The format of the JSON file is defined [here](https://github.com/e-ucm/rage-analytics-backend/blob/master/routes/sessions.js#L361). You can obtain an example file with data to test your visualizations [here](https://github.com/RotaruDan/rage-analytics/files/326087/statements.txt). A dashboard with the selected visualizations will be displayed:
+
 ![all_session](https://cloud.githubusercontent.com/assets/5658058/16236604/4f932978-37d9-11e6-9421-c1546b9e7a36.png)
-Following the previous steps, we have correctly configured the dashboards available to an user with the “teacher” role. If we wish to test the visualizations and the available analysis we can add a statements file with xAPI Statement straces (JSON-formatted). The format of the JSON is defined here: https://github.com/e-ucm/rage-analytics-backend/blob/master/routes/sessions.js#L338. 
+**Figure 15**.: configuration test result. 
 
-[statements.txt](https://github.com/RotaruDan/rage-analytics/files/326087/statements.txt) is an example file with testing
-data that can be used to test the visualizations.
-
-A dashboard with the selected visualizations will be displayed. 
-
-Note that if the visualizations display zero results, (e.g. 'No results found' message): 
+Note that if the visualizations display zero results, it can be caused because of the lack of data to fillthe given visualization, in which case we will need to use a bigger testing set: 
 
 ![no_results](https://cloud.githubusercontent.com/assets/5658058/16336580/d648b76c-3a0e-11e6-859e-d8b41a618db8.png)
+**Figure 16**.: no results message. 
 
-This can be caused because of the lack of data to fil lthe given visualization, in which case we will need to use a bigger testing set. It can also be caused because the testing data uses a different timeframe that the established by the dashboard. In order to set a personalized timeframe, we will have to define the time range used by the dashboard and, posibly, the auto-refresh rate.
+It can also be caused because the testing data uses a different time-frame that the established by the dashboard. In order to set a personalized time-frame, we will have to define the time range used by the dashboard and, possibly, the auto-refresh rate:
 
 ![time_frame](https://cloud.githubusercontent.com/assets/5658058/16336581/d6490636-3a0e-11e6-864a-f17316dcf40d.png)
+**Figure 17**.: set a time-frame in Kibana. 
 
-Once a game has correctly been configured, the defined visualizations (dashboards) will be available for the teacher when a “class” (session) is created.
+Once a game has correctly been configured, the defined visualizations (and dashboards) will be available for the teacher when a class (session) is created.
