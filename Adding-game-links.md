@@ -1,17 +1,11 @@
-### Deprecation Warning
+The game link is a connection between the game model and the actual game page. The developer must set up a correct link to the game page when the game model has been created and [configured](https://github.com/e-ucm/rage-analytics/wiki/Tracking-code#setting-up-the-tracking-code). The game link can be added from the developer configuration page:
 
-_Options related to adding and configuring game analytics are  currently being revised, to improve integration with the new [Kibana](https://www.elastic.co/products/kibana)-based dashboards_
+![add_game_links_1](https://cloud.githubusercontent.com/assets/19714314/19109870/94c2f52a-8af7-11e6-8c6a-56556fb4c379.png)
 
-***
+**Figure 1**.: configuration view within the game analytics setup screen, with empty game-link. Clicking the highlighted link will allow a game link to be specified.
 
-The game link is a connection between the game model and the actual game page. The developer must set up a correct link to the game page when the game model has been created and [configured](https://github.com/e-ucm/rage-analytics/wiki/Tracking-code#setting-up-the-tracking-code).
+For desktop and mobile games (Android, iOS, Windows Phone) the link can point to their download page. A good practice for an HTML5 game is to directly link to the page where the game can be played. The students can access this link when they log in.
 
-![link](https://cloud.githubusercontent.com/assets/5657407/10538892/faf55978-73fb-11e5-8cd7-49a6a13f41fd.png)
+![add_game_link_22](https://cloud.githubusercontent.com/assets/19714314/19110142/d4354180-8af8-11e6-8259-888570844032.png)
 
-**Figure 1**.: **configuration** view within the game analytics setup screen, with empty game-link. Clicking the highlighted link will allow a game link to be specified.
-
-For desktop and mobile (Android, iOS, Windows Phone) games the link can point to their download page. A good practice, for an HTML5 game, is to directly link to the page where the game can be played. The students can access this link when they log in.
-
-![image](https://cloud.githubusercontent.com/assets/5658058/10539875/584012e2-7403-11e5-8269-30c46eb7b1ff.png)
-
-**Figure 2**.: close-up of the **information** view within the analytics setup screen. The arrow points to the game-link that was set up in Fig. 1
+**Figure 2**.: information view within the analytics setup screen. The arrow points to the game-link that was set up in Figure 1
