@@ -4,6 +4,5 @@ A2’s main flows are illustrated in Figure 1: users can register, login, and ac
 
 This figure displays the main types of requests handled by A2. From top to bottom: user registration, user login, server-side application registration, and client request auth & forwarding.
 
-![image01](https://cloud.githubusercontent.com/assets/5658058/13121389/7174889a-d5b2-11e5-9065-fe9903bbdd50.png)
-
+![architecture-3-style-unified-and-updated pptx](https://cloud.githubusercontent.com/assets/19714314/19107312/e18ce494-8aeb-11e6-8b20-2371bed7290c.png)
 **Figure 1**.: requests handled by A2.
