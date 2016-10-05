@@ -2,6 +2,5 @@ Once an application is registered with an unique prefix, A2 will serve as proxy 
 
 The next figure displays the main dependencies of A2 and steps followed when forwarding client requests through proxy:
 
-![image00](https://cloud.githubusercontent.com/assets/5658058/13121374/66a9c22c-d5b2-11e5-9e86-bc28c4476d9e.png)
-
+![architecture-3-style-unified-and-updated pptx 3](https://cloud.githubusercontent.com/assets/19714314/19107317/e7a615e4-8aeb-11e6-9cc8-e8496019f972.png)
 **Figure 1**.: A2 dependencies and steps through proxy.
