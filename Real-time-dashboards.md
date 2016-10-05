@@ -4,7 +4,7 @@ _Options related to game analytics dashboards are currently being revised, to im
 
 ***
 
-The realtime dashboards are visualizations created as a result of applying a defined [[analysis model|Analytics Setup: Default realtime analysis]] to the gameplay state data produced by the [rage-analytics-realtime module](https://github.com/e-ucm/rage-analytics-realtime).
+The realtime dashboards are visualizations created as a result of applying a defined [[analysis model|default realtime analysis]] to the gameplay state data produced by the [rage-analytics-realtime module](https://github.com/e-ucm/rage-analytics-realtime).
 
 _These dashboards are only available from the within the rage-analytics-frontend to users with a teacher profile._
 
