@@ -169,11 +169,13 @@ Following the previous steps, we have correctly configured the dashboards availa
 Note that if the visualizations display zero results, it can be caused because of the lack of data to fillthe given visualization, in which case we will need to use a bigger testing set: 
 
 ![no_results](https://cloud.githubusercontent.com/assets/5658058/16336580/d648b76c-3a0e-11e6-859e-d8b41a618db8.png)
+
 **Figure 16**.: no results message. 
 
 It can also be caused because the testing data uses a different time-frame that the established by the dashboard. In order to set a personalized time-frame, we will have to define the time range used by the dashboard and, possibly, the auto-refresh rate:
 
 ![time_frame](https://cloud.githubusercontent.com/assets/5658058/16336581/d6490636-3a0e-11e6-864a-f17316dcf40d.png)
+
 **Figure 17**.: set a time-frame in Kibana. 
 
 Once a game has correctly been configured, the defined visualizations (and dashboards) will be available for the teacher when a class (session) is created.
