@@ -10,7 +10,7 @@ Rage-analytics is composed by several modules:
 3. [rage-analytics-frontend](https://github.com/e-ucm/rage-analytics-frontend) - Analysis configuration and dashboards
 4. Other projects such as [LostInSpace](https://github.com/e-ucm/lostinspace), [Countrix](https://github.com/e-ucm/countrix), [easy-collections](https://github.com/e-ucm/easy-collections), [dockerized-storm](https://github.com/e-ucm/dockerized-storm), and so on.
 
-![architecture-3-style-unified-and-updated pptx 2](https://cloud.githubusercontent.com/assets/19714314/19107315/e5a8e1ea-8aeb-11e6-9b1d-a2b788e7b5fe.png)
+![architecture-3-style-unified-and-updated pptx](https://cloud.githubusercontent.com/assets/19714314/19107842/79857a0c-8aee-11e6-8566-9147a8dccb1b.png)
 **Figure 1**.: RAGE modules overview.
 
 The A2 project holds the authorization & authentication functionality as well as the users and applications management (registration, login, password recovery, etc.). Applications have to tell the main project A2 what roles and resources need authorization. 
