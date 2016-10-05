@@ -23,7 +23,7 @@ The tracker exposes an API designed to collect, analyze and visualize the data. 
 
 A **gameplay** is the flow of interactions that a player performs over these game objects in a sequential order.
 
-The main typed of game objects supported are:
+The main types of game objects supported are:
 
 * [Completable](https://github.com/e-ucm/unity-tracker/blob/master/Tracker/Format/CompletableTracker.cs)
 * [Accessible](https://github.com/e-ucm/unity-tracker/blob/master/Tracker/Format/AccessibleTracker.cs)
