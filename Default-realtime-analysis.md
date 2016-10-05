@@ -176,7 +176,7 @@ To define a realtime analysis model that is compatible with the default analysis
 
 Now that we have configured the basic information we can start defining as many warning and alerts as we want:
 
-1. A `Warning` is a message displayed when a condition is satisfied. It is considered to be less urgent than an alert and might not require immediate action from the teacher. E.g. you can have a seconds variable obtained from tracked information from the game and display the message `This user has been inactive for at least 2 minutes` when the condition `seconds > 120 && seconds < 1800` is satisfied. A warning has the following fields:
+1. A `Warning` is a message displayed when a condition is satisfied. It is considered to be less urgent than an alert and might not require immediate action from the teacher. E.g. you can have a seconds variable obtained from tracked information from the game and display the message `This user has been inactive for at least two minutes` when the condition `seconds > 120 && seconds < 1800` is satisfied. A warning has the following fields:
     * `Message` string to be shown when the condition is satisfied.
     * `Condition` a JavaScript expression returning `true` or `false`.
 2. An `Alert` is a message that requires immediate action from the teacher.
