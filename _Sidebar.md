@@ -15,8 +15,9 @@
     * [[Adding game links]]
     * [[Tracking code]]
     * [[Set up a class]]
-    * [[Default realtime analysis]]
     * [[OpenLRS Dashboards]]
+  * **Real-time**
+    * [[Default realtime analysis]]
     * [[Real time dashboards]]
   * **Back end**
     * [[Back end collector]]
