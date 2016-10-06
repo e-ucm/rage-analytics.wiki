@@ -14,6 +14,11 @@
     * [[Real time dashboards]]
   * **[[Analytics Front-end | Front end Overview]]**
     * [[Analysis configuration]]
+      * [1.Select the analysis](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#select-the-analysis)
+      * [2.Select the index] (https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#select-the-index)
+      * [3.Select visualizations](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#select-visualizations)
+      * [4.Configure fields](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#configure-fields)
+      * [5.Test the configuration](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#test-the-configuration)
     * [[Default visualizations]]
     * [[Adding game links]]
     * [[Tracking code]]
