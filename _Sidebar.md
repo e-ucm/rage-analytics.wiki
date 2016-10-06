@@ -1,27 +1,22 @@
 # Table of Contents
-  * **Developer Guide**
-    * [[Rage analytics Overview]]
+  * **[[Developer Guide || Rage analytics Overview]]
     * [[Quickstart]]
     * [[Tracker]]
-  * **A2**
-    * [[A2 Overview]]
+  * **[[A2 | A2 Overview]] **
     * [[A2 Admin view]]
     * [[Applications]]
     * [[Roles]]
     * [[Architecture]]
     * [[Proxy]]
     * [[JSON Web Token]]
-  * **Analytics Real-time**
-    * [[Real time Overview]]
+  * **[[Analytics Real-time | Real time Overview]] **
     * [[Default realtime analysis]]
     * [[Real time dashboards]]
-  * **Analytics Front-end**
-    * [[Front end Overview]]
+  * **[[Analytics Front-end | Front end Overview]] **
     * [[Analysis]]
     * [[Adding game links]]
     * [[Tracking code]]
     * [[Set up a class]]
     * [[OpenLRS Dashboards]]
-  * **Analytics Back-end**
-    * [[Back end Overview]]
+  * **[[Analytics Back-end | Back end Overview]] **
     * [[Back end collector]]
