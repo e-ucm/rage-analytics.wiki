@@ -6,7 +6,7 @@
     * [[A2 Admin view]]
     * [[Applications]]
     * [[Roles]]
-    * [[Architecture]]
+    * [[Architecture | A2 Architecture]]
     * [[Proxy]]
     * [[JSON Web Token]]
   * **[[Analytics Real-time | Real time Overview]] **
