@@ -11,7 +11,7 @@ Check out the Signup page of the Frontend: its default route is `http://localhos
 
 ![9](https://cloud.githubusercontent.com/assets/5657407/10457705/b3f25f48-71c7-11e5-89ac-0e97ed3c077b.png)
 
-**Figure 2**.: sign-up page. _Access to this page should only be available to properly authorized users in production environments_
+**Figure 2**.: front-end sign-up page. _Access to this page should only be available to properly authorized users in production environments_
 
 Roles are defined as follows:
 
@@ -35,7 +35,7 @@ Roles are defined as follows:
 
 ![image](https://cloud.githubusercontent.com/assets/5658058/10462405/d14eac9c-71de-11e5-8917-fbf2d33d75e5.png)
 
-**Figure 3**.: Creating games as a developer. 
+**Figure 3**.: developers can add a new game from the front-end. 
 
 #### Teacher steps ####
 
@@ -47,7 +47,7 @@ Roles are defined as follows:
 
 ![image](https://cloud.githubusercontent.com/assets/5658058/10537265/d825ba24-73f0-11e5-918f-3daf47a119aa.png) 
 
-**Figure 4**.: Creating classes as a teacher.
+**Figure 4**.: teachers can set-up a new class from the front-end.
 
 #### Student steps ####
 

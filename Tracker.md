@@ -38,4 +38,4 @@ The tracker is implemented in the following technologies:
 * Libgdx (Java) ([GitHub Repo](https://github.com/e-ucm/libgdx-tracker))
 
 ![architecture-3-style-unified-and-updated pptx 1](https://cloud.githubusercontent.com/assets/19714314/19107313/e37be3e0-8aeb-11e6-8d24-d8c7a711856a.png)
-**Figure 1**.: tracker connections to RAGE.
+**Figure 1**.: an overview of the different tracker implementations and their connections to RAGE.

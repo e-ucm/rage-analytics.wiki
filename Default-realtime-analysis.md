@@ -188,10 +188,10 @@ The developer can access and modify this information through the configuration v
 
 ![firstaidgame_analysis_config](https://cloud.githubusercontent.com/assets/19714314/19113812/995e0ed0-8b0b-11e6-8040-6416b00a7b78.png)
 
-**Figure 1**.: An example realtime analysis model for the default realtime analysis.
+**Figure 1**.: warnings set-up example for the default realtime analysis.
 
 The teacher will then receive the corresponding warnings and alerts in the visualizations view:
 
 ![users_table](https://cloud.githubusercontent.com/assets/19714314/19113815/9a75f292-8b0b-11e6-9722-27bf30bb2330.jpg)
 
-**Figure 2**.: Alerts and warnings view for the teacher.
+**Figure 2**.: teachers obtain alerts and warnings information for each student at real-time.

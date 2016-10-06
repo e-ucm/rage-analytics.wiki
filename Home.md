@@ -19,6 +19,7 @@ Welcome to the **Rage-Analytics Wiki**!
     * [[Real time dashboards]]
   * **[[Analytics Front-end | Front end Overview]]**
     * [[Analysis]]
+    * [[Default visualizations]]
     * [[Adding game links]]
     * [[Tracking code]]
     * [[Set up a class]]

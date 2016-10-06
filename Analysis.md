@@ -5,7 +5,7 @@ RAGE Analytics provides a way of defining the type of analysis that is performed
 This step allows the developer to define a customized analysis package that will be used to process the analysis data. 
 
 ![1_select_analysis](https://cloud.githubusercontent.com/assets/5658058/16236614/505a8c16-37d9-11e6-922f-cf98d3b5a9d5.png)
-**Figure 1**.: analysis selection.
+**Figure 1**.: developers can select either the a personalized analysis or the default analysis.
 
 ## The Analysis package
 
@@ -87,7 +87,7 @@ The default topology uses the [Storm Trident API](http://storm.apache.org/releas
 Kibana uses this index to know where it should store the data. We can create a file with our own index and upload it or directly write it inside the JSON text area. This text area has the default index as an example.
 
 ![2_select_index](https://cloud.githubusercontent.com/assets/5658058/16236615/505cf8c0-37d9-11e6-9e29-22610856feb7.png)
-**Figure 2**.: index selection.
+**Figure 2**.: developers can select an index template or use the default index.
 
 Kibana and Elastic Search use "Index Patterns" to describe the structure of the data that they display or query. Your analysis should bundle an Index Pattern.
 
@@ -99,7 +99,7 @@ A default index is registered when the system starts. The default index is confi
 We have to upload the visualizations that we want to use to show the results of the analysis. For that, we can upload a file with the visualization or write it in the textarea. The visualization is stored in the server as a template so they can be used in several games. All added visualizations will be displayed as a list. We can choose what visualizations we want to use in the current game.
 
 ![3_select_visualizations](https://cloud.githubusercontent.com/assets/5658058/16236616/505f0700-37d9-11e6-914e-f34ad928f39c.png)
-**Figure 3**.: visualizations selection.
+**Figure 3**.: developers can select a visualizations template or some of the default visualizations.
 
 Visualization templates describe families of graphics and plots; a Visualization Template, when, combined with fields from an Index Pattern, fully describes a visualization, which can then be populated with data.
 
@@ -107,52 +107,7 @@ Visualization templates describe families of graphics and plots; a Visualization
 
 We use Kibana as our dashboard engine. Kibana is a powerful dashboard configuration tool and we can use it to define our own customized visualizations. Kibana has a [user guide](https://www.elastic.co/guide/en/kibana/5.0/visualize.html) about visualizations configuration. Once we have configured our dashboard, we will have to [export](https://www.elastic.co/guide/en/kibana/5.0/managing-saved-objects.html) the information related with the attached index and the visualization as JSON objects and import them into RAGE.
 
-## The Default Visualizations
-
-Some default visualizations are registered when the system starts. The default visualizations use the default index (also registered when the system starts) to query data from Elasticsearch and display the data in a predefined format. The default visualizations can be found [here](https://github.com/e-ucm/rage-analytics-backend/blob/master/lib/kibana/defaultVisualizations.js).
-
-
-Examples of some of the default visualizations:
-
-![total_session_players](https://cloud.githubusercontent.com/assets/5658058/16264796/d16ae29a-387b-11e6-861e-5ebb8218ada0.png)
-
-**Figure 4**.: number of players visualization.
-
-![total_session_traces_count](https://cloud.githubusercontent.com/assets/5658058/16264795/d1661152-387b-11e6-97da-5cd55c064d43.png)
-
-**Figure 5**.: number of session traces visualization.
-
-![different_alternatives_preferred](https://cloud.githubusercontent.com/assets/5658058/16264794/d15697ae-387b-11e6-93dc-1bc08fec424d.png)
-
-**Figure 6**.: number of different alternatives preferred visualization.
-
-![average_score_per_player](https://cloud.githubusercontent.com/assets/5658058/16264793/d1429a9c-387b-11e6-8087-babd28e8909e.png)
-
-**Figure 7**.: average score per player visualization.
-
-![activity_session](https://cloud.githubusercontent.com/assets/5658058/16264502/52d8fd6e-387a-11e6-9a1b-c2eae32220a9.png)
-
-**Figure 8**.: sessions over time visualization.
-
-![alternatives_count_session](https://cloud.githubusercontent.com/assets/5658058/16236607/5035ee06-37d9-11e6-88d3-bbba76c0880f.png)
-
-**Figure 9**.: alternatives per player visualization.
-
-![alternatives_responses_session](https://cloud.githubusercontent.com/assets/5658058/16236609/5036e216-37d9-11e6-8ca7-c6a91c67f321.png)
-
-**Figure 10**.: alternatives responses visualization.
-
-![players_activity_over_time_session](https://cloud.githubusercontent.com/assets/5658058/16236608/503684ce-37d9-11e6-80b0-819a0c970fec.png)
-
-**Figure 11**.: players activity over time visualization.
-
-![xapi_verbs_session](https://cloud.githubusercontent.com/assets/5658058/16236612/50506718-37d9-11e6-9c6b-9d70e272ccb9.png)
-
-**Figure 12**.: xAPI verbs visualization.
-
-![activity_count_per_player_session](https://cloud.githubusercontent.com/assets/5658058/16236618/506ec51e-37d9-11e6-8feb-3506877808b2.png)
-
-**Figure 13**.: activity per session visualization.
+It is also possible to use the set of [[default visualizations]].
 
 # Configure Fields
 Once we have selected the index and visualizations that you want to display to the teacher, we have to choose which fields each visualization will use. Displayed as a table, with a visualization field list, we can select the fields of our analysis (index). We can upload a single display for different games, and configure fields that must be used in each game.
