@@ -8,7 +8,6 @@ Welcome to the **Rage-Analytics Wiki**!
     * [[Introduction]]
     * [[Quickstart]]
     * [[Tracker]]
-    * [[Analysis]]
   * **A2**
     * [[A2 Admin view]]
     * [[Applications]]
@@ -16,14 +15,15 @@ Welcome to the **Rage-Analytics Wiki**!
     * [[Architecture]]
     * [[Proxy]]
     * [[JSON Web Token]]
-  * **Analysis Setup**
+  * **Front-end**
+    * [[Analysis]]
     * [[Adding game links]]
     * [[Tracking code]]
     * [[Set up a class]]
     * [[OpenLRS Dashboards]]
+  * **Back-end**
+    * [[Back end collector]]
   * **Real-time**
     * [[Default realtime analysis]]
     * [[Real time dashboards]]
-  * **Back end**
-    * [[Back end collector]]
   * **[[Wiki Style Guide]]**
