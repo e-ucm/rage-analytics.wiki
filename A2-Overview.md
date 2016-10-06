@@ -5,6 +5,6 @@ For more information, you can check out the following sub-sections:
 * The [[A2 Admin view]] is the administration view that allows to manage user, roles and applications.
 * [[Applications]] are different services used by this module to manage their users authentication and authorization.
 * Different [[roles | Roles]] are assigned to users to control the information they can access.
-* The [[architecture]]of A2.
+* The [[architecture | A2 architecture]] of A2.
 * The [[proxy]] component of A2.
-* [[JSON Web Token]]is used to handle requests.
+* [[JSON Web Token]] is used to handle requests.
