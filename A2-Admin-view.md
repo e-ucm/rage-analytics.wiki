@@ -1,6 +1,6 @@
 ### The administration frontend ###
 
-The [A2](https://github.com/e-ucm/a2) project has a administration view to manage the users, roles and applications. The user that logs into A2 must have the `admin` role in order to access these options. In the default installation, a `root` user with password `root` is created when the application is first launched (default admin username and password are configurable both in A2 and through docker-compose.yml environment variables).
+The [A2](https://github.com/e-ucm/a2) project has a administration view to manage the users, roles and applications. The user that logs into A2 must have the `admin` role in order to access these options. In the default installation, a `root` user with password `root` is created when the application is first launched (default `admin` username and password are configurable both in A2 and through docker-compose.yml environment variables).
 
 The administration view has three main tabs (users, applications and roles) detailed below.
 
@@ -16,7 +16,7 @@ The users tab allows you to change the role of a user, as well as other user inf
 
 #### Applications tab ####
 
-This tab allows to add and edit the applications used by the [A2](https://github.com/e-ucm/a2) module, which include the [frontend](https://github.com/e-ucm/rage-analytics-frontend), [backend](https://github.com/e-ucm/rage-analytics-backend) and [kibana](https://github.com/e-ucm/kibana).
+This tab allows to add and edit the applications used by the [A2](https://github.com/e-ucm/rage-analytics/wiki/A2-Overview) module, which include the [frontend](https://github.com/e-ucm/rage-analytics/wiki/Front-end-Overview) and the [backend](https://github.com/e-ucm/rage-analytics/wiki/Back-end-Overview).
 
 ![applicationsview](https://cloud.githubusercontent.com/assets/5657407/10539399/a09ce780-73ff-11e5-947e-8a5758593148.png)
 **Figure 3**.: the applications tab in the administration view allows to edit the applications information.

@@ -6,6 +6,6 @@ When designing an application we might need to avoid that malicious users access
 
 The A2 module, provides a REST API with the routes to manage users, their roles and also check the authentication and authorization.
 
-The module uses ACL (Access Control Lists - [node_acl](https://github.com/OptimalBits/node_acl)) for the roles administration. The roles have permissions over their resources (RESTful HTTP routes, e.g. ‘/users’) and the permissions are actions that can be performed by the given role over the resources (the HTTP request type, e.g. ‘GET’, ‘POST’, ‘PUT’, ‘DELETE’ or *).
+The module uses ACL (Access Control Lists - [node_acl](https://github.com/OptimalBits/node_acl)) for the roles administration. The roles have permissions over their resources (RESTful HTTP routes, e.g. `/users`) and the permissions are actions that can be performed by the given role over the resources (the HTTP request type, e.g. `GET`, `POST`, `PUT`, `DELETE` or `*`).
 
-The users with `admin` role can change the roles, resources and permissions. They can also add or remove a role from a specific user. (Note: an admin user can remove the admin role from another user but it cannot remove the admin role from itself as there must always be at least one admin in the database.)
+The users with `admin` role can change the roles, resources and permissions. They can also add or remove a role from a specific user. (Note: an `admin` user can remove the admin role from another user but it cannot remove the `admin` role from itself as there must always be at least one admin in the database.)

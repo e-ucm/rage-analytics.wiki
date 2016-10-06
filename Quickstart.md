@@ -15,9 +15,9 @@ Check out the Signup page of the Frontend: its default route is `http://localhos
 
 Roles are defined as follows:
 
-1. A **developer** creates and registers games. The developer programs the game to send information on user interactions, via xAPI statements (using the [tracker library](https://github.com/e-ucm/rage-analytics-tracker) to simplify and automate the process). Developers also configure the real-time analytics that will be performed on incoming statements, and can configure the game with the `tracking code` provided when a new game is created, setting up the correct game host-link and creating an `analysis model` for the real-time dashboard.
-2. A **teacher** creates, starts and closes _classes_ (which group game-play sessions for a particular version of the game, and a particular set of student players, during a limited time-period) for a game and manages the players that can join that class in order to see their data in real time.
-3. A **student** plays the game and gets tracked.
+1. A **`developer`** creates and registers games. The developer programs the game to send information on user interactions, via xAPI statements (using the [tracker](https://github.com/e-ucm/rage-analytics/wiki/Tracker) to simplify and automate the process). Developers also configure the real-time analytics that will be performed on incoming statements, and can configure the game with the `tracking code` provided when a new game is created, setting up the correct game host-link and creating an analysis model for the real-time dashboard.
+2. A **`teacher`** creates, starts and closes _classes_ (which group game-play sessions for a particular version of the game, and a particular set of student players, during a limited time-period) for a game and manages the players that can join that class in order to see their data in real time.
+3. A **`student`** plays the game and gets tracked.
 
 #### Developer steps ####
 

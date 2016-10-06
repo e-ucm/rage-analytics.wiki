@@ -1,6 +1,6 @@
-The `Collector` endpoint is designed so that different tracking-clients can send tracking-data to the [Rage-analytics Backend](https://github.com/e-ucm/rage-analytics-backend).
+The collector endpoint is designed so that different tracking-clients can send tracking-data to the [Rage-analytics Back-end](https://github.com/e-ucm/rage-analytics/wiki/Back-end-Overview).
 
-The `Collector` endpoint exposes two main REST API calls that must be done in the correct order to be able to correctly send data:
+The Collector endpoint exposes two main REST API calls that must be done in the correct order to be able to correctly send data:
 
 1.-  **POST `/api/collector/start/:trackingCode`**: this method must be invoked once every time a new tracking session starts (for instance, a player connects to the game and we must send log data).
 
@@ -26,7 +26,7 @@ _Response_:
 2.- **POST `/api/collector/track`**: This API call should be invoked after the first one has returned successfully with
 an `authToken`. This API call can be invoked every time new data must be sent to the server and analyzed. The tracking data must be sent inside the body of this API call.
 
-Note that the [rage-analytics Backend](https://github.com/e-ucm/rage-analytics-backend) expects an **array of xAPI Statements** as `body` of this API call, following some [xAPI tracking model] (https://github.com/e-ucm/xapi-seriousgames/blob/master/xAPI%20Profile.md).
+Note that the [rage-analytics back-end](https://github.com/e-ucm/rage-analytics/wiki/Back-end-Overview) expects an array of xAPI Statements as `body` of this API call, following some [xAPI tracking model] (https://github.com/e-ucm/xapi-seriousgames/blob/master/xAPI%20Profile.md).
 
 
 

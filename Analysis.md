@@ -1,4 +1,4 @@
-RAGE Analytics provides a way of defining the type of analysis that is performed over the received data and configuring the resulting analysis. [The RAGE Analytics Frontend](https://github.com/e-ucm/rage-analytics-frontend) provides a user interface to facilitate this process, described below:
+RAGE Analytics provides a way of defining the type of analysis that is performed over the received data and configuring the resulting analysis. [The RAGE Analytics Frontend](https://github.com/e-ucm/rage-analytics/wiki/Front-end-Overview) provides a user interface to facilitate this process, described below:
 
 
 # Select the Analysis
@@ -12,14 +12,15 @@ This step allows the developer to define a customized analysis package that will
 An analysis takes data from any source (for example, interaction data from games) and stores it for later visualization.
 The analysis package is a .zip package composed of the following files:
 
-1. realtime.jar    (analysis). A jar file with the analysis topology in a correct Storm & Flux format.
-1. flux.yml        (configuration). A configuration file for the analysis. More info. about the Storm-Flux specification: https://github.com/apache/storm/blob/master/external/flux/README.md
+1. `realtime.jar`    (analysis). A jar file with the analysis topology in a correct Storm & Flux format.
+1. `flux.yml`        (configuration). A configuration file for the analysis. 
 
 ### realtime.jar
 
-The 'realtime.jar' contains the classes (and dependencies) referenced within the 'flux.yml' configuration file. It may also contain the complete topology used in the analysis and launched by Flux, [more info](https://github.com/apache/storm/blob/master/external/flux/README.md#existing-topologies).
+The `realtime.jar` contains the classes (and dependencies) referenced within the 'flux.yml' configuration file. It may also contain the complete topology used in the analysis and launched by Flux, more information [here](https://github.com/apache/storm/blob/master/external/flux/README.md#existing-topologies).
 
-The [RAGE Analytics Backend](https://github.com/e-ucm/rage-analytics-backend) transforms the received xAPI Statements into data that will be sent to the realtime analysis. The received data from the [RAGE Analytics Tracker clients](https://github.com/e-ucm/unity-tracker) is transformed to the following JSON format:
+
+The [RAGE Analytics Backend](https://github.com/e-ucm/rage-analytics/wiki/Back-end-Overview) transforms the received xAPI Statements into data that will be sent to the realtime analysis. The received data from the [tracker](https://github.com/e-ucm/rage-analytics/wiki/Tracker) is transformed to the following JSON format:
 
 ```
 {
@@ -35,16 +36,18 @@ This transformation process is performed [here](https://github.com/e-ucm/rage-an
 
 ### flux.yml
 
-The 'flux.yml' file can contain some variables that might be useful for the analysis:
-* zookeeperURL: used to connect to the kafka queue to consume traces.
+The `flux.yml` file can contain some variables that might be useful for the analysis:
+* `zookeeperURL`: used to connect to the kafka queue to consume traces.
 * mongoHost: Mongo DB info. to persist the results.
 * mongoPort
 * mongoDB
 * sessionId: this is a unique identifier that must be used as the index name when writing the analysis documents to elasticsearch.
 * elasticsearchUrl: used to connect to elasticsearch (the default elasticsearch port is 9200) and persist the results.
 
+More information about the Storm-Flux specification can be found [here](https://github.com/apache/storm/blob/master/external/flux/README.md).
 
-The basic information contained inside the 'flux.yml' file is:
+
+The basic information contained inside the `flux.yml` file is:
 
 ```yml
 # required, otherwise it wont work
@@ -72,8 +75,8 @@ topologySource:
 
 A default analysis package is provided.
 
-* An example of the default ‘flux.yml’ file can be found here: https://github.com/e-ucm/rage-analytics-backend/blob/master/default-flux.yml 
-* The default realtime.jar file is generated from [RAGE Analytics Realtime](https://github.com/e-ucm/rage-analytics-realtime) project and the topology used can be found [here](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/topologies/RealtimeTopology.java).
+* An example of the default `flux.yml` file can be found here: `https://github.com/e-ucm/rage-analytics-backend/blob/master/default-flux.yml`
+* The default realtime.jar file is generated from [RAGE Analytics Realtime](https://github.com/e-ucm/rage-analytics/wiki/Real-time-Overview) project and the topology used can be found [here](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/topologies/RealtimeTopology.java).
 
 
 The default topology uses the [Storm Trident API](http://storm.apache.org/releases/1.0.1/Trident-tutorial.html). The default topology is launched using the [Flux Trident API Support](https://github.com/apache/storm/blob/master/external/flux/README.md#micro-batching-trident-api-support). The default topology does the following operations:
@@ -113,24 +116,24 @@ It is also possible to use the set of [[default visualizations]].
 Once we have selected the index and visualizations that you want to display to the teacher, we have to choose which fields each visualization will use. Displayed as a table, with a visualization field list, we can select the fields of our analysis (index). We can upload a single display for different games, and configure fields that must be used in each game.
 
 ![4_configure_fields](https://cloud.githubusercontent.com/assets/5658058/16236617/5065250e-37d9-11e6-9073-2aba0b16c4e6.png)
-**Figure 14**.: fields configuration.
+**Figure 4**.: fields configuration.
 
 # Test the Configuration
 Following the previous steps, we have correctly configured the dashboards available to a user with the teacher role. If we wish to test the visualizations and the available analysis we can add a statements file with xAPI straces (JSON-formatted). The format of the JSON file is defined [here](https://github.com/e-ucm/rage-analytics-backend/blob/master/routes/sessions.js#L361). You can obtain an example file with data to test your visualizations [here](https://github.com/RotaruDan/rage-analytics/files/326087/statements.txt). A dashboard with the selected visualizations will be displayed:
 
 ![all_session](https://cloud.githubusercontent.com/assets/5658058/16236604/4f932978-37d9-11e6-9421-c1546b9e7a36.png)
-**Figure 15**.: configuration test result. 
+**Figure 5**.: configuration test result. 
 
 Note that if the visualizations display zero results, it can be caused because of the lack of data to fillthe given visualization, in which case we will need to use a bigger testing set: 
 
 ![no_results](https://cloud.githubusercontent.com/assets/5658058/16336580/d648b76c-3a0e-11e6-859e-d8b41a618db8.png)
 
-**Figure 16**.: no results message. 
+**Figure 6**.: no results message. 
 
 It can also be caused because the testing data uses a different time-frame that the established by the dashboard. In order to set a personalized time-frame, we will have to define the time range used by the dashboard and, possibly, the auto-refresh rate:
 
 ![time_frame](https://cloud.githubusercontent.com/assets/5658058/16336581/d6490636-3a0e-11e6-864a-f17316dcf40d.png)
 
-**Figure 17**.: set a time-frame in Kibana. 
+**Figure 7**.: set a time-frame in Kibana. 
 
 Once a game has correctly been configured, the defined visualizations (and dashboards) will be available for the teacher when a class (session) is created.

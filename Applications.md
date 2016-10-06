@@ -1,6 +1,6 @@
-Applications are different services used by this module to manage their users authentication and authorization. For instance, [rage-analytics-backend](https://github.com/e-ucm/rage-analytics-backend) or [rage-analytics-frontend](https://github.com/e-ucm/rage-analytics-frontend) are applications that this module uses. In order to use them, they have to be registered (hooked up) correctly. 
+Applications are different services used by this module to manage their users authentication and authorization. For instance, [rage-analytics back-end](https://github.com/e-ucm/rage-analytics/wiki/Back-end-Overview) or [rage-analytics front-end](https://github.com/e-ucm/rage-analytics/wiki/Front-end-Overview) are applications that this module uses. In order to use them, they have to be registered (hooked up) correctly. 
 
-To register an application a set of fields must be specified: a `prefix` that identifies the application (e.g. `gleaner`) to avoid problems between applications routes; a `host` base route for their services (e.g. `http://localhost:3300/api/`) and  the roles, resources and permissions needed (in the example of [rage-analytics-backend](https://github.com/e-ucm/rage-analytics-backend) there are ‘students’ ‘teachers’ and ‘developers’). An application can also pass routes that are not protected (unidentified users can access them). 
+To register an application a set of fields must be specified: a `prefix` that identifies the application (e.g. `gleaner`) to avoid problems between applications routes; a `host` base route for their services (e.g. `http://localhost:3300/api/`) and  the roles, resources and permissions needed (in the example of the [back-end](https://github.com/e-ucm/rage-analytics/wiki/Back-end-Overview) there are `students`, `teachers` and `developers`). An application can also pass routes that are not protected (unidentified users can access them). 
 
 All this [information](https://github.com/e-ucm/a2/blob/master/routes/applications.js#L82) about the application is needed by this module in order to be able to correctly forward the requests received to the correct application. The registered applications have the following fields:
 
@@ -14,4 +14,4 @@ All this [information](https://github.com/e-ucm/a2/blob/master/routes/applicatio
 * Auto-roles, an array of roles that can be used to Sign Up the users.
 
 When an application is hooked up we can make request from a frontend (or client) to the application across this module. This way the application will have authentication and authorization. 
-Also, all applications used by the module will have the same users' database, so any user of [rage-analytics-backend](https://github.com/e-ucm/rage-analytics-backend) can use the same account in other registered applications.
+Also, all applications used by the module will have the same users' database, so any user of the back-end can use the same account in other registered applications.
