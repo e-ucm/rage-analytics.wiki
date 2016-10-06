@@ -6,3 +6,5 @@ This figure displays the main types of requests handled by A2. From top to botto
 
 ![architecture-3-style-unified-and-updated pptx](https://cloud.githubusercontent.com/assets/19714314/19107312/e18ce494-8aeb-11e6-8b20-2371bed7290c.png)
 **Figure 1**.: requests handled by A2.
+
+Applications have to tell A2 what roles and resources need authorization.  After an application (in our case the analytics back-end) is connected with the main project, all the requests directed to the application (e.g. from different clients) should pass through A2 first, which decides if the request is correctly authenticated and has the proper authorization before forwarding it to the application.

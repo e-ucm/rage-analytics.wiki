@@ -4,26 +4,29 @@ Welcome to the **Rage-Analytics Wiki**!
 
 ***
 
-  * **Developer's Guide**
-    * [[Introduction]]
+  * **Developer Guide**
+    * [[Rage analytics Overview]]
     * [[Quickstart]]
     * [[Tracker]]
   * **A2**
+    * [[A2 Overview]]
     * [[A2 Admin view]]
     * [[Applications]]
     * [[Roles]]
     * [[Architecture]]
     * [[Proxy]]
     * [[JSON Web Token]]
-  * **Front-end**
+  * **Analytics Real-time**
+    * [[Real time Overview]]
+    * [[Default realtime analysis]]
+    * [[Real time dashboards]]
+  * **Analytics Front-end**
+    * [[Front end Overview]]
     * [[Analysis]]
     * [[Adding game links]]
     * [[Tracking code]]
     * [[Set up a class]]
     * [[OpenLRS Dashboards]]
-  * **Back-end**
+  * **Analytics Back-end**
+    * [[Back end Overview]]
     * [[Back end collector]]
-  * **Real-time**
-    * [[Default realtime analysis]]
-    * [[Real time dashboards]]
-  * **[[Wiki Style Guide]]**
