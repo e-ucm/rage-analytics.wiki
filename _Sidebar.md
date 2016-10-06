@@ -4,16 +4,16 @@
     * [[Tracker]]
   * **[[A2 | A2 Overview]]**
     * [[A2 Admin view]]
-    * [[Applications]]
-    * [[Roles]]
+    * [[Applications | A2 Applications]]
+    * [[Roles | A2 Roles]]
     * [[Architecture | A2 Architecture]]
-    * [[Proxy]]
+    * [[Proxy | A2 Proxy]]
     * [[JSON Web Token]]
   * **[[Analytics Real-time | Real time Overview]]**
     * [[Default realtime analysis]]
     * [[Real time dashboards]]
   * **[[Analytics Front-end | Front end Overview]]**
-    * [[Analysis]]
+    * [[Analysis configuration]]
     * [[Default visualizations]]
     * [[Adding game links]]
     * [[Tracking code]]

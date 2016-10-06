@@ -1,6 +1,6 @@
 ### The administration frontend ###
 
-The [A2](https://github.com/e-ucm/a2) project has a administration view to manage the users, roles and applications. The user that logs into A2 must have the `admin` role in order to access these options. In the default installation, a `root` user with password `root` is created when the application is first launched (default `admin` username and password are configurable both in A2 and through docker-compose.yml environment variables).
+The [A2](https://github.com/e-ucm/rage-analytics/wiki/A2-Overview) project has a administration view to manage the users, roles and applications. The user that logs into A2 must have the `admin` role in order to access these options. In the default installation, a `root` user with password `root` is created when the application is first launched (default `admin` username and password are configurable both in A2 and through docker-compose.yml environment variables).
 
 The administration view has three main tabs (users, applications and roles) detailed below.
 
