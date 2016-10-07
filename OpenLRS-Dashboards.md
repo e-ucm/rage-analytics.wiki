@@ -2,9 +2,9 @@ All statements sent by the tracker are saved in a Learning Record Store ([LRS](h
 
 OpenLRS dashboards are visualizations created as a result of applying a simple analysis on the saved statements:
 
-![openlrsdashboard](https://cloud.githubusercontent.com/assets/5657407/10545179/adab365c-7427-11e5-8e7e-d9029dd63066.png)
+![lrs_analytics_firstaid](https://cloud.githubusercontent.com/assets/19714314/19187046/a3370e46-8c89-11e6-92bc-3bdccf2663a0.png)
 
-**Figure 1**.: OpenLRS dashboards for the game Lost In Space. It includes four visualizations about verbs use, users activity and LRS activity.
+**Figure 1**.: OpenLRS dashboards for the First Aid game. It includes four visualizations about verbs use, users activity and LRS activity.
 
 There are different dashboards available:
 * Number of times each xAPI verb was used (bar graph).

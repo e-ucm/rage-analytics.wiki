@@ -15,3 +15,8 @@ All this [information](https://github.com/e-ucm/a2/blob/master/routes/applicatio
 
 When an application is hooked up we can make request from a frontend (or client) to the application across this module. This way the application will have authentication and authorization. 
 Also, all applications used by the module will have the same users' database, so any user of the back-end can use the same account in other registered applications.
+
+From the administration view in A2 we can see the list of configured applications:
+
+![applications list](https://cloud.githubusercontent.com/assets/19714314/19187337/2898ee64-8c8b-11e6-8cb4-6508f1c22612.png)
+**Figure 1**.: A2 allows to see the list of configured applications and their information.

@@ -2,13 +2,13 @@ Some default visualizations are registered when the system starts. The default v
 
 The `developer` has the following set of default visualizations:
 
-* Pie chart showing the number of times each accessible has been accessed per player.
+* Pie chart showing the number of times each the accessibles of type cutscene have been accessed per player.
 * Pie chart showing the number of times each completable has been completed.
 * Bar chart showing the correct and incorrect alternatives selected in each multiple-choice questions.
 * Total number of sessions registered. 
 
 ![developer_visualizations_1](https://cloud.githubusercontent.com/assets/19714314/19185210/e976c63e-8c80-11e6-9fc7-a45b12ccb8fe.png)
-**Figure 1**.: default visualizations for developer include: number of times each accessible has been accessed; number of times each completable has been completed; correct and incorrect alternatives selected in each multiple-choice question; and total nuber of sessions.
+**Figure 1**.: default visualizations for developer include: number of times each cutscene has been accessed; number of times each completable has been completed; correct and incorrect alternatives selected in each multiple-choice question; and total nuber of sessions.
 
 * Pie chart showing the number of times each accessible has been accessed per player.
 * Line chart showing the use of xAPI verbs over time.
