@@ -27,7 +27,7 @@ Roles are defined as follows:
 
 3. Define a [[realtime analysis model|Default-realtime-analysis]].
 
-4. Define an [[Analysis]] model.
+4. Define an [[analysis | Analysis Configuration]] model.
 
 5. [[Add a game link|Adding-game-links]] where the students can play the game (this link will appear in the students view)
 
@@ -43,7 +43,7 @@ Roles are defined as follows:
 
 2. [[Set up a class]].
 
-3. Wait for the students to play the game in order to see the [[real-time Dashboards | Real time dashboards]].
+3. Wait for the students to play the game in order to see the [[real-time dashboards | Default visualizations teacher]].
 
 ![image](https://cloud.githubusercontent.com/assets/5658058/10537265/d825ba24-73f0-11e5-918f-3daf47a119aa.png) 
 
