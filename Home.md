@@ -16,7 +16,6 @@ Welcome to the **Rage-Analytics Wiki**!
     * [[JSON Web Token]]
   * **[[Analytics Real-time | Real time Overview]]**
     * [[Default realtime analysis]]
-    * [[Real time dashboards]]
   * **[[Analytics Front-end | Front end Overview]]**
     * [[Analysis configuration]]
       * [1.Select the analysis](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#select-the-analysis)
@@ -24,7 +23,8 @@ Welcome to the **Rage-Analytics Wiki**!
       * [3.Select visualizations](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#select-visualizations)
       * [4.Configure fields](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#configure-fields)
       * [5.Test the configuration](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#test-the-configuration)
-    * [[Default visualizations]]
+    * [[Default visualizations teacher]]
+    * [[Default visualizations developer]]
     * [[Adding game links]]
     * [[Tracking code]]
     * [[Set up a class]]
