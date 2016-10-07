@@ -1,6 +1,6 @@
-A realtime analysis model is defined by the developer for each game. The realtime analysis model is used by the default analysis to define how realtime data will be visualized (in [[real time dashboards]] during a class).
+A realtime analysis model is defined by the developer for each game. The realtime analysis model is used by the default analysis to define how realtime data will be visualized (in real-time dashboards during a class).
 
-When the xAPI statements are sent to the [rage-analytics-realtime](https://github.com/e-ucm/rage-analytics-realtime) module they are [transformed](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/topologies/RealtimeTopology.java#L34) to keep the gameplay state for each player, with the following format:
+When the xAPI statements are sent to the [rage-analytics real-time](https://github.com/e-ucm/rage-analytics/wiki/Real-time-Overview) module they are [transformed](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/topologies/RealtimeTopology.java#L34) to keep the gameplay state for each player, with the following format:
 
 ```javascript
 {
@@ -184,13 +184,13 @@ Now that we have configured the basic information we can start defining as many 
     * `Value` a JavaScript expression that should return a numeric value.
     * `Maximum difference` a numeric field compared to the `Value` field.
 
-The developer can access and modify this information through the configuration view:
+The `developer` can access and modify this information through the configuration view:
 
 ![firstaidgame_analysis_config](https://cloud.githubusercontent.com/assets/19714314/19113812/995e0ed0-8b0b-11e6-8040-6416b00a7b78.png)
 
 **Figure 1**.: warnings set-up example for the default realtime analysis.
 
-The teacher will then receive the corresponding warnings and alerts in the visualizations view:
+The `teacher` will then receive the corresponding warnings and alerts in the visualizations view:
 
 ![users_table](https://cloud.githubusercontent.com/assets/19714314/19113815/9a75f292-8b0b-11e6-9722-27bf30bb2330.jpg)
 

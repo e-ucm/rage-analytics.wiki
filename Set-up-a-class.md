@@ -1,4 +1,4 @@
-### Class ###
+## Class ##
 
 A class can be seen as a set of students playing the game during a period of time. A class can be started and stopped by the `teacher` that created it.
 
@@ -19,7 +19,7 @@ When the teacher starts the class (Figure 2) the [rage-analytics real-time modul
 
 The dashboards display information about the state of a learning class initiated by a `teacher`. More information about the default visualizations can be found [here](https://github.com/e-ucm/rage-analytics/wiki/Default-visualizations).
 
-### Students ###
+## Students ##
 
 
 The `teacher` can configure the students whose information should be tracked in real time during a class session.
