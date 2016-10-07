@@ -26,3 +26,4 @@
     * [[OpenLRS Dashboards]]
   * **[[Analytics Back-end | Back end Overview]]**
     * [[Back end collector]]
+  * **[[Wiki Style Guide]]**

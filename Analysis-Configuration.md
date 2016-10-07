@@ -110,7 +110,7 @@ Visualization templates describe families of graphics and plots; a Visualization
 
 We use Kibana as our dashboard engine. Kibana is a powerful dashboard configuration tool and we can use it to define our own customized visualizations. Kibana has a [user guide](https://www.elastic.co/guide/en/kibana/5.0/visualize.html) about visualizations configuration. Once we have configured our dashboard, we will have to [export](https://www.elastic.co/guide/en/kibana/5.0/managing-saved-objects.html) the information related with the attached index and the visualization as JSON objects and import them into RAGE.
 
-It is also possible to use the set of [[default visualizations]].
+It is also possible to use the set of default visualizations for the [[teacher | default visualizations teacher]] or [[developer | default visualizations developer]].
 
 # Configure Fields
 Once we have selected the index and visualizations that you want to display to the teacher, we have to choose which fields each visualization will use. Displayed as a table, with a visualization field list, we can select the fields of our analysis (index). We can upload a single display for different games, and configure fields that must be used in each game.
