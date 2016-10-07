@@ -35,5 +35,5 @@ Roles and permissions can be changed in the roles tab.
 
 Each role has resources i.e. paths that the user with the role can access. Each resource has permissions which specify the kind of request the user can perform at a given resource: `POST`, `PUT`, `DELETE`, `GET` or `*` (all). 
 
-More information about roles can be found in the [Roles wiki page](https://github.com/e-ucm/rage-analytics/wiki/Roles).
+More information about roles can be found in the [Roles wiki page](https://github.com/e-ucm/rage-analytics/wiki/A2-Roles).
 
