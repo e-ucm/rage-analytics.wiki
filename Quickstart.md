@@ -6,7 +6,7 @@ Once all docker containers are up and running correctly, you should have somethi
 **Figure 1**.: docker containers and dependencies.
 
 ![architecture-3-style-unified-and-updated pptx 6](https://cloud.githubusercontent.com/assets/19714314/19107323/ed5aba4e-8aeb-11e6-9a20-3bbe39d35a21.png)
-**Figure 2**.: docker containers architecture and flow of use from clients through A2 to storage back-ends and analysis modules.Qui
+**Figure 2**.: docker containers architecture and flow of use from clients through A2 to storage back-ends and analysis modules.
 
 ### Trying the analytics platform ###
 
