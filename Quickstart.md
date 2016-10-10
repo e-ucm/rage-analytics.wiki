@@ -5,13 +5,16 @@ Once all docker containers are up and running correctly, you should have somethi
 ![architecture-3-style-unified-and-updated pptx 5](https://cloud.githubusercontent.com/assets/19714314/19107320/eae01d18-8aeb-11e6-9ae6-a39cb1986d1c.png)
 **Figure 1**.: docker containers and dependencies.
 
+![architecture-3-style-unified-and-updated pptx 6](https://cloud.githubusercontent.com/assets/19714314/19107323/ed5aba4e-8aeb-11e6-9a20-3bbe39d35a21.png)
+**Figure 2**.: docker containers architecture and flow of use from clients through A2 to storage back-ends and analysis modules.Qui
+
 ### Trying the analytics platform ###
 
 Check out the Signup page of the Frontend: its default route is `http://localhost:3000/api/proxy/afront/signup`. A2 can be found at `http://localhost:3000`; all other RAGE Analytics services should be accessed using this prefix. At the Signup page you may create one account for a developer, a teacher and a student, selecting the type of account by choosing the corresponding icon.
 
 ![9](https://cloud.githubusercontent.com/assets/5657407/10457705/b3f25f48-71c7-11e5-89ac-0e97ed3c077b.png)
 
-**Figure 2**.: front-end sign-up page. _Access to this page should only be available to properly authorized users in production environments_
+**Figure 3**.: front-end sign-up page. _Access to this page should only be available to properly authorized users in production environments_
 
 Roles are defined as follows:
 
@@ -35,7 +38,7 @@ Roles are defined as follows:
 
 ![image](https://cloud.githubusercontent.com/assets/5658058/10462405/d14eac9c-71de-11e5-8917-fbf2d33d75e5.png)
 
-**Figure 3**.: developers can add a new game from the front-end. 
+**Figure 4**.: developers can add a new game from the front-end. 
 
 #### Teacher steps ####
 
@@ -47,7 +50,7 @@ Roles are defined as follows:
 
 ![image](https://cloud.githubusercontent.com/assets/5658058/10537265/d825ba24-73f0-11e5-918f-3daf47a119aa.png) 
 
-**Figure 4**.: teachers can set-up a new class from the front-end.
+**Figure 5**.: teachers can set-up a new class from the front-end.
 
 #### Student steps ####
 
