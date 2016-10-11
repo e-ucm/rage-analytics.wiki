@@ -27,8 +27,8 @@ Welcome to the **Rage-Analytics Wiki**!
     * [[Adding game links]]
     * [[Set up a class]]
     * Default visualizations
-      * [[Default visualizations teacher]]
-      * [[Default visualizations developer]]
+      * [[Teacher | Default visualizations teacher]]
+      * [[Developer | Default visualizations developer]]
     * [[OpenLRS Dashboards]]
   * **[[Analytics Back-end | Back end Overview]]**
     * [[Back end collector]]
