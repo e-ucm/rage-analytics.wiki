@@ -16,7 +16,7 @@ We use Markdown in this wiki, [heres a reference](https://github.com/adam-p/mark
 
 * Wiki links are made using `[ [` and `] ]` (without the spaces) with a `|` (pipe) to separate text from link. For example:
 
-`[[link text to simple game | A simple game]]` renders this: [[link text to simple game | A simple game]] .
+`[[rage-analytics front-end | Front end Overview]]` renders this: [[rage-analytics front-end | Front end Overview]] .
 
 Every link to a project should link to its wiki overview page instead of its main GitHub page to ease the documentation reading process.
 
@@ -26,5 +26,7 @@ All figures should be numbered and descriptive by themselves i.e. their captions
 Figures should be included to clarify the content and every time they have some relevance.
 
 ### Technical terms ###
-Use backticks to refer to technical terms as well as URL links or URL suffixes. For instance, \`admin\` renders this: `admin`.
+Use backticks to refer to technical terms as well as URL links or URL suffixes. For instance:
+
+ \`admin\` renders this: `admin`.
 

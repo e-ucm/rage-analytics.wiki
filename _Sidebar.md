@@ -3,7 +3,7 @@
     * [[Quickstart]]
     * [[Tracker]]
   * **[[A2 | A2 Overview]]**
-    * [[A2 Admin view]]
+    * [[Administration view | A2 Admin view]]
     * [[Applications | A2 Applications]]
     * [[Roles | A2 Roles]]
     * [[Architecture | A2 Architecture]]
@@ -26,5 +26,5 @@
       * [[Developer | Default visualizations developer]]
     * [[OpenLRS Dashboards]]
   * **[[Analytics Back-end | Back end Overview]]**
-    * [[Back end collector]]
+    * [[Collector | Back end collector]]
   * **[[Wiki Style Guide]]**
