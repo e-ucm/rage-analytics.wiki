@@ -18,11 +18,12 @@
       * [3.Select visualizations](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#select-visualizations)
       * [4.Configure fields](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#configure-fields)
       * [5.Test the configuration](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#test-the-configuration)
-    * [[Default visualizations teacher]]
-    * [[Default visualizations developer]]
-    * [[Adding game links]]
     * [[Tracking code]]
+    * [[Adding game links]]
     * [[Set up a class]]
+    * Default visualizations
+      * [[Default visualizations teacher]]
+      * [[Default visualizations developer]]
     * [[OpenLRS Dashboards]]
   * **[[Analytics Back-end | Back end Overview]]**
     * [[Back end collector]]
