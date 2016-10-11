@@ -1,4 +1,4 @@
-All statements sent by the tracker are saved in a Learning Record Store ([LRS](https://tincanapi.com/learning-record-store/)). [OpenLRS](https://github.com/e-ucm/OpenLRS) is the implementation used by default.
+All statements sent by the tracker are saved in a Learning Record Store ([LRS](https://tincanapi.com/learning-record-store/)). OpenLRS is the implementation used by default.
 
 OpenLRS dashboards are visualizations created as a result of applying a simple analysis on the saved statements:
 
@@ -12,7 +12,7 @@ There are different dashboards available:
 * LRS activity in the last year (line graph).
 * LRS activity in the last week (line graph).
 
-The developers can also obtain all the statements using the OpenLRS API issuing a GET request to the path:
+The developers can also obtain all the statements using the OpenLRS API issuing a `GET` request to the path:
 `[host]/games/statements`
 
 OpenLRS allows several filters; more information can be found in the [Statements API](https://github.com/e-ucm/OpenLRS/blob/master/README.md#statement-api).

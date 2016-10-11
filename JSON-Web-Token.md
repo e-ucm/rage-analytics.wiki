@@ -1,6 +1,6 @@
 ### User token ###
 
-When a user logs in A2 with an username and password, A2 returns the information of the user including a token. The user will need this token (which includes the role information of the user) in order to make requests to the [back-end](https://github.com/e-ucm/rage-analytics/wiki/Back-end-Overview). Requests to the back-end will use JSON Web Tokens (JWT) on the header. 
+When a user logs in A2 with an username and password, A2 returns the information of the user including a token. The user will need this token (which includes the role information of the user) in order to make requests to the [[back-end | Back end Overview]]. Requests to the back-end will use JSON Web Tokens (JWT) on the header. 
 
 #### Example of use ####
 

@@ -23,3 +23,5 @@ The `teacher` has the following set of default visualizations:
 
 ![teacher_visualizations_3](https://cloud.githubusercontent.com/assets/19714314/19185208/e7a07706-8c80-11e6-96b6-0a3a96f314cc.png)
 **Figure 3**.: default visualizations for developer include: progress of players in completables and game; and alternatives selected in multiple-choice questions.
+
+Check out the [[default visualizations for developers | Default visualizations developer]].

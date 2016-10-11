@@ -24,7 +24,7 @@ This tab allows to add and edit the applications used by the [A2](https://github
 To add a new application the admin has two options: (1) add the application from a script (`Raw` button) or
  (2) use text-fields and boxes (`Wizard` button).
 
-More information about the applications, including their fields, can be found in the [Applications wiki page](https://github.com/e-ucm/rage-analytics/wiki/Applications).
+More information about applications, including their fields, can be found in the [[applications wiki page | A2 Applications]].
 
 #### Roles tab ####
 
@@ -35,5 +35,5 @@ Roles and permissions can be changed in the roles tab.
 
 Each role has resources i.e. paths that the user with the role can access. Each resource has permissions which specify the kind of request the user can perform at a given resource: `POST`, `PUT`, `DELETE`, `GET` or `*` (all). 
 
-More information about roles can be found in the [Roles wiki page](https://github.com/e-ucm/rage-analytics/wiki/A2-Roles).
+More information about roles can be found in the [[roles wiki page | A2 Roles]].
 

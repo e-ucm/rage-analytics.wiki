@@ -1,3 +1,3 @@
-The **Real-time** module allows to obtained analysis and visualizations of the tracked data at real time. The data is obained from the back-end module.
+The **Real-time** module allows the differnt users (teachers, students, developers, administrators) to obtain information from the analysis of the tracked data at real time. The data is obtained from the [[rage-analytics back-end | Back end Overview]] module. The visualizations in the shape of dashboards will differ for the different roles.
 
-For more information, you can check out the [[default realtime analysis]], configured so you can obtained some default information at real-time.
+For more information, you can check out the [[default realtime analysis]] which is already configured when you launch rage-analytics so you can obtained some default information at real-time.

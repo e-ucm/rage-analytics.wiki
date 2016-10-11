@@ -10,7 +10,7 @@ The module uses ACL (Access Control Lists - [node_acl](https://github.com/Optima
 
 The users with `admin` role can change the roles, resources and permissions. They can also add or remove a role from a specific user. (Note: an `admin` user can remove the admin role from another user but it cannot remove the `admin` role from itself as there must always be at least one admin in the database.)
 
-The administration view from A2 allows to see the defined roles. For instance, the `admin` role has the following information about permissions:
+The [[administration view | A2 Admin view]] from A2 allows to see the defined roles. For instance, the `admin` role has the following information about permissions:
 
 ![roles](https://cloud.githubusercontent.com/assets/19714314/19187341/2b342ddc-8c8b-11e6-8a92-ec6a8b6b8f51.png)
 **Figure 1**.: A2 allows to see the permissions of the different roles. For instance, we can see that the admin has all permissions.

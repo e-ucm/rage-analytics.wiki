@@ -1,4 +1,4 @@
-Applications are different services used by this module to manage their users authentication and authorization. For instance, [rage-analytics back-end](https://github.com/e-ucm/rage-analytics/wiki/Back-end-Overview) or [rage-analytics front-end](https://github.com/e-ucm/rage-analytics/wiki/Front-end-Overview) are applications that this module uses. In order to use them, they have to be registered (hooked up) correctly. 
+Applications are different services used by this module to manage their users authentication and authorization. For instance, [[rage-analytics back-end | Back end Overview]] or [[rage-analytics front-end | Front end Overview]] are applications that this module uses. In order to use them, they have to be registered (hooked up) correctly. 
 
 To register an application a set of fields must be specified: a `prefix` that identifies the application (e.g. `gleaner`) to avoid problems between applications routes; a `host` base route for their services (e.g. `http://localhost:3300/api/`) and  the roles, resources and permissions needed (in the example of the [back-end](https://github.com/e-ucm/rage-analytics/wiki/Back-end-Overview) there are `students`, `teachers` and `developers`). An application can also pass routes that are not protected (unidentified users can access them). 
 
@@ -16,7 +16,7 @@ All this [information](https://github.com/e-ucm/a2/blob/master/routes/applicatio
 When an application is hooked up we can make request from a frontend (or client) to the application across this module. This way the application will have authentication and authorization. 
 Also, all applications used by the module will have the same users' database, so any user of the back-end can use the same account in other registered applications.
 
-From the administration view in A2 we can see the list of configured applications:
+From the [[administration view | A2 Admin view]] in A2 we can see the list of configured applications:
 
 ![applications list](https://cloud.githubusercontent.com/assets/19714314/19187337/2898ee64-8c8b-11e6-8cb4-6508f1c22612.png)
 **Figure 1**.: A2 allows to see the list of configured applications and their information.

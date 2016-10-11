@@ -1,4 +1,4 @@
-RAGE Analytics provides a way of defining the type of analysis that is performed over the received data and configuring the resulting analysis. [The RAGE Analytics Frontend](https://github.com/e-ucm/rage-analytics/wiki/Front-end-Overview) provides a user interface to facilitate this process, described below:
+RAGE Analytics provides a way of defining the type of analysis that is performed over the received data and configuring the resulting analysis. [[The rage-analytics frontend | Front-end-Overview]] provides a user interface to facilitate this process, described below.
 
 
 # Select the Analysis
@@ -12,15 +12,15 @@ This step allows the developer to define a customized analysis package that will
 An analysis takes data from any source (for example, interaction data from games) and stores it for later visualization.
 The analysis package is a .zip package composed of the following files:
 
-1. `realtime.jar`    (analysis). A jar file with the analysis topology in a correct Storm & Flux format.
-1. `flux.yml`        (configuration). A configuration file for the analysis. 
+1. `realtime.jar`    (for analysis). A jar file with the analysis topology in a correct Storm & Flux format.
+1. `flux.yml`        (for configuration). A configuration file for the analysis. 
 
 ### realtime.jar
 
 The `realtime.jar` contains the classes (and dependencies) referenced within the 'flux.yml' configuration file. It may also contain the complete topology used in the analysis and launched by Flux, more information [here](https://github.com/apache/storm/blob/master/external/flux/README.md#existing-topologies).
 
 
-The [RAGE Analytics Backend](https://github.com/e-ucm/rage-analytics/wiki/Back-end-Overview) transforms the received xAPI Statements into data that will be sent to the realtime analysis. The received data from the [tracker](https://github.com/e-ucm/rage-analytics/wiki/Tracker) is transformed to the following JSON format:
+The [[rage-analytics back-end | Back end Overview]] transforms the received xAPI Statements into data that will be sent to the realtime analysis. The received data from the [[tracker]] is transformed to the following JSON format:
 
 ```
 {
@@ -76,7 +76,7 @@ topologySource:
 A default analysis package is provided.
 
 * An example of the default `flux.yml` file can be found here: `https://github.com/e-ucm/rage-analytics-backend/blob/master/default-flux.yml`
-* The default realtime.jar file is generated from [RAGE Analytics Realtime](https://github.com/e-ucm/rage-analytics/wiki/Real-time-Overview) project and the topology used can be found [here](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/topologies/RealtimeTopology.java).
+* The default realtime.jar file is generated from [[rage-analytics real-time | Real time Overview]] project and the topology used can be found [here](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/topologies/RealtimeTopology.java).
 
 
 The default topology uses the [Storm Trident API](http://storm.apache.org/releases/1.0.1/Trident-tutorial.html). The default topology is launched using the [Flux Trident API Support](https://github.com/apache/storm/blob/master/external/flux/README.md#micro-batching-trident-api-support). The default topology does the following operations:

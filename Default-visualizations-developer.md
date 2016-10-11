@@ -23,3 +23,5 @@ The `developer` has the following set of default visualizations:
 
 ![developer_visualizations_3](https://cloud.githubusercontent.com/assets/19714314/19185214/ec7cfd6c-8c80-11e6-9129-f152f4813f7c.png)
 **Figure 3**.: default visualizations for developer include: maximum, minimum and mean time of completion of completables; and amount of traces received over time.
+
+Check out the [[default visualizations for teachers | Default visualizations teacher]].

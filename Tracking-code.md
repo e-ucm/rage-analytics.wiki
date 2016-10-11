@@ -1,4 +1,4 @@
-The tracking code is provided when the developer registers a new game (via the **frontend**) and is used to link a player with a given game version. We use the tracking code to know which data is stored in what collection. 
+The tracking code is provided when the developer registers a new game (via the [[front-end | Front end Overview]]) and is used to link a player with a given game version. We use the tracking code to know which data is stored in what collection. 
 
 To be able to correctly send data to the collector endpoint you must follow these steps:
 
@@ -7,9 +7,9 @@ To be able to correctly send data to the collector endpoint you must follow thes
 
 ### Setting up the tracking code ###
 
-The [rage-analytics-tracker](https://github.com/e-ucm/rage-analytics-tracker) automatically [issues a request](https://github.com/e-ucm/rage-analytics-tracker/blob/master/core/gleaner-tracker/src/main/java/es/eucm/gleaner/tracker/Tracker.java#L170) to the `collectorHost/start/:trackingCode` in order to receive an `authorization token` used to identify the client.
+The [[rage-analytics tracker | Tracker]] automatically [issues a request](https://github.com/e-ucm/rage-analytics-tracker/blob/master/core/gleaner-tracker/src/main/java/es/eucm/gleaner/tracker/Tracker.java#L170) to the `collectorHost/start/:trackingCode` in order to receive an `authorization token` used to identify the client.
 
-In the game [LostInSpace](https://github.com/e-ucm/lostinspace) the `collectorHost` and the `trackingCode` are automatically parsed from this [file](https://github.com/e-ucm/lostinspace/blob/master/assets/track.txt) with the format `collectorHost;trackingCode`. This means that in order to set up the tracking code all you need to do is edit this file with the value of the `collectorHost` provided when registering the server-side application [rage-analytics-backend](https://github.com/e-ucm/rage-analytics-backend) and the `trackingCode` provided when creating a new game.
+In the game [LostInSpace](https://github.com/e-ucm/lostinspace) the `collectorHost` and the `trackingCode` are automatically parsed from this [file](https://github.com/e-ucm/lostinspace/blob/master/assets/track.txt) with the format `collectorHost;trackingCode`. This means that in order to set up the tracking code all you need to do is edit this file with the value of the `collectorHost` provided when registering the server-side application [[rage-analytics back-end | Back end Overview]] and the `trackingCode` provided when creating a new game.
 
 ![add_game_link_2](https://cloud.githubusercontent.com/assets/19714314/19110239/2886c538-8af9-11e6-94b9-b3b42578cf52.png)
 
