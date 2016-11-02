@@ -2,7 +2,7 @@ Some default visualizations are registered when the system starts. The default v
 
 The `teacher` has the following set of default visualizations:
 
-* Bar chart showing for each video the number of times it has seen and skipped by players.
+* Bar chart showing for each video the number of times it has been seen and skipped by players.
 * Line chart of progress of players per time.
 * Total number of sessions registered.
 * Bar chart showing for each user the number of correct and incorrect alternatives selected in multiple-choice questions.
