@@ -11,6 +11,7 @@
     * [[JSON Web Token]]
   * **[[Analytics Real-time | Real time Overview]]**
     * [[Default realtime analysis]]
+    * [[Alerts and warnings]]
   * **[[Analytics Front-end | Front end Overview]]**
     * [[Analysis configuration]]
       * [1.Select the analysis](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#select-the-analysis)
