@@ -19,3 +19,9 @@ The `teacher` will then receive the corresponding warnings and alerts in the vis
 ![users_table](https://cloud.githubusercontent.com/assets/19714314/19113815/9a75f292-8b0b-11e6-9722-27bf30bb2330.jpg)
 
 **Figure 2**.: teachers obtain alerts and warnings information for each student at real-time.
+
+To obtain more information of a single student, the `teacher` may click on the student's name to see the descriptions of the student's alerts and warnings:
+
+![warning and alerts general and user](https://cloud.githubusercontent.com/assets/19714314/20304488/c9f02426-ab30-11e6-8c0f-6486db07f402.png)
+
+**Figure 3**.: teachers can obtain user-specific information cliking on a single user. Descriptions of the user's alerts and warning will be shown.
