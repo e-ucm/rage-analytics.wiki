@@ -30,3 +30,52 @@ We have to configure the tool consumer with the key, the secret and the launch U
 
 We save the configuration and enter the activity. We will be able to verify how the user is logged in the activity automatically even if he does not have an account in RageAnalytics.
 ![8](https://cloud.githubusercontent.com/assets/5657407/21312266/67db898a-c5eb-11e6-971a-b6570c13566f.png)
+
+## How LTI works 
+
+Currently we use the library for node js LTI-Passport for the authentication by LTI.
+
+The ToolProvider sends a request to the base URL specified in its configuration, this request is of type POST and has the following structure in the request body:
+
+```
+{
+      user_id: '2',
+      oauth_consumer_key: '35134tgerqg4364'
+      lis_person_sourcedid: '',
+      roles: [ 'Instructor' ],
+      context_id: '2',
+      context_label: 't1',
+      context_title: 'test1',
+      resource_link_title: 'Rage',
+      resource_link_description: '',
+      resource_link_id: '2',
+      context_type: 'CourseSection',
+      lis_course_section_sourcedid: '',
+      lis_result_sourcedid: '{"data":{"instanceid":"2","userid":"2","typeid":null,"launchid":605290586}, "hash":"a7267de5cef1e823e96b129ceed1237613g218cb67353b1dd39714ea8e47eadf"}',
+      lis_outcome_service_url: 'http://localhost/mod/lti/service.php',
+      lis_person_name_given: 'Luis',
+      lis_person_name_family: 'Hernandez',
+      lis_person_name_full: 'Luis Hernandez',
+      ext_user_username: 'lnandez',
+      lis_person_contact_email_primary: 'lnandez@email.es',
+      launch_presentation_locale: 'en',
+      ext_lms: 'moodle-2',
+      tool_consumer_info_product_family_code: 'moodle',
+      tool_consumer_info_version: '2016092900',
+      lti_version: 'LTI-1p0',
+      lti_message_type: 'basic-lti-launch-request',
+      tool_consumer_instance_guid: 'localhost',
+      tool_consumer_instance_name: '',
+      tool_consumer_instance_description: '',
+      launch_presentation_document_target: 'iframe',
+      launch_presentation_return_url: 'http://localhost/mod/lti/return.php?course=2&launch_container=3&instanceid=2&sesskey=XnhopytJPw' 
+}
+``` 
+
+The different generated pairs of key and secret are stored in a database. When the request of the tool consumer arrives at the tool provider it is verified that the key exists in the database, then the secret is recovered and the provider is created through the passport library with the key-secret values. This secret serves to encrypt the communication between consumer and provider through Oauth.
+
+Once the application has been verified that the key-secret configuration is correct, the user is authenticated using the `lis_person_contact_email_primary` field, if the user with that email exists in the user database of the application, the user is then logged in by generating an authentication token. If it doesn't exist, the user is created in the database and the authentication token is also generated. 
+
+Once the token is generated, the user can navigate already authenticated through the application and will be redirected to the interface of the class in which the key was generated.
+
+You can read more info in the official site of [IMS LTI](https://www.imsglobal.org/specs/ltiv2p0/implementation-guide)
