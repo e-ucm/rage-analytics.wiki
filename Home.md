@@ -14,6 +14,9 @@ Welcome to the **RAGE-Analytics Wiki!**
     * [[Architecture | A2 Architecture]]
     * [[Proxy | A2 Proxy]]
     * [[JSON Web Token]]
+    * [[Login Plugins]]
+      * [[SAML Stichting Praktijkleren]]
+      * [[LTI]]
   * **[[Analytics Real-time | Real time Overview]]**
     * [[Default realtime analysis]]
     * [[Alerts and warnings]]
