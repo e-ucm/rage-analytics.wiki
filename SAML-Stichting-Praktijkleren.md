@@ -1,0 +1,21 @@
+The [SAML Stichting Praktijkleren](https://github.com/e-ucm/a2/tree/master/loginPlugins) login plugin follows the SAML standard. [SAML](https://en.wikipedia.org/wiki/Security_Assertion_Markup_Language) is a Single Sign On authentication open-standard comunicating (in this use case) with Stichting Praktijkleren.
+
+
+The underlying communication is implemented using [passport-saml](https://github.com/bergie/passport-saml) module. 
+
+
+For a correct plugin operation some parameters must be defined as static environment variables if the plugin is activated.
+
+
+* SAML_PATH, default value `api/login/saml/callback` defined the return callback URL after the login has been successfully done on the Identity Provider side.
+* SAML_ENTRY_POINT, the Identity Provider's entry point to start the SAML process.
+* SAML_ISSUER, the SAML issuer defined within the Identity Provider configuration for the correct flow.
+
+
+## User Guide
+
+This plugin is very easy to use. Once it has been activated a new buttin will be available in the `/login` user interface of the [rage-analytics-frontend](https://github.com/e-ucm/rage-analytics-frontend) module.
+
+![image](https://cloud.githubusercontent.com/assets/5658058/21310501/ef834f84-c5e2-11e6-8809-6ebacd2044d2.png)
+
+By clicking on `Sign In with SAML` the user will be taken to the Identity Provider's login user interface. When the login has been successfully completed the user will be redirected to the RAGE Analytics frontend's `home` page.
