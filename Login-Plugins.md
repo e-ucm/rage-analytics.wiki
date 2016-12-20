@@ -26,7 +26,7 @@ In order to develop your own login plugin there are some guidelines that must be
             name: 'a_plugin_human_readable_name',
             pluginId: 'a_unique_plugin_id'
         }
-* The `require` modules that can be included in this file must be available at [package.json](https://github.com/e-ucm/a2/blob/master/passport.js) file of this project, e.g.
+* The `require` modules that can be included in this file must be available at [package.json](https://github.com/e-ucm/a2/blob/master/package.json) file of this project, e.g.
 
         "dependencies": {
             "acl": "0.4.9",
