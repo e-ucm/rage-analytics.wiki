@@ -10,10 +10,10 @@ There are several login plugin examples implemented as a user guide about how to
 The local (default) login mode is always available. The local mode authenticates the user against our own database (MongoDB). If no further authentication and authorization extensibility is required, local mode is designed to suit all the functionalities of the RAGE Analytics system.
 
 
-The [SAML](https://github.com/e-ucm/a2/blob/master/loginPlugins/) plugin implements the [SAML Standard](https://en.wikipedia.org/wiki/Security_Assertion_Markup_Language) as a use case example.
+The [SAML](https://github.com/e-ucm/a2/blob/master/loginPlugins/saml.js) plugin implements the [SAML Standard](https://en.wikipedia.org/wiki/Security_Assertion_Markup_Language) as a use case example.
 
 
-The [LTI](https://github.com/e-ucm/a2/blob/master/loginPlugins/) plugin implements the [LTI Standard](https://www.imsglobal.org/activity/learning-tools-interoperability) as a use case example. It has been tested against Moodle version 3.2.
+The [LTI](https://github.com/e-ucm/a2/blob/master/loginPlugins/lti.js) plugin implements the [LTI Standard](https://www.imsglobal.org/activity/learning-tools-interoperability) as a use case example. It has been tested against Moodle version 3.2.
 
 
 In order to develop your own login plugin there are some guidelines that must be followed.
