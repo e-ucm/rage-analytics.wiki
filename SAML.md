@@ -1,4 +1,4 @@
-The [SAML Stichting Praktijkleren](https://github.com/e-ucm/a2/blob/master/loginPlugins/saml.js) login plugin follows the SAML standard. [SAML](https://en.wikipedia.org/wiki/Security_Assertion_Markup_Language) is a Single Sign On authentication open-standard communicating (in this use case) with Stichting Praktijkleren.
+The [SAML](https://github.com/e-ucm/a2/blob/master/loginPlugins/saml.js) login plugin follows the SAML standard. [SAML](https://en.wikipedia.org/wiki/Security_Assertion_Markup_Language) is a Single Sign On authentication open-standard communicating (in this use case) with Stichting Praktijkleren.
 
 
 The underlying communication is implemented using [passport-saml](https://github.com/bergie/passport-saml) module. 
