@@ -4,28 +4,30 @@ In LTI the learning applications are called Tools (delivered by Tool Providers) 
 
 ## User Guide
 
-As teacher, the fist step is create or select the class to allow the lti access:
+The `teacher`'s first step is to create or select the class to allow the LTI access:
 
-Select the game
+### Select the game
 ![1true](https://cloud.githubusercontent.com/assets/5657407/21312248/58f3c6f8-c5eb-11e6-95ad-ded730e2417a.png)
 
-Create or select the class
+### Create or select the class
 ![2true](https://cloud.githubusercontent.com/assets/5657407/21312250/5ab326d2-c5eb-11e6-92cd-fcab2c8ee454.png)
 
-Once in the class, we will write our secret (any key) and we will press the button _Configure LTI_
+### Configure LTI
+Once in the class, we will write our secret (any key) and we will press the button _Configure LTI_.
 ![4true](https://cloud.githubusercontent.com/assets/5657407/21312255/5df366b8-c5eb-11e6-81ed-ac42c7f3e53b.png)
 
-This operation will return three values ​​with which we must configure our LMS or "Tool Consumer", in our case Moodle
+This operation will return three values ​​with which we must configure our LMS or "Tool Consumer", in our case Moodle.
 ![5true](https://cloud.githubusercontent.com/assets/5657407/21312259/605e9742-c5eb-11e6-8006-7c17eacf4eae.png)
 
 These values ​​are:
 * Key and Secret, to validate the communication between the ToolProvider (rage-analytics in this case) and the ToolConsumer
-* Launch URL, to tell the ToolProvider where to make the request to loggin the user
+* Launch URL, to tell the ToolProvider where to make the request to login the user
 
+### Configure the ToolConsumer
 With these values ​​the following is to configure the ToolConsumer, Moodle in this example, for this we create an external tool activity.
 ![5-1](https://cloud.githubusercontent.com/assets/5657407/21312260/624d72ee-c5eb-11e6-88a5-3bf69dcd4271.png)
 
-We have to configure the tool consumer with the key, the secret and the launch URL
+We have to configure the tool consumer with the key, the secret and the launch URL.
 ![6](https://cloud.githubusercontent.com/assets/5657407/21312262/6445d474-c5eb-11e6-95e3-ba826fd0c7ac.png)
 
 We save the configuration and enter the activity. We will be able to verify how the user is logged in the activity automatically even if he does not have an account in RageAnalytics.
@@ -74,8 +76,8 @@ The ToolProvider sends a request to the base URL specified in its configuration,
 
 The different generated pairs of key and secret are stored in a database. When the request of the tool consumer arrives at the tool provider it is verified that the key exists in the database, then the secret is recovered and the provider is created through the passport library with the key-secret values. This secret serves to encrypt the communication between consumer and provider through Oauth.
 
-Once the application has been verified that the key-secret configuration is correct, the user is authenticated using the `lis_person_contact_email_primary` field, if the user with that email exists in the user database of the application, the user is then logged in by generating an authentication token. If it doesn't exist, the user is created in the database and the authentication token is also generated. 
+Once the application has verified that the key-secret configuration is correct, the user is authenticated using the `lis_person_contact_email_primary` field, if the user with that email exists in the user database of the application, the user is then logged in by generating an authentication token. If it doesn't exist, the user is created in the database and the authentication token is also generated. 
 
 Once the token is generated, the user can navigate already authenticated through the application and will be redirected to the interface of the class in which the key was generated.
 
-You can read more info in the official site of [IMS LTI](https://www.imsglobal.org/specs/ltiv2p0/implementation-guide)
+You can read more info in the official site of [IMS LTI](https://www.imsglobal.org/specs/ltiv2p0/implementation-guide).
