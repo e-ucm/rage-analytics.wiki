@@ -1,4 +1,4 @@
-The [SAML Stichting Praktijkleren](https://github.com/e-ucm/a2/tree/master/loginPlugins) login plugin follows the SAML standard. [SAML](https://en.wikipedia.org/wiki/Security_Assertion_Markup_Language) is a Single Sign On authentication open-standard comunicating (in this use case) with Stichting Praktijkleren.
+The [SAML Stichting Praktijkleren](https://github.com/e-ucm/a2/blob/master/loginPlugins/saml.js) login plugin follows the SAML standard. [SAML](https://en.wikipedia.org/wiki/Security_Assertion_Markup_Language) is a Single Sign On authentication open-standard communicating (in this use case) with Stichting Praktijkleren.
 
 
 The underlying communication is implemented using [passport-saml](https://github.com/bergie/passport-saml) module. 
@@ -14,7 +14,7 @@ For a correct plugin operation some parameters must be defined as static environ
 
 ## User Guide
 
-This plugin is very easy to use. Once it has been activated a new buttin will be available in the `/login` user interface of the [rage-analytics-frontend](https://github.com/e-ucm/rage-analytics-frontend) module.
+This plugin is very easy to use. Once it has been activated a new button will be available in the `/login` user interface of the [rage-analytics-frontend](https://github.com/e-ucm/rage-analytics/wiki/Front-end-Overview) module.
 
 ![image](https://cloud.githubusercontent.com/assets/5658058/21310501/ef834f84-c5e2-11e6-8809-6ebacd2044d2.png)
 
