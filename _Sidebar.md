@@ -10,7 +10,7 @@
     * [[Proxy | A2 Proxy]]
     * [[JSON Web Token]]
     * [[Login Plugins]]
-      * [[SAML Stichting Praktijkleren]]
+      * [[SAML]]
       * [[LTI]]
   * **[[Analytics Real-time | Real time Overview]]**
     * [[Default realtime analysis]]
