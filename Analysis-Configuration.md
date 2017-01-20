@@ -38,11 +38,8 @@ This transformation process is performed [here](https://github.com/e-ucm/rage-an
 
 The `flux.yml` file can contain some variables that might be useful for the analysis:
 * `zookeeperURL`: used to connect to the kafka queue to consume traces.
-* mongoHost: Mongo DB info. to persist the results.
-* mongoPort
-* mongoDB
-* sessionId: this is a unique identifier that must be used as the index name when writing the analysis documents to elasticsearch.
-* elasticsearchUrl: used to connect to elasticsearch (the default elasticsearch port is 9200) and persist the results.
+* `sessionId`: this is a unique identifier that must be used as the index name when writing the analysis documents to elasticsearch.
+* `elasticsearchUrl`: used to connect to elasticsearch without the port (the default elasticsearch port is 9200) and persist the results.
 
 More information about the Storm-Flux specification can be found [here](https://github.com/apache/storm/blob/master/external/flux/README.md).
 
@@ -51,25 +48,21 @@ The basic information contained inside the `flux.yml` file is:
 
 ```yml
 # required, otherwise it wont work
-name: "{{sessionId}}"    
+name: "{{sessionId}}"                          # Topology name, must be uniquely identified using the "sessionId" value (e.g. "57d95801c5b55edc3259b450")
 
 # values substituted when the topology will be launched
-config:                  
+config:
   topology.workers: 1
   topology.max.spout.pending: 1000
-  zookeeperUrl: "{{zookeeperURL}}"
-  mongoHost: "{{mongoHost}}"
-  mongoPort: {{mongoPort}}
-  mongoDB: "{{mongoDB}}"
-  sessionId: "{{sessionId}}"
-  elasticsearchUrl: "{{elasticsearchUrl}}"
+  zookeeperUrl: "{{zookeeperURL}}"             # Connects to Kafka (e.g. "localhost:2181")
+  sessionId: "{{sessionId}}"                   # Value used for the ElasticSearch indices namming (e.g. "57d95801c5b55edc3259b450")
+  elasticsearchUrl: "{{elasticsearchUrl}}"     # Connects ElasticSearch host (without the port e.g. "localhost", default port 9200)
 
 # spout, bolts and streams definitions. Example: https://github.com/apache/storm/blob/master/external/flux/README.md#basic-word-count-example.
 # or topology Source. Example: https://github.com/apache/storm/blob/master/external/flux/README.md#existing-topologies
 topologySource:
-  className: "es.eucm.gleaner.realtime.RealTime"
+  className: "es.eucm.rage.realtime.Analysis"  # Name of the Storm Trident main class inside the "realtime.jar"
 ```
-
 
 ### The Default Package
 
@@ -84,7 +77,7 @@ The default topology uses the [Storm Trident API](http://storm.apache.org/releas
 
 1.  Connect to Kafka queue using the `zookeeperURL` provided by the `flux.yml` file.
 1.  Start consuming data from Kafka, filter and transform it depending on the received format ([Completables](https://github.com/e-ucm/xapi-seriousgames/blob/master/README.md#1341-completable), [Reachables](https://github.com/e-ucm/xapi-seriousgames/blob/master/README.md#1341-reachable), [Variables](https://github.com/e-ucm/xapi-seriousgames/blob/master/README.md#1342-variables) and [Alternatives](https://github.com/e-ucm/xapi-seriousgames/blob/master/README.md#1343-alternatives)). More info. about the [tracking-model](https://github.com/e-ucm/xapi-seriousgames).
-1.  Persist the analyzed data to Mongo and Elasticsearch so that we can start configuring visualizations.
+1.  Persist the analyzed data to Elasticsearch so that we can start configuring visualizations.
 
 # Select the Index
 Kibana uses this index to know where it should store the data. We can create a file with our own index and upload it or directly write it inside the JSON text area. This text area has the default index as an example.
