@@ -12,7 +12,8 @@ This is a complex process that requires the communication of different modules (
 
 Depending on which step of the process we find ourselves on, the format of the data may change. The data alays follows JSON specific formats, with subtle changes in the structure. The use of different format standards for the data allows us to implement a sustainable comunication within the different modules of the RAGE Analytics infrastructure. The following JSON formats are used for the data.
 
-1. Step 1 (RAGE Analytics Tracker Client data) uses [xapi-seriousgames](https://github.com/e-ucm/xapi-seriousgames) JSON structure to send the data to the RAGE Analytics Backend Collector (step 2). E.g.
+## Step 1 
+(RAGE Analytics Tracker Client data) uses [xapi-seriousgames](https://github.com/e-ucm/xapi-seriousgames) JSON structure to send the data to the RAGE Analytics Backend Collector (step 2). E.g.
 ```json
 {
     "actor": { 
@@ -42,7 +43,11 @@ Depending on which step of the process we find ourselves on, the format of the d
     "timestamp": "2016-12-31T13:05:12Z"
 }
 ```
-2. Step 2 (RAGE Analytics Backend) outputs the data to the Kafka queue (step 3) in a simple JSON format. This JSON format collects the key information from the xapi-seriousgames input format into a simple JSON document adding some minor improvements to the data; 
+***
+
+## Step 2 
+
+(RAGE Analytics Backend) outputs the data to the Kafka queue (step 3) in a simple JSON format. This JSON format collects the key information from the xapi-seriousgames input format into a simple JSON document adding some minor improvements to the data; 
     * Information about the Version of the game and the Cameplay of the student is added (a student can have multiple gameplays). This is useful to the RAGE Analytics Realtime (step 3) to perform specific analysis functions (for instance aggregations by game, gameplay or session).
     * Information from the [xapi-seriousgames](https://github.com/e-ucm/xapi-seriousgames) JSON structure is extracted. Full information can be found [here](https://github.com/e-ucm/rage-analytics-backend/blob/master/lib/tracesConverter.js). The resulting simple JSON document is sent to Kafka queue to be analysed by the RAGE Analytics Realtime (step 3). The resulting simple JSON document is the following:
 ```json
@@ -72,7 +77,8 @@ Depending on which step of the process we find ourselves on, the format of the d
     "timestamp": "2016-12-31T13:05:12Z"
 }
 ```  
-3. [RAGE Analytics Realtime]() pulls the simple JSON documents from Kafka and does the two following things:
+## Step 3
+[RAGE Analytics Realtime]() pulls the simple JSON documents from Kafka and does the two following things:
     1. Sanitize the document and persist it inside an ElasticSearch index (step 4). The resulting JSON document is designed to be used by Kibana (step 4) to create visualizations. This process sanitizes some fields adding basic trace values useful for the Kibana visualizations. Kibana only allows numeric values for the Y-axis of its visualizations. In order to correctly display some common values (such as score or progress) we make sure they have a numeric format before persisting them in ElasticSearch for Kibana visualizations. The following changes are described below, for full information [here](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/states/DocumentBuilder.java#L82):
         *  Adds "stored" field, similar to "timestamp" field. "stored" field informs about the moment the trace has been stored inside the ElasticSearch database. "timestamp" field describes the moment the trace has been created inside the [RAGE Analytics Tracker client](). Note that is different from "timestamp" field.
         * Sanitizes "score" field (if available) to be a float field (if it is a "string") that can be used in the Y-axis of Kibana visualizations.
@@ -110,3 +116,4 @@ An analysis is a way of transforming data from a source before storing it follow
 ## Why to create an analysis
 
 RAGE Analytics provides a default realtime analysis
+***
