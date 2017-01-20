@@ -22,15 +22,33 @@ The `realtime.jar` contains the classes (and dependencies) referenced within the
 
 The [[rage-analytics back-end | Back end Overview]] transforms the received xAPI Statements into data that will be sent to the realtime analysis. The received data from the [[tracker]] is transformed to the following JSON format:
 
-```
+```json
 {
-     event: 'var', 'choice', 'zone', 'set', 'increase', 'decrease',...
-     target: <the event target>,
-     value: <the new value of the target>,
-     gameplayId: '12321...',
-     versionId: '12343234...'
+    // Useful information for aggregation analysis, if needed
+    "versionId": "123213...",
+    "gameplayId": "1122233...",
+
+    // Actor.name
+    "name": "wild-grey-fox",
+
+    // Verb.id
+    "event": "preferred",
+    // Object.id
+    "target": "Menu_Start",
+    // Object.definition.type
+    "type": "Alternative",
+    // Result.response
+    "response": "Tutorial Mode",
+
+    // Result.extensions parsing
+    "performanceAnalysis": 0.7,
+    "hasInventory": false,
+    "previousResponse": "Job completed!",
+
+    // Timestamp field used by the visualizations
+    "timestamp": "2016-12-31T13:05:12Z"
 }
-```
+```  
 
 This transformation process is performed [here](https://github.com/e-ucm/rage-analytics-backend/blob/master/lib/tracesConverter.js). Some tests demmonstrating this process can be found [here](https://github.com/e-ucm/rage-analytics-backend/blob/master/test/tests/tracesConverterTest.js).
 
