@@ -80,7 +80,30 @@ Depending on which step of the process we find ourselves on, the format of the d
         * Sanitizes "health" field (if available) to be a float field (if it is a "string") that can be used in the Y-axis of Kibana visualizations.
         * Sanitizes "time" field (if available) to be a float field (if it is a "string") that can be used in the Y-axis of Kibana visualizations.
         * Sanitizes "success" field (if available) to be a boolean field (if it is a "string").
-        * Adds numeric hash codes for the fields "gameplayId", "event", "type" and "target" in case they are needed to be used in the Y-axis of Kibana visualizations with the following keys "gameplayId_hashCode", "event_hashCode", "type_hashCode" and "target_hashCode". Because these fields values are "strings" and it can be useful to display them in the Y-axis of Kibana.
+        * Adds numeric hash codes for the fields "gameplayId", "event", "type" and "target" in case they are needed to be used in the Y-axis of Kibana visualizations with the following keys "gameplayId_hashCode", "event_hashCode", "type_hashCode" and "target_hashCode". Because these fields values are "strings" and it can be useful to display them in the Y-axis of Kibana. Considering the previous example, the final structure of the simple JSON document fully prepared to be persisted in ElasticSearch for Kibana visualizations (step 4) would be the following. Note that the fields "score", "progress", "health", "time" and "success" are not available so the only changes are the additional "stored" field and the numeric hash codes for the fields "gameplayId", "event", "type" and "target":
+```json
+{
+    // Fields comming from Kiaban, created in RAGE Analytics Backend (step 2) 
+    "versionId": "123213...",
+    "gameplayId": "1122233...",
+    "name": "wild-grey-fox",
+    "event": "preferred",
+    "target": "Menu_Start",
+    "type": "Alternative",
+    "response": "Tutorial Mode",
+    "performanceAnalysis": 0.7,
+    "hasInventory": false,
+    "previousResponse": "Job completed!",
+    "timestamp": "2016-12-31T13:05:12Z",
+
+    // Fields sanitized by the RAGE Analytics Realtime (step 3)
+    "stored": "2016-12-31T13:05:44Z",
+    "gameplayId_hashCode": 12322,
+    "event_hashCode": 12323,
+    "target_hashCode": 12324,
+    "type_hashCode": 12325    
+}
+``` 
 
 An analysis is a way of transforming data from a source before storing it following a specific format to 
 
