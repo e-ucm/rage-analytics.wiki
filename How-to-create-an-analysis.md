@@ -1,6 +1,6 @@
 Considering a general flow of data:
 
-* **Step 1.** [RAGE Analytics Tracker (CLIENT)]() sends xAPI formatted [xapi-seriousgames]() traces from the client side (generally speaking because a student is playing a game, but the tracker can also be used to send traces directly from a test environment for testing purposes)
+* **Step 1.** [RAGE Analytics Tracker (CLIENT)]() sends xAPI formatted [xapi-seriousgames]() traces from the client side (generally speaking because a student is playing a game, but the tracker can also be used to send traces directly from a test environment for testing purposes).
 * **Step 2.** [The RAGE Analytics Backend Collector (BACKEND)]() receives the sent traces. The xAPI formatted data is parsed into a simple JSON format with some minor additions (considering the traces are following the correct xAPI format) and sent to a Kafka topic.
 * **Step 3.** [RAGE Analytics Realtime (BACKEND)]() pulls the simple-JSON data from the Kafka topic. Composes the realtime state information per player (analysis) and stores the data in two ElasticSearch indices. This data is used to create dashboards.
 * **Step 4.** [Kibana (FRONTEND)]() queries one index to create the visualizations assigned.
@@ -102,10 +102,66 @@ Consider the following key notes:
 
 * Furthermore, to facilitate our analysis API we use [Storm Trident](http://storm.apache.org/releases/1.0.2/Trident-tutorial.html), "a high-level abstraction for doing realtime computing on top of Storm".
 
-Our computation system is deployed through Flux. 
+#### Storm Flux configuration files
 
+Our computation system is deployed through Flux. RAGE Analytics Backend exports the Flux configuration file (flux.yml) with required information to perform the analysis. The configuration file has the following values:
 
-Using the Storm Trident API processes the data to:
+* `zookeeperURL`: used to connect to the kafka queue to consume traces.
+* `sessionId`: this is a unique identifier that must be used as the index name when writing the analysis documents to ElasticSearch.
+* `elasticsearchUrl`: used to connect to elasticsearch without the port (the default elasticsearch port is 9200) and persist the results.
+
+More information about the Storm-Flux specification can be found [here](https://github.com/apache/storm/blob/master/external/flux/README.md).
+
+The previous variables are used by the RAGE Analytics Backend to compile a `flux.yml` configuration file with the following structure:
+
+````yml
+# required, otherwise it wont work
+name: "{{sessionId}}"                          # Topology name, must be uniquely identified using the "sessionId" value (e.g. "57d95801c5b55edc3259b450")
+
+# values substituted when the topology will be launched
+config:
+  topology.workers: 1
+  topology.max.spout.pending: 1000
+  zookeeperUrl: "{{zookeeperURL}}"             # Connects to Kafka (e.g. "localhost:2181")
+  sessionId: "{{sessionId}}"                   # Value used for the ElasticSearch indices namming (e.g. "57d95801c5b55edc3259b450")
+  elasticsearchUrl: "{{elasticsearchUrl}}"     # Connects ElasticSearch host (without the port e.g. "localhost", default port 9200)
+
+# spout, bolts and streams definitions. Example: https://github.com/apache/storm/blob/master/external/flux/README.md#basic-word-count-example.
+# Or topology Source. Example: https://github.com/apache/storm/blob/master/external/flux/README.md#existing-topologies
+topologySource:
+  className: "es.eucm.rage.realtime.Analysis"  # Name of the Storm Trident main class inside the "realtime-jar-with-dependencies.jar"
+```
+
+As we can see these are the Storm Flux configuration parameters, defined inside the `flux.yml` file. The next step is to describe how we can access them from our code.
+
+#### Accessing Storm Flux configuration from Storm Trident code
+
+This `flux.yml` file is executed with the Storm Trident analysis files defined within a `.jar` file (`realtime-jar-with-dependencies.jar`). Storm Flux executes a Storm Trident defined topology specifying the topology source class name. Our main analysis class is [Analysis.java](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/Analysis.java). The method required by Storm Flux is [`Analysis#getTopology(Map<String, Object> conf)`](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/Analysis.java#L50). Within the code of our analysis we can easily access the `flux.yml` configuration values (previously described):
+
+```Java
+// Storm flux Start-up function
+public StormTopology getTopology(Map<String, Object> conf) {
+
+    /*
+      Note that 'conf' object contains the Storm Flux configuration parameters (defined in the 'flux.yml' file).
+      As a Java Map, the values can easily be accessed. For instance:
+
+          String sessionId = conf.get("sessionId").toString();
+          String zookeeperUrl = conf.get("zookeeperUrl").toString();
+          String elasticsearchUrl= conf.get("elasticsearchUrl").toString();
+    */
+
+    String sessionId = conf.get("sessionId").toString();
+    String zookeeperUrl = conf.get("zookeeperUrl").toString();
+    return buildTopology(conf, sessionId, zookeeperUrl);
+}
+```
+
+#### Storm Trident computation
+
+[RAGE Analytics Realtime]() project defines Storm Trident computation. 
+
+Using the Storm Trident API we process the data to:
 
 1. Sanitize each pulled document for Kibana Visualizations. Persists into **"sessionId"** ElasticSearch index as it can bee seen my the value returned from the method [`getTracesIndex`](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/utils/DBUtils.java).
 2. Compute the realtime gameplay state for the Alerts and Warnings System. Persists into **"results-sessionId"** ElasticSearch index as it can bee seen my the value returned from the method [`getResultsIndex`](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/utils/DBUtils.java).
