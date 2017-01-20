@@ -1,10 +1,10 @@
 Considering a general flow of data:
 
-1. RAGE Analytics Tracker (CLIENT) sends xAPI formatted traces from the client side (generally speaking because a student is playing a game, but the tracker can also be used to send traces directly from a test environment for testing purposes)
-2. The RAGE Analytics Backend Collector (BACKEND) receives the sent traces. The xAPI formatted data is parsed into a simple JSON format with some minor additions (considering the traces are following the correct xAPI format) and sent to a Kafka topic.
-3. RAGE Analytics Realtime (BACKEND) pulls the simple-JSON data from the Kafka topic. Composes the realtime state information per player (analysis) and stores the data in two ElasticSearch indices. This data is used to create dashboards.
-4. Kibana (FRONTEND) queries one index to create the visualizations assigned.
-5. The Alert and Warnings System (FRONTEND) uses the second index to correctly trigger warnings or alerts depending on the configuration.
+1. [RAGE Analytics Tracker (CLIENT)]() sends xAPI formatted [xapi-seriousgames]() traces from the client side (generally speaking because a student is playing a game, but the tracker can also be used to send traces directly from a test environment for testing purposes)
+2. [The RAGE Analytics Backend Collector (BACKEND)]() receives the sent traces. The xAPI formatted data is parsed into a simple JSON format with some minor additions (considering the traces are following the correct xAPI format) and sent to a Kafka topic.
+3. [RAGE Analytics Realtime (BACKEND)]() pulls the simple-JSON data from the Kafka topic. Composes the realtime state information per player (analysis) and stores the data in two ElasticSearch indices. This data is used to create dashboards.
+4. [Kibana (FRONTEND)]() queries one index to create the visualizations assigned.
+5. [The Alert and Warnings System (FRONTEND)]() uses the second index to correctly trigger warnings or alerts depending on the configuration.
 
 As we can see the workflow starts with the client-side (step 1) data collection of the infrastructure, passing through the backend (step 2 and 3) for the analysis, to finally end in the frontend (steps 4 and 5) dashboards of the teacher.
 
@@ -15,7 +15,13 @@ Depending on which step of the process we find ourselves on, the format of the d
 1. Step 1 (RAGE Analytics Tracker Client data) uses [xapi-seriousgames](https://github.com/e-ucm/xapi-seriousgames) JSON structure to send the data to the RAGE Analytics Backend Collector (step 2). E.g.
 ```json
 {
-    "actor": { "..." },
+    "actor": { 
+        "name": "wild-grey-fox",
+        "account": {
+            "homePage": "https://rage.e-ucm.es/",
+            "name": "wild-grey-fox"
+        }
+    },
     "verb": {
         "id": "http://adlnet.gov/expapi/verbs/preferred"
     },
@@ -26,14 +32,55 @@ Depending on which step of the process we find ourselves on, the format of the d
         }
     },
     "result": {
-        "response": "Tutorial Mode"
+        "response": "Tutorial Mode",
+        "extensions": {
+            "https://rage.e-ucm.es/xapi/ext/performanceAnalysis": 0.7,
+            "https://rage.e-ucm.es/xapi/ext/hasInventory": false,
+            "https://rage.e-ucm.es/xapi/ext/previousResponse": "Job completed!"
+        }
     },
     "timestamp": "2016-12-31T13:05:12Z"
 }
 ```
 2. Step 2 (RAGE Analytics Backend) outputs the data to the Kafka queue (step 3) in a simple JSON format. This JSON format collects the key information from the xapi-seriousgames input format into a simple JSON document adding some minor improvements to the data; 
-    * The actor's name is anonymized so that no sensitive information is passed further along the data flow
-    * Information about the Version of the game and the Class of the game is added. This is useful to the RAGE Analytics Realtime (step 3) to perform specifis analysis functions (for instance aggregations by game, class or session).
+    * Information about the Version of the game and the Cameplay of the student is added (a student can have multiple gameplays). This is useful to the RAGE Analytics Realtime (step 3) to perform specific analysis functions (for instance aggregations by game, gameplay or session).
+    * Information from the [xapi-seriousgames](https://github.com/e-ucm/xapi-seriousgames) JSON structure is extracted. Full information can be found [here](https://github.com/e-ucm/rage-analytics-backend/blob/master/lib/tracesConverter.js). The resulting simple JSON document is sent to Kafka queue to be analysed by the RAGE Analytics Realtime (step 3). The resulting simple JSON document is the following:
+```json
+{
+    // Useful information for aggregation analysis, if needed
+    "versionId": "123213...",
+    "gameplayId": "1122233...",
+
+    // Actor.name
+    "name": "wild-grey-fox",
+
+    // Verb.id
+    "event": "preferred",
+    // Object.id
+    "target": "Menu_Start",
+    // Object.definition.type
+    "type": "Alternative",
+    // Result.response
+    "response": "Tutorial Mode",
+
+    // Result.extensions parsing
+    "performanceAnalysis": 0.7,
+    "hasInventory": false,
+    "previousResponse": "Job completed!",
+
+    // Timestamp field used by the visualizations
+    "timestamp": "2016-12-31T13:05:12Z"
+}
+```  
+3. [RAGE Analytics Realtime]() pulls the simple JSON documents from Kafka and does the two following things:
+    1. Sanitize the document and persist it inside an ElasticSearch index (step 4). The resulting JSON document is designed to be used by Kibana (step 4) to create visualizations. This process sanitizes some fields adding basic trace values useful for the Kibana visualizations. Kibana only allows numeric values for the Y-axis of its visualizations. In order to correctly display some common values (such as score or progress) we make sure they have a numeric format before persisting them in ElasticSearch for Kibana visualizations. The following changes are described below, for full information [here](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/states/DocumentBuilder.java#L82):
+        *  Adds "stored" field, similar to "timestamp" field. "stored" field informs about the moment the trace has been stored inside the ElasticSearch database. "timestamp" field describes the moment the trace has been created inside the [RAGE Analytics Tracker client](). Note that is different from "timestamp" field.
+        * Sanitizes "score" field (if available) to be a float field (if it is a "string") that can be used in the Y-axis of Kibana visualizations.
+        * Sanitizes "progress" field (if available) to be a float field (if it is a "string") that can be used in the Y-axis of Kibana visualizations.
+        * Sanitizes "health" field (if available) to be a float field (if it is a "string") that can be used in the Y-axis of Kibana visualizations.
+        * Sanitizes "time" field (if available) to be a float field (if it is a "string") that can be used in the Y-axis of Kibana visualizations.
+        * Sanitizes "success" field (if available) to be a boolean field (if it is a "string").
+        * Adds numeric hash codes for the fields "gameplayId", "event", "type" and "target" in case they are needed to be used in the Y-axis of Kibana visualizations with the following keys "gameplayId_hashCode", "event_hashCode", "type_hashCode" and "target_hashCode". Because these fields values are "strings" and it can be useful to display them in the Y-axis of Kibana.
 
 An analysis is a way of transforming data from a source before storing it following a specific format to 
 
