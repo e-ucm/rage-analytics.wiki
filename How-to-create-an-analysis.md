@@ -90,11 +90,63 @@ For the purpose of this example, the xAPI trace carries some additional variable
 
 As we can se, the xapi-seriousgames structure has been greatly simplificated inside a simple JSON document preserving the key information such as "timestamp", "name", "event", "target", "type", response (extracted from Actor, Verb, Object and Result sub-documents) and the additional metadata variables ("performanceAnalysis", "hasInventory" and "previousResponse") from the extensions sub-document.
 
+This transformation process is performed [here](https://github.com/e-ucm/rage-analytics-backend/blob/master/lib/tracesConverter.js). Some tests demmonstrating this process can be found [here](https://github.com/e-ucm/rage-analytics-backend/blob/master/test/tests/tracesConverterTest.js).
+
 ## Step 3
+
+Consider the following key notes:
+
+* For our analysis we use [Apache Storm](http://storm.apache.org/index.html), "a free and open source distributed realtime computation system".
+
+* In order to facilitate the deployment of realtime computations we use [Storm Flux](http://storm.apache.org/releases/2.0.0-SNAPSHOT/flux.html), "a framework for creating and deploying Apache Storm streaming computations with less friction".
+
+* Furthermore, to facilitate our analysis API we use [Storm Trident](http://storm.apache.org/releases/1.0.2/Trident-tutorial.html), "a high-level abstraction for doing realtime computing on top of Storm".
+
+Our computation system is deployed through Flux. Using the Storm Trident API processes the data to:
+
+1. Sanitize the document for Kibana Visualizations. Persists into **"sessionId"** ElasticSearch index as it can bee seen my the value returned from the method [`getTracesIndex`](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/utils/DBUtils.java).
+2. Compute the realtime gameplay state for the Alerts and Warnings System. Persists into **"results-sessionId"** ElasticSearch index as it can bee seen my the value returned from the method [`getResultsIndex`](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/utils/DBUtils.java).
+
+Note that these two ElasticSearch index ("sessionId" and "results-sessionId" are used later in the process and they must follow a defined structure.
+
+#### 'sessionId' index 
+
+`sessionId` is used by the Kibana visualizations. This index has a document entry for each trace sent. For a correct display of Kibana visualizations each JSON document (a.k.a. trace) must have a `timestamp` field with a correctly formated `date` type (e.g. `"timestamp": "2016-12-31T13:05:12Z")`. An example of this index format would be:
+
+```json
+...
+{
+    ...
+    // Trace data "sanitized" explained below
+    ...
+    "timestamp": "2016-12-31T13:05:12Z"
+},
+{
+    ...
+    // Trace data "sanitized" explained below
+    ...
+    "timestamp": "2016-12-31T13:05:13Z"
+},
+{
+    ...
+    // Trace data "sanitized" explained below
+    ...
+    "timestamp": "2016-12-31T13:05:14Z"
+},
+{
+    ...
+    // Trace data "sanitized" explained below
+    ...
+    "timestamp": "2016-12-31T13:05:15Z"
+}
+...
+```
+
+#### 'results-sessionId' index 
 
 [RAGE Analytics Realtime]() pulls the simple JSON documents from Kafka and does the two following things:
 
-### Sanitize the document for Kibana Visualizations
+### 3.1 Sanitize the document for Kibana Visualizations
 
 Sanitize the document and persist it inside an ElasticSearch index (step 4). The resulting JSON document is designed to be used by Kibana (step 4) to create visualizations. This process sanitizes some fields adding basic trace values useful for the Kibana visualizations. Kibana only allows numeric values for the Y-axis of its visualizations. In order to correctly display some common values (such as score or progress) we make sure they have a numeric format before persisting them in ElasticSearch for Kibana visualizations. The following changes are described below, for full information [here](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/states/DocumentBuilder.java#L82):
 
@@ -136,7 +188,11 @@ Note that the fields "score", "progress", "health", "time" and "success" are not
 1. Additional "stored" field with the moment the document has been stored inside the ElasticSearch database (note that is not the same as "timestamp" thich is the moment the document has been created inside the RAGE Analytics Tracker Client). 
 2. Numeric hash codes for the fields "gameplayId", "event", "type" and "target" in case we want to display them in the Y-axis of Kibana visualizations. Kibana visualizations would use the corresponding hash code numeric value (Y-axis) and match it with the string value of the actual document, e.g. "preferred": 12323, "Menu_Start": 12324, "Alternative": 12325.
 
-### Compute the realtime gameplay state for the Alerts $ Warnings System
+This document is stored in ElasticSearch exactly as presented above. RAGE Analytics Realtime stores a "sanitized" document for each trace pulled from Kafka (added by the RAGE Analytics Backend). All the documents pulled from Kafka are sanitized and stored inside an ElasticSearch index with the name "sessionId"
+
+### 3.2 Compute the realtime gameplay state for the Alerts and Warnings System
+
+This process This process is different than the previous one that only sanitizes pulled traces from Kafka to prepare them for Kibana visualizations.
 
 
 ## Why to create an analysis
