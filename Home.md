@@ -18,6 +18,8 @@ Welcome to the **RAGE-Analytics Wiki!**
       * [[SAML]]
       * [[LTI]]
   * **[[Analytics Real-time | Real time Overview]]**
+    * [[How to create an analysis]]
+    * [[Understanding RAGE Analytics traces flow]]
     * [[Default realtime analysis]]
     * [[Alerts and warnings]]
   * **[[Analytics Front-end | Front end Overview]]**
