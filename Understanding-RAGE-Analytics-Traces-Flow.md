@@ -1,10 +1,10 @@
 Considering a general flow of data:
 
-* **Step 1.** [RAGE Analytics Tracker (CLIENT)]() sends xAPI formatted [xapi-seriousgames]() traces from the client side (generally speaking because a student is playing a game, but the tracker can also be used to send traces directly from a test environment for testing purposes).
-* **Step 2.** [The RAGE Analytics Backend Collector (BACKEND)]() receives the sent traces. The xAPI formatted data is parsed into a simple JSON format with some minor additions (considering the traces are following the correct xAPI format) and sent to a Kafka topic.
-* **Step 3.** [RAGE Analytics Realtime (BACKEND)]() pulls the simple-JSON data from the Kafka topic. Composes the realtime state information per player (analysis) and stores the data in two ElasticSearch indices. This data is used to create dashboards.
-* **Step 4.** [Kibana (FRONTEND)]() queries one index to create the visualizations assigned.
-* **Step 5.** [The Alert and Warnings System (FRONTEND)]() uses the second index to correctly trigger warnings or alerts depending on the configuration.
+* **Step 1.** [RAGE Analytics Tracker (CLIENT)](https://github.com/e-ucm/unity-tracker) sends xAPI formatted [xapi-seriousgames]() traces from the client side (generally speaking because a student is playing a game, but the tracker can also be used to send traces directly from a test environment for testing purposes).
+* **Step 2.** [The RAGE Analytics Backend Collector (BACKEND)](https://github.com/e-ucm/rage-analytics-backend) receives the sent traces. The xAPI formatted data is parsed into a simple JSON format with some minor additions (considering the traces are following the correct xAPI format) and sent to a Kafka topic.
+* **Step 3.** [RAGE Analytics Realtime (BACKEND)](https://github.com/e-ucm/rage-analytics-realtime) pulls the simple-JSON data from the Kafka topic. Composes the realtime state information per player (analysis) and stores the data in two ElasticSearch indices. This data is used to create dashboards.
+* **Step 4.** [Kibana (FRONTEND)](https://github.com/e-ucm/rage-analytics-frontend) queries one index to create the visualizations assigned.
+* **Step 5.** [The Alert and Warnings System (FRONTEND)](https://github.com/e-ucm/rage-analytics-frontend) uses the second index to correctly trigger warnings or alerts depending on the configuration.
 
 As we can see the workflow starts with the client-side (step 1) data collection of the infrastructure, passing through the backend (step 2 and 3) for the analysis, to finally end in the frontend (steps 4 and 5) dashboards of the teacher.
 
@@ -380,3 +380,16 @@ The realtime gameplay state per player is stored in the `results-sessionId` inde
 ```
 
 As we can see a count of each type of trace sent by each player is stored in this index. This information is used to display an alerts and warnings system to the teacher about each player. More information about configuring the alerts and warnings system can be found [here](https://github.com/e-ucm/rage-analytics/wiki/Alerts-and-warnings).
+
+#### Implementing for RAGE Analytics Realtime Analysis
+
+This is a list of considerations before implementing a new RAGE Analytics Realtime file.
+
+* The analysis package must follow the restrictions described [here](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#the-analysis-package).
+* Starting method of our topology class can be found [here](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/Analysis.java#L50).
+* Example to Kafka to pull data [here](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/topologies/KafkaTopology.java#L37).
+* Pulling data from Kafka and converting it to Map objects [here](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/topologies/KafkaTopology.java#L48).
+* ElasticSearch indices names definition [here](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/utils/DBUtils.java#L58), methods `getTracesIndex(String sessionId)` and `getResultsIndex(String sessionId)`.
+* Topology definition (Storm Trident API) [here](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/topologies/RealtimeTopology.java#L41).
+    * [Sanitizing traces](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/states/DocumentBuilder.java#L82) and [defining the analysis stream](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/topologies/RealtimeTopology.java#L48) and persisting it to [`sessionId`](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/states/ESGameplayState.java#L173) ElasticSearch index (traces index).
+    * [Realtime GamePlay State](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/topologies/RealtimeTopology.java#L55) analysis definition and persisting to [`results-sessionId`](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/states/ESGameplayState.java#L69) ElasticSearch index (results index).
