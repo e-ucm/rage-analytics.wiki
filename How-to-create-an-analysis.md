@@ -58,6 +58,7 @@ For the purpose of this example, the xAPI trace carries some additional variable
 ## Step 2 
 
 (RAGE Analytics Backend) outputs the data to the Kafka queue (step 3) in a simple JSON format. This JSON format collects the key information from the xapi-seriousgames input (step 2) structure into a simple JSON document adding some minor improvements to the data; 
+
     * Information about the Version of the game and the Cameplay of the student is added (a student can have multiple gameplays). This is useful to the RAGE Analytics Realtime (step 3) to perform specific analysis functions (for instance aggregations by game, gameplay or session).
     * Information from the [xapi-seriousgames](https://github.com/e-ucm/xapi-seriousgames) JSON structure is extracted. Full information can be found [here](https://github.com/e-ucm/rage-analytics-backend/blob/master/lib/tracesConverter.js). The resulting simple JSON document is sent to Kafka queue to be analysed by the RAGE Analytics Realtime (step 3). The resulting simple JSON document is the following:
 ```json
@@ -207,9 +208,36 @@ As we can see, the `sessionId` index is composed of one document per trace recei
 
 #### 'results-sessionId' index 
 
-'results-sessionId' index 
+`results-sessionId` index is composed of one document for each different player in the session (sessionId). Each document stores the game play state data analyzed for each different type of trace received. The data analyzed per type of trace is the following:
 
-[RAGE Analytics Realtime]() pulls the simple JSON documents from Kafka and does the two following things:
+* Completable: We store how many times a completable trace has been `initialized`, `progressed` or `completed` by the player.
+* Accessible: How many times an anternative has been `accessed` or `skipped` by the player.
+* Alternative: How many times an alternative has been `selected` or `unlocked` by the player.
+* GameObject: How many times a gameObject has been `interacted` or `used` by the player.
+
+The resulting structure of the `results-sessionId` index looks like the following:
+
+```json
+
+{
+    "gameplayId":"142352...",
+    // Realtime GamePlay State data
+    ...
+},
+{
+    "gameplayId":"142252...",
+    // Realtime GamePlay State data
+    ...
+},
+{
+    "gameplayId":"142542...",
+    // Realtime GamePlay State data
+    ...
+}
+
+```
+
+As we can se this index contains one document per player (identified by the `gameplayId`) that is playing the given session (identified by the `sessionId` value). This allows us to query information about the game play state of each player of a session in order to display an alerts and warnings system to the teacher. See step 3.2 for an in-depth look at the contents of a "game play state".
 
 ### 3.1 Sanitize the document for Kibana Visualizations
 
@@ -250,6 +278,7 @@ Considering the previous example, the final structure of the simple JSON documen
 ``` 
 
 Note that the fields "score", "progress", "health", "time" and "success" are not available so there are no changes made to that part of the document. The changes made are:
+
 1. Additional "stored" field with the moment the document has been stored inside the ElasticSearch database (note that is not the same as "timestamp" thich is the moment the document has been created inside the RAGE Analytics Tracker Client). 
 2. Numeric hash codes for the fields "gameplayId", "event", "type" and "target" in case we want to display them in the Y-axis of Kibana visualizations. Kibana visualizations would use the corresponding hash code numeric value (Y-axis) and match it with the string value of the actual document, e.g. "preferred": 12323, "Menu_Start": 12324, "Alternative": 12325.
 
@@ -257,10 +286,97 @@ This document is stored in ElasticSearch exactly as presented above. RAGE Analyt
 
 ### 3.2 Compute the realtime gameplay state for the Alerts and Warnings System
 
-This process This process is different than the previous one that only sanitizes pulled traces from Kafka to prepare them for Kibana visualizations.
+The realtime gameplay state per player is stored in the `results-sessionId` index of ElasticSearch. The gameplay state contains information about the traces sent by a given player. Counts how many different types of traces (completable, accessible, alternative, gameobject) have been sent by each player.
 
+```json
+{
+        "gameplayId": "123432234...",
+        "name": "wild-grey-fox",
+        "progressed": { // progressed xAPI verb
+            "level": { // level xAPI activity type
+                "DolorToracico": {
+                    "progress": 1
+                }
+            },
+            "serious-game": { // serious-game xAPI activity type
+                "JuegoCompleto": {
+                    "progress": 1
+                }
+            }
+        },
+        "selected": { // selected xAPI verb
+            "menu": { // menu xAPI activity type
+                "Inicio": {
+                    "Atragantamiento": 1,
+                    "Inconsciente": 1,
+                    "DolorToracico": 1
+                }
+            },
+            "alternative": { // alternative xAPI activity type
+                "ComoAsistir": {
+                    "DolorToracico": 1
+                }
+            },
+            "question": { // question xAPI activity type
+                "INCQueSucede": {
+                    "Un hombre está inconsciente en el suelo": 1,
+                    "Hay un tio tirado en el suelo": 1
+                }
+            }
+        },
+        "initialized": { // initialized xAPI verb
+            "level": { // level xAPI activity type
+                "Atragantamiento": 1,
+                "Inconsciente": 1,
+                "DolorToracico": 1
+            },
+            "serious-game": { // serious-game xAPI activity type
+                "JuegoCompleto": 3
+            }
+        },
+        "interacted": { // interacted xAPI verb
+            "non-player-character": { // non-player-character xAPI activity type
+                "Persona": 2,
+                "Victima": 7
+            }
+        },
+        "accessed": { // accessed xAPI verb
+            "cutscene": { // cutscene xAPI activity type
+                "VideoInciarTos": 1
+            },
+            "area": { // area xAPI activity type
+                "FinAtragantamiento": 1
+            }
+        },
+        "skipped": { // skipped xAPI verb
+            "cutscene": { // cutscene xAPI activity type
+                "VideoInciarTos": 1
+            }
+        },
+        "completed": { // completed xAPI verb
+            "level": { // level xAPI activity type
+                "DolorToracico": {
+                    "success": true,
+                    "score": 0.4
+                }
+            },
+            "serious-game": { // serious-game xAPI activity type
+                "JuegoCompleto": {
+                    "success": true,
+                    "score": 0.6666667
+                }
+            }
+        }
+},
+{
+        "gameplayId": "3214325345...",
+        // Player 2 data...
+        ... 
+},
 
-## Why to create an analysis
+// Another player's data...
+...
 
-RAGE Analytics provides a default realtime analysis
-***
+```
+
+As we can see a count of each type of trace sent by each player is stored in this index. This information is used to display an alerts and warnings system to the teacher about each player. More information about configuring the alerts and warnings system can be found [here](https://github.com/e-ucm/rage-analytics/wiki/Alerts-and-warnings).
