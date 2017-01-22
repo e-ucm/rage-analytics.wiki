@@ -13,6 +13,7 @@
       * [[SAML]]
       * [[LTI]]
   * **[[Analytics Real-time | Real time Overview]]**
+    * [[Understanding RAGE Analytics Traces Flow]]
     * [[Default realtime analysis]]
     * [[Alerts and warnings]]
   * **[[Analytics Front-end | Front end Overview]]**
