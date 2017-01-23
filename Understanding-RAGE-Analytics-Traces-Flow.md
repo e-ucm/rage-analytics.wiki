@@ -1,8 +1,4 @@
-//TODO INDEX
-
-// ncambiar [here] por nombre
 // codigo a streams definitions
-// resaltar mas el de donde se lee y donde se guarda
 
 * [Considering a general flow of data](#considering-a-general-flow-of-data)
 * [Step 1 - Tracker (Client) to Collector](#step-1---tracker-client-to-collector)
@@ -272,7 +268,33 @@ As we can se this index contains one document per player (identified by the `gam
 
 ### 3.1 Sanitize the document for Kibana Visualizations
 
-Sanitize the document and persist it inside an ElasticSearch index (step 4). The resulting JSON document is designed to be used by Kibana (step 4) to create visualizations. This process sanitizes some fields adding basic trace values useful for the Kibana visualizations. Kibana only allows numeric values for the Y-axis of its visualizations. In order to correctly display some common values (such as score or progress) we make sure they have a numeric format before persisting them in ElasticSearch for Kibana visualizations. The following changes are described below, for full information [RAGE Analytics Realtime DocumentBuilder#buildTrace method](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/states/DocumentBuilder.java#L82):
+Sanitize the document and persist it inside an ElasticSearch index (step 4). The resulting JSON document is designed to be used by Kibana (step 4) to create visualizations. This process sanitizes some fields adding basic trace values useful for the Kibana visualizations. The Storm Trident stream definition is as follows:
+
+```java
+
+    // ... previous stream topology configuration...
+
+    GameplayStateUpdater gameplayStateUpdater = new GameplayStateUpdater();
+    Stream tracesStream = createTracesStream(traces);
+
+    /** ---> Analysis definition <--- **/
+
+    // For each "trace" (from step 2) that we receive
+    // Create an ElasticSearch "sanitized" document identified as "document"
+    // Finally persist the "document" to the "sessionId" ElasticSearch index 
+    tracesStream.each(
+        new Fields("trace"),
+            new DocumentBuilder(elasticStateFactory.getConfig()
+                .getSessionId(), "trace"), new Fields("document"))
+            .partitionPersist(elasticStateFactory, new Fields("document"),
+                new TraceStateUpdater());
+
+   // ... continue with further topology configuration...
+```
+
+[Defining the analysis stream](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/topologies/RealtimeTopology.java#L48): for each "trace" that we recieve from Kafka, [sanitize the trace](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/states/DocumentBuilder.java#L82) and persist it to [`sessionId`](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/states/ESGameplayState.java#L173) ElasticSearch index (traces index).
+
+Kibana only allows numeric values for the Y-axis of its visualizations. In order to correctly display some common values (such as score or progress) we make sure they have a numeric format before persisting them in ElasticSearch for Kibana visualizations. The following changes are described below, for full information [RAGE Analytics Realtime DocumentBuilder#buildTrace method](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/states/DocumentBuilder.java#L82):
 
 *  Adds "stored" field, similar to "timestamp" field. "stored" field informs about the moment the trace has been stored inside the ElasticSearch database. "timestamp" field describes the moment the trace has been created inside the [RAGE Analytics Tracker client](). Note that is different from "timestamp" field.
 * Sanitizes "score" field (if available) to be a float field (if it is a "string") that can be used in the Y-axis of Kibana visualizations.
