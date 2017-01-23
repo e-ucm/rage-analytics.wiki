@@ -1,4 +1,3 @@
-// codigo a streams definitions
 
 * [Considering a general flow of data](#considering-a-general-flow-of-data)
 * [Step 1 - Tracker (Client) to Collector](#step-1---tracker-client-to-collector)
@@ -278,6 +277,8 @@ Sanitize the document and persist it inside an ElasticSearch index (step 4). The
     Stream tracesStream = createTracesStream(traces);
 
     /** ---> Analysis definition <--- **/
+    
+    /* --> Analyzing for Kibana visualizations (traces index, 'sessionId') <-- */
 
     // For each "trace" (from step 2) that we receive
     // Create an ElasticSearch "sanitized" document identified as "document"
@@ -340,6 +341,137 @@ This document is stored in ElasticSearch exactly as presented above. RAGE Analyt
 ### 3.2 Compute the realtime gameplay state for the Alerts and Warnings System
 
 The realtime gameplay state per player is stored in the `results-sessionId` index of ElasticSearch. The gameplay state contains information about the traces sent by a given player. Counts how many different types of traces (completable, accessible, alternative, gameobject) have been sent by each player.
+
+The Storm Trident stream definition is the following:
+
+```java
+	/* --> Analyzing for the Alerts and Warnings system (results index, 'results-sessionId') <-- */
+
+	// 1 - For each "trace" (from Kibana) that we receive
+	// 2 - Extract the fields "gameplayId" and "event" so that we can play with it below
+	Stream gameplayIdStream = tracesStream.each(new Fields("trace"),
+			new TraceFieldExtractor("gameplayId", "event"), new Fields(
+					"gameplayId", "event"));
+
+	// 3 - For each "trace" (from Kibana) that we receive
+	// 4 - Extract the field 'timestamp' and add it to the document per 'gameplayId' (player)
+	gameplayIdStream
+			.each(new Fields("trace"),
+					new TraceFieldExtractor("timestamp"),
+					new Fields("timestamp"))
+			.each(new Fields("timestamp"),
+					new SimplePropertyCreator("timestamp", "timestamp"),
+					new Fields("p", "v"))
+			.partitionPersist(elasticStateFactory,
+					new Fields("versionId", "gameplayId", "p", "v"),
+					gameplayStateUpdater);
+
+	// 5 - Add the name of the given player to the document ('gameplayId')
+	gameplayIdStream
+			.each(new Fields("trace"), new TraceFieldExtractor("name"),
+					new Fields("name"))
+			.each(new Fields("name"),
+					new SimplePropertyCreator("name", "name"),
+					new Fields("p", "v"))
+			.partitionPersist(elasticStateFactory,
+					new Fields("versionId", "gameplayId", "p", "v"),
+					gameplayStateUpdater);
+
+	// Alternatives (selected & unlocked) processing
+	// 6 - For each "selected" or "unlocked" trace (alternative type)
+	// 7 - Count the amount of different "responses" have been made (Group By "response")
+	gameplayIdStream
+			.each(new Fields("event", "trace"),
+					new FieldValuesOrFilter("event", "selected", "unlocked"))
+			.each(new Fields("trace"),
+					new TraceFieldExtractor("target", "type", "response"),
+					new Fields("target", "type", "response"))
+			.each(new Fields("trace", "type", "event", "target", "response"),
+					new PropertyCreator("trace", "event", "type", "target"),
+					new Fields("p", "v"))
+			.groupBy(
+					new Fields("versionId", "gameplayId", "event", "type",
+							"target", "response"))
+			.persistentAggregate(elasticStateFactory, new Count(),
+					new Fields("count"));
+
+	// Accessible (accessed & skipped)), GameObject (interacted & used) and
+	// Completable (initialized) processing
+	// 8 - For each "accessed", "skipped" (Accessible), "initialized" (Completable), "interacted or "used" (GameObject) trace
+	// 9 - Count the amount of different "targets" have been made (Group By "target")
+	gameplayIdStream
+			.each(new Fields("event", "trace"),
+					new FieldValuesOrFilter("event", "accessed", "skipped",
+							"initialized", "interacted", "used"))
+			.each(new Fields("trace"),
+					new TraceFieldExtractor("target", "type"),
+					new Fields("target", "type"))
+			.each(new Fields("trace", "type", "event", "target"),
+					new PropertyCreator("trace", "event", "type", "target"),
+					new Fields("p", "v"))
+			.groupBy(
+					new Fields("versionId", "gameplayId", "event", "type",
+							"target"))
+			.persistentAggregate(elasticStateFactory, new Count(),
+					new Fields("count"));
+
+	// Completable (Progressed) processing
+	// 10 - For each "progressed" (Completable) trace
+	// 11 - Update the "progress" field to its latest value
+	gameplayIdStream
+			.each(new Fields("event", "trace"),
+					new FieldValueFilter("event", "progressed"))
+			.each(new Fields("trace"),
+					new TraceFieldExtractor("target", "type", "progress"),
+					new Fields("target", "type", "progress"))
+			.each(new Fields("progress", "type", "event", "target"),
+					new SuffixPropertyCreator("progress", "progress",
+							"event", "type", "target"),
+					new Fields("p", "v"))
+			.partitionPersist(elasticStateFactory,
+					new Fields("versionId", "gameplayId", "p", "v"),
+					gameplayStateUpdater);
+
+	// Completable (Completed) processing for field "success"
+	// 10 - For each "progressed" (Completable) trace
+	// 11 - Update the "success" field to its latest value
+	gameplayIdStream
+			.each(new Fields("event", "trace"),
+					new FieldValueFilter("event", "completed"))
+			.each(new Fields("trace"),
+					new TraceFieldExtractor("target", "type", "success"),
+					new Fields("target", "type", "success"))
+			.each(new Fields("success", "type", "event", "target"),
+					new SuffixPropertyCreator("success", "success",
+							"event", "type", "target"),
+					new Fields("p", "v"))
+			.partitionPersist(elasticStateFactory,
+					new Fields("versionId", "gameplayId", "p", "v"),
+					gameplayStateUpdater);
+
+	// Completable (Completed) processing for field "score"
+	// 10 - For each "progressed" (Completable) trace
+	// 11 - Update the "score" field to its latest value
+	gameplayIdStream
+			.each(new Fields("event", "trace"),
+					new FieldValueFilter("event", "completed"))
+			.each(new Fields("trace"),
+					new TraceFieldExtractor("target", "type", "score"),
+					new Fields("target", "type", "score"))
+			.each(new Fields("score", "type", "event", "target"),
+					new SuffixPropertyCreator("score", "score", "event",
+							"type", "target"), new Fields("p", "v"))
+			.partitionPersist(elasticStateFactory,
+					new Fields("versionId", "gameplayId", "p", "v"),
+					gameplayStateUpdater);
+
+	/* --> Additional/custom analysis needed can be added here or changing the code above <-- */
+
+        // ...
+
+```
+
+The resulting format inside the ElasticSearch `results-sessionId` index looks as the following example: 
 
 ```json
 {
