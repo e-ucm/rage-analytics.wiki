@@ -1,11 +1,25 @@
 //TODO INDEX
 
 // ncambiar [here] por nombre
-// titulo a los steps---
 // codigo a streams definitions
 // resaltar mas el de donde se lee y donde se guarda
 
-Considering a general flow of data:
+* [Considering a general flow of data](#considering-a-general-flow-of-data)
+* [Step 1 - Tracker (Client) to Collector](#step-1---tracker-client-to-collector)
+* [Step 2 - Collector (Backend) to Kibana then Storm Realtime](#step-2---collector-backend-to-kibana-then-storm-realtime)
+* [Step 3 - Realtime, transforming data from Kafka to ElasticSearch](#step-3---realtime-transforming-data-from-kafka-to-elasticsearch)
+    * Considerations
+        * [Storm Flux configuration files](#storm-flux-configuration-files)
+        * [Accessing Storm Flux configuration from Storm Trident code](#accessing-storm-flux-configuration-from-storm-trident-code)
+        * [Storm Trident computation](#storm-trident-computation)
+        * ['sessionId' index](#sessionid-index)
+        * ['results-sessionId' index](#results-sessionid-index)
+    * [Step 3.1 - Sanitize the document for Kibana Visualizations](#31-sanitize-the-document-for-kibana-visualizations)
+    * [Step 3.2 - Compute the realtime gameplay state for the Alerts and Warnings System](#32-compute-the-realtime-gameplay-state-for-the-alerts-and-warnings-system)
+    * [Implementing a RAGE Analytics Realtime Analysis](#implementing-a-rage-analytics-realtime-analysis)
+
+
+## Considering a general flow of data
 
 * **Step 1.** [RAGE Analytics Tracker (CLIENT)](https://github.com/e-ucm/unity-tracker) sends xAPI formatted [xapi-seriousgames]() traces from the client side (generally speaking because a student is playing a game, but the tracker can also be used to send traces directly from a test environment for testing purposes).
 * **Step 2.** [The RAGE Analytics Backend Collector (BACKEND)](https://github.com/e-ucm/rage-analytics-backend) receives the sent traces. The xAPI formatted data is parsed into a simple JSON format with some minor additions (considering the traces are following the correct xAPI format) and sent to a Kafka topic.
@@ -97,7 +111,7 @@ For the purpose of this example, the xAPI trace carries some additional variable
 }
 ```  
 
-As we can se, the xapi-seriousgames structure has been greatly simplificated inside a simple JSON document preserving the key information such as "timestamp", "name", "event", "target", "type", response (extracted from Actor, Verb, Object and Result sub-documents) and the additional metadata variables ("performanceAnalysis", "hasInventory" and "previousResponse") from the extensions sub-document.
+As we can se, the xapi-seriousgames structure has been greatly simplified inside a simple JSON document preserving the key information such as "timestamp", "name", "event", "target", "type", response (extracted from Actor, Verb, Object and Result sub-documents) and the additional metadata variables ("performanceAnalysis", "hasInventory" and "previousResponse") from the extensions sub-document.
 
 This transformation process is performed [here](https://github.com/e-ucm/rage-analytics-backend/blob/master/lib/tracesConverter.js). Some tests demmonstrating this process can be found [here](https://github.com/e-ucm/rage-analytics-backend/blob/master/test/tests/tracesConverterTest.js).
 
@@ -389,7 +403,7 @@ The realtime gameplay state per player is stored in the `results-sessionId` inde
 
 As we can see a count of each type of trace sent by each player is stored in this index. This information is used to display an alerts and warnings system to the teacher about each player. More information about configuring the alerts and warnings system can be found [here](https://github.com/e-ucm/rage-analytics/wiki/Alerts-and-warnings).
 
-### Implementing a RAGE Analytics Realtime Analysis
+### Implementing a custom RAGE Analytics Realtime Analysis
 
 This is a list of considerations before implementing a new RAGE Analytics Realtime file.
 
