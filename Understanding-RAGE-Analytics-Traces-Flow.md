@@ -16,7 +16,7 @@
         * ['results-sessionId' index](#results-sessionid-index)
     * [Step 3.1 - Sanitize the document for Kibana Visualizations](#31-sanitize-the-document-for-kibana-visualizations)
     * [Step 3.2 - Compute the realtime gameplay state for the Alerts and Warnings System](#32-compute-the-realtime-gameplay-state-for-the-alerts-and-warnings-system)
-    * [Implementing a RAGE Analytics Realtime Analysis](#implementing-a-rage-analytics-realtime-analysis)
+    * [Implementing a RAGE Analytics Realtime Analysis](#implementing-a-custom-rage-analytics-realtime-analysis)
 
 
 ## Considering a general flow of data
