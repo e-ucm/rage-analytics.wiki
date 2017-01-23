@@ -1,4 +1,6 @@
 
+The following table of contents is described in this document:
+
 * [Considering a general flow of data](#considering-a-general-flow-of-data)
 * [Step 1 - Tracker (Client) to Collector](#step-1---tracker-client-to-collector)
 * [Step 2 - Collector (Backend) to Kibana then Storm Realtime](#step-2---collector-backend-to-kibana-then-storm-realtime)
