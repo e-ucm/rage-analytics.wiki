@@ -184,6 +184,64 @@ public StormTopology getTopology(Map<String, Object> conf) {
 }
 ```
 
+#### Connecting to Kibana to pull data and parsing the data to usable objects
+
+Connecting to Kibana from the Storm Trident Java API its very simple, as we can see in the following example:
+
+```java
+
+	/**
+	 * A {@link RealtimeTopology} that pulls data from Kafka and passes the
+	 * traces to the topology as Map<String, Object> objects under the touple
+	 * tag "trace".
+	 * 
+	 * Exports a tuple identified under the field keys <"versionId", "trace">
+	 * with the values <sessionId, Map<String, Object>>
+	 * 
+	 * @param sessionId
+	 */
+	public KafkaTopology(String sessionId) {
+		this.sessionId = sessionId;
+	}
+
+	/**
+	 * Connects to Kafka topic (identified by "sessionId") using an
+	 * {@link OpaqueTridentKafkaSpout}. Note that this spout requires an
+	 * additional implementation of opaque values persistence to work correctly.
+	 * 
+	 * @param zookeeperUrl
+	 * @param elasticStateFactory
+	 */
+	public void prepare(String zookeeperUrl, ESStateFactory elasticStateFactory) {
+		// ZooKeeper configuration for the TridentKafkaConfig
+		BrokerHosts zk = new ZkHosts(zookeeperUrl);
+
+		// Kafka configuration for the OpaqueTridentKafkaSpout
+		TridentKafkaConfig spoutConf = new TridentKafkaConfig(zk, sessionId,
+				sessionId);
+		spoutConf.scheme = new SchemeAsMultiScheme(new StringScheme());
+
+		// Spout pulling data from Kafka topic "sessionId" under the "str" field
+		// key
+		OpaqueTridentKafkaSpout spout = new OpaqueTridentKafkaSpout(spoutConf);
+
+		// Prepares a Kafka stream for the {@link RealtimeTopology} analysis
+		super.prepare(newStream("kafka-spout", spout), elasticStateFactory);
+	}
+
+	@Override
+	protected Stream createTracesStream(Stream stream) {
+		// Parse string data (identified by "str") to a tuple as follows:
+		// Signature <"versionId", "trace">
+		// Value <"sessionId", Map<String, Object>> with the value of the trace
+		// received from the Kafka topic.
+		return stream.each(new Fields("str"), new JsonToTrace(sessionId),
+				new Fields("versionId", "trace"));
+	}
+```
+
+For a full view at the code check out [RAGE Analytics Realtime KafkaTopology.java file](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/topologies/KafkaTopology.java) which is nothing more than an extension of [RAGE Analytics RealtimeTopology.java file](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/topologies/RealtimeTopology.java) that pulls data from a Kafka topic identified by the "sessionId" as a Storm Topology Spout.
+
 #### Storm Trident computation
 
 [RAGE Analytics Realtime]() project defines Storm Trident computation. 
