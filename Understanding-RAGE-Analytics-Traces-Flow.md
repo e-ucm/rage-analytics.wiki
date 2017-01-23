@@ -184,6 +184,8 @@ public StormTopology getTopology(Map<String, Object> conf) {
 }
 ```
 
+Once we know how to access the Flux configuration parameters, the next step is to connect to Kafka (topic as "sessionId") and pull data into the system to analyse it. For further understanding keep reading below.
+
 #### Connecting to Kibana to pull data and parsing the data to usable objects
 
 Connecting to Kibana from the Storm Trident Java API its very simple, as we can see in the following example:
