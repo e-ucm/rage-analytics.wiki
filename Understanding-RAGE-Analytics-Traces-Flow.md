@@ -138,7 +138,7 @@ Our computation system is deployed through Flux. RAGE Analytics Backend exports 
 
 * `zookeeperURL`: used to connect to the kafka queue to consume traces.
 * `sessionId`: this is a unique identifier that must be used as the index name when writing the analysis documents to ElasticSearch.
-* `elasticsearchUrl`: used to connect to elasticsearch without the port (the default elasticsearch port is 9200) and persist the results.
+* `elasticsearchUrl`: used to connect to elasticsearch without the port (the default elasticsearch port is 9300) and persist the results.
 
 More information about the Storm-Flux specification can be found at the [Storm Flux Documentation](https://github.com/apache/storm/blob/master/external/flux/README.md).
 
