@@ -345,6 +345,8 @@ The realtime gameplay state per player is stored in the `results-sessionId` inde
 The Storm Trident stream definition is the following:
 
 ```java
+    // ... previous stream topology configuration...
+
 	/* --> Analyzing for the Alerts and Warnings system (results index, 'results-sessionId') <-- */
 
 	// 1 - For each "trace" (from Kibana) that we receive
@@ -467,7 +469,7 @@ The Storm Trident stream definition is the following:
 
 	/* --> Additional/custom analysis needed can be added here or changing the code above <-- */
 
-        // ...
+    // ...
 
 ```
 
