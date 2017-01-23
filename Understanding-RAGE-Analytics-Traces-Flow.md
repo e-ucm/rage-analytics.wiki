@@ -6,6 +6,7 @@
     * Considerations
         * [Storm Flux configuration files](#storm-flux-configuration-files)
         * [Accessing Storm Flux configuration from Storm Trident code](#accessing-storm-flux-configuration-from-storm-trident-code)
+        * [Conecting to Kibana to pull data and parsing the data to usable objects](#connecting-to-kibana-to-pull-data-and-parsing-the-data-to-usable-objects)
         * [Storm Trident computation](#storm-trident-computation)
         * ['sessionId' index](#sessionid-index)
         * ['results-sessionId' index](#results-sessionid-index)
