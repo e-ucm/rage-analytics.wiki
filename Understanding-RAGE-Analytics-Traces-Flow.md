@@ -473,6 +473,7 @@ The Storm Trident stream definition is the following:
 
 ```
 
+For further information a [RAGE Analytics Realtime Topology local test](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/test/java/es/eucm/rage/realtime/RealtimeTopologyTest.java) tests the above topology on a local cluster, receiving data from a local file ([traces.txt](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/test/resources/traces.txt)). 
 The resulting format inside the ElasticSearch `results-sessionId` index looks as the following example: 
 
 ```json
