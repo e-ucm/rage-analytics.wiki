@@ -1,3 +1,10 @@
+//TODO INDEX
+
+// ncambiar [here] por nombre
+// titulo a los steps---
+// codigo a streams definitions
+// resaltar mas el de donde se lee y donde se guarda
+
 Considering a general flow of data:
 
 * **Step 1.** [RAGE Analytics Tracker (CLIENT)](https://github.com/e-ucm/unity-tracker) sends xAPI formatted [xapi-seriousgames]() traces from the client side (generally speaking because a student is playing a game, but the tracker can also be used to send traces directly from a test environment for testing purposes).
@@ -12,7 +19,7 @@ This is a complex process that requires the communication of different modules (
 
 Depending on which step of the process we find ourselves on, the format of the data may change. The data alays follows JSON specific formats, with subtle changes in the structure. The use of different format standards for the data allows us to implement a sustainable comunication within the different modules of the RAGE Analytics infrastructure. The following JSON formats are used for the data.
 
-## Step 1 
+## Step 1 - Tracker (Client) to Collector
 
 (RAGE Analytics Tracker Client data) uses [xapi-seriousgames](https://github.com/e-ucm/xapi-seriousgames) JSON structure to send the data to the RAGE Analytics Backend Collector (step 2). Lets consider the following trace as an example.
 ```json
@@ -55,7 +62,7 @@ For the purpose of this example, the xAPI trace carries some additional variable
     "hasInventory": false,                  // Type: Boolean
     "previousResponse": "Job completed!"    // Type: String
 
-## Step 2 
+## Step 2 - Collector (Backend) to Kibana then Storm Realtime
 
 (RAGE Analytics Backend) outputs the data to the Kafka queue (step 3) in a simple JSON format. This JSON format collects the key information from the xapi-seriousgames input (step 2) structure into a simple JSON document adding some minor improvements to the data; 
 
@@ -94,7 +101,7 @@ As we can se, the xapi-seriousgames structure has been greatly simplificated ins
 
 This transformation process is performed [here](https://github.com/e-ucm/rage-analytics-backend/blob/master/lib/tracesConverter.js). Some tests demmonstrating this process can be found [here](https://github.com/e-ucm/rage-analytics-backend/blob/master/test/tests/tracesConverterTest.js).
 
-## Step 3
+## Step 3 - Realtime, transforming data from Kafka to ElasticSearch
 
 Consider the following key notes:
 
