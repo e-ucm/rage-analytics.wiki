@@ -23,7 +23,10 @@
 
 * **Step 1.** [RAGE Analytics Tracker (CLIENT)](https://github.com/e-ucm/unity-tracker) sends xAPI formatted [xapi-seriousgames]() traces from the client side (generally speaking because a student is playing a game, but the tracker can also be used to send traces directly from a test environment for testing purposes).
 * **Step 2.** [The RAGE Analytics Backend Collector (BACKEND)](https://github.com/e-ucm/rage-analytics-backend) receives the sent traces. The xAPI formatted data is parsed into a simple JSON format with some minor additions (considering the traces are following the correct xAPI format) and sent to a Kafka topic.
-* **Step 3.** [RAGE Analytics Realtime (BACKEND)](https://github.com/e-ucm/rage-analytics-realtime) pulls the simple-JSON data from the Kafka topic. Composes the realtime state information per player (analysis) and stores the data in two ElasticSearch indices. This data is used to create dashboards.
+* **Step 3.** [RAGE Analytics Realtime (BACKEND)](https://github.com/e-ucm/rage-analytics-realtime) pulls the simple-JSON data from the Kafka topic. Composes the realtime state information per player (analysis) and stores the data in two ElasticSearch indices. This data is used to create dashboards. To sumarize the Inputs/Outputs of this step:
+    * Kafka (Input): Kafka partition (identified by the `sessionId`) containing the data from step 2.
+    * ElasticSearch (output 1): index (identified by `sessionId`) containing the sanitized traces for Kibana visualizations (step 4).
+    * ElasticSearch (output 2): index (identified by 'results-sessionId`) containing the gameplay state per player for the Alerts and Warnings system (step 5).
 * **Step 4.** [Kibana (FRONTEND)](https://github.com/e-ucm/rage-analytics-frontend) queries one index to create the visualizations assigned.
 * **Step 5.** [The Alert and Warnings System (FRONTEND)](https://github.com/e-ucm/rage-analytics-frontend) uses the second index to correctly trigger warnings or alerts depending on the configuration.
 
@@ -124,6 +127,12 @@ Consider the following key notes:
 * In order to facilitate the deployment of realtime computations we use [Storm Flux](http://storm.apache.org/releases/2.0.0-SNAPSHOT/flux.html), "a framework for creating and deploying Apache Storm streaming computations with less friction".
 
 * Furthermore, to facilitate our analysis API we use [Storm Trident](http://storm.apache.org/releases/1.0.2/Trident-tutorial.html), "a high-level abstraction for doing realtime computing on top of Storm".
+
+The Inputs/Outputs of this step are:
+
+* Kafka (Input): Kafka partition (identified by the `sessionId`) containing the data from step 2.
+* ElasticSearch (output 1): index (identified by `sessionId`) containing the sanitized traces for Kibana visualizations (step 4).
+* ElasticSearch (output 2): index (identified by 'results-sessionId`) containing the gameplay state per player for the Alerts and Warnings system (step 5).
 
 #### Storm Flux configuration files
 
