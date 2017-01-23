@@ -382,7 +382,7 @@ The realtime gameplay state per player is stored in the `results-sessionId` inde
 
 As we can see a count of each type of trace sent by each player is stored in this index. This information is used to display an alerts and warnings system to the teacher about each player. More information about configuring the alerts and warnings system can be found [here](https://github.com/e-ucm/rage-analytics/wiki/Alerts-and-warnings).
 
-### Implementing for RAGE Analytics Realtime Analysis
+### Implementing a RAGE Analytics Realtime Analysis
 
 This is a list of considerations before implementing a new RAGE Analytics Realtime file.
 
