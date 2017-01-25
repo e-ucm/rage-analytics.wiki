@@ -14,6 +14,10 @@
       * [[LTI]]
   * **[[Analytics Real-time | Real time Overview]]**
     * [[Understanding RAGE Analytics Traces Flow]]
+      * [General flow of data](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#general-flow-of-data)
+      * [1.Tracker to collector](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#step-1---tracker-to-collector)
+      * [2.Collector to realtime](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#step-2---collector-to-realtime)
+      * [3.Realtime, from Kafka to Elasticsearch](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#step-3---realtime-from-kafka-to-elasticsearch)
     * [[Default realtime analysis]]
     * [[Alerts and warnings]]
   * **[[Analytics Front-end | Front end Overview]]**

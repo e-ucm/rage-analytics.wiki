@@ -22,7 +22,7 @@ The `realtime.jar` contains the classes (and dependencies) referenced within the
 
 The [[rage-analytics back-end | Back end Overview]] transforms the received xAPI Statements into data that will be sent to the realtime analysis. The received data from the [[tracker]] is transformed to the following JSON format:
 
-```json
+```javascript
 {
     // Useful information for aggregation analysis, if needed
     "versionId": "123213...",
