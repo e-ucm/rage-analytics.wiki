@@ -1,5 +1,6 @@
 # Table of Contents
   * **[[Developer Guide | Rage analytics Overview]]**
+	* [[Installation Guide]]
     * [[Quickstart]]
     * [[Tracker]]
   * **[[A2 | A2 Overview]]**

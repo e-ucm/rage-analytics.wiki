@@ -1,4 +1,4 @@
-Start by following the steps described in the [readme](https://github.com/e-ucm/rage-analytics/blob/master/README.md) file; this will get docker and docker-compose installed, download the required docker containers, and attempt to launch them. 
+Start by following the steps described in the [[installation guide | Installation Guide]]; this will get docker and docker-compose installed, download the required docker containers, and attempt to launch them. 
 
 Once all docker containers are up and running correctly, you should have something similar to the following architecture:
 
@@ -8,7 +8,7 @@ Once all docker containers are up and running correctly, you should have somethi
 ![architecture-3-style-unified-and-updated pptx 6](https://cloud.githubusercontent.com/assets/19714314/19107323/ed5aba4e-8aeb-11e6-9a20-3bbe39d35a21.png)
 **Figure 2**.: docker containers architecture and flow of use from clients through A2 to storage back-ends and analysis modules.
 
-### Trying the analytics platform ###
+## Trying the analytics platform
 
 Check out the Signup page of the Frontend: its default route is `http://localhost:3000/api/proxy/afront/signup`. A2 can be found at `http://localhost:3000`; all other RAGE Analytics services should be accessed using this prefix. At the Signup page you may create one account for a developer, a teacher and a student, selecting the type of account by choosing the corresponding icon.
 
@@ -22,7 +22,7 @@ Roles are defined as follows:
 2. A `teacher` creates, starts and closes _classes_ (which group game-play sessions for a particular version of the game, and a particular set of student players, during a limited time-period) for a game and manages the players that can join that class in order to see their data in real time.
 3. A `student` plays the game and gets tracked.
 
-#### Developer steps ####
+### Developer steps
 
 1. Create a game and make it public (see Figure 4). 
 
@@ -40,7 +40,7 @@ Roles are defined as follows:
 
 **Figure 4**.: developers can add a new game from the front-end. 
 
-#### Teacher steps ####
+### Teacher steps
 
 1. Create a class for a game (see Figure 5). 
 
@@ -52,10 +52,10 @@ Roles are defined as follows:
 
 **Figure 5**.: teachers can set-up a new class from the front-end.
 
-#### Student steps ####
+### Student steps
 
 1. Play the game, available when you log in.
 
-### Other info ###
+## Other info
 
 If you want know how to manage users, roles and applications by the A2 interface you can see the [[A2 Admin view]]
