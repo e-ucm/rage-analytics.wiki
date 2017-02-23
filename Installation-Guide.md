@@ -23,12 +23,14 @@ Our testing environment:
 
 We rely on [docker](https://docs.docker.com/installation/) to modularize and simplify deployment; and on [docker-compose](https://docs.docker.com/compose/install/) to manage and orchestrate (or, dare I say, _compose_) those containers. 
 
-We usually require the [latest version of docker](https://github.com/docker/docker/releases) and a specific version of docker-compose. To see what docker-compose version we specifically require for the platform to work, check out the [rage-analytics.sh](https://github.com/e-ucm/rage-analytics/blob/master/rage-analytics.sh#L23) file. For instalation, execute the following commands:
+We usually require the [latest version of docker](https://github.com/docker/docker/releases). For installation, check out [docker installation instructions](https://docs.docker.com/engine/installation/).
+
+We require a specific version of docker-compose. To see what docker-compose version we specifically require for the platform to work, check out the [rage-analytics.sh](https://github.com/e-ucm/rage-analytics/blob/master/rage-analytics.sh#L23) file. For installation, execute the following commands:
 
           curl -L https://github.com/docker/compose/releases/download/[INSTALL_COMPOSE_VERSION]/docker-compose-`uname -s`-`uname -m` > /usr/local/bin/docker-compose
           chmod +x /usr/local/bin/docker-compose
          
-Where `[INSTALL_COMPOSE_VERSION]` is the version we require of docker-compose in the [rage-analytics.sh](https://github.com/e-ucm/rage-analytics/blob/master/rage-analytics.sh#L23) file. For instance, if we currently require `INSTALL_COMPOSE_VERSION='1.7.1'`, the command should be:         
+where `[INSTALL_COMPOSE_VERSION]` is the version we require of docker-compose in the [rage-analytics.sh](https://github.com/e-ucm/rage-analytics/blob/master/rage-analytics.sh#L25) file. For instance, if we currently require `INSTALL_COMPOSE_VERSION='1.7.1'`, the command should be:         
 
           curl -L https://github.com/docker/compose/releases/download/1.7.1/docker-compose-`uname -s`-`uname -m` > /usr/local/bin/docker-compose
           chmod +x /usr/local/bin/docker-compose
@@ -36,14 +38,14 @@ Where `[INSTALL_COMPOSE_VERSION]` is the version we require of docker-compose in
 ## Simple usage
 
 Note that before we can start using the system, we must execute the following command in Linux based systems: `sudo sysctl -w vm.max_map_count=262144`. More info can be found at the official 
-ElasticSearch configuration (documentation)[https://www.elastic.co/guide/en/elasticsearch/reference/current/setup-configuration.html#vm-max-map-count].
+ElasticSearch configuration [documentation](https://www.elastic.co/guide/en/elasticsearch/reference/current/settings.html).
 
 0. Open a shell in a recent linux (we use Ubuntu 14.04+). You must be root (`sudo su -`) unless you already have `docker` running and a compatible version of `docker-compose` installed 
 1. Download the launch script: `wget https://raw.githubusercontent.com/e-ucm/rage-analytics/master/rage-analytics.sh`
 2. Mark the script as executable, and launch it: `chmod +x rage-analytics.sh && ./rage-analytics.sh launch` (note that it requires `bash` to run). Besides `launch`, the scripts accepts several other commands - use `./rage-analytics.sh --help` to see their names and descriptions.
-3. follow the instructions in the [Quickstart guide](https://github.com/e-ucm/rage-analytics/wiki/Quickstart) to learn more 
+3. Follow the instructions in the [Quickstart guide](https://github.com/e-ucm/rage-analytics/wiki/Quickstart) to learn more. 
 
-... and type `./rage-analytics.sh status` to check that everything has been launched. Expected output:
+Finnally, type `./rage-analytics.sh status` to check that everything has been launched. Expected output:
 
 ```
      Name                    Command               State                        Ports                      

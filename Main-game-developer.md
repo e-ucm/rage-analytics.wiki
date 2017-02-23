@@ -1,0 +1,38 @@
+![RAGE logo](https://cloud.githubusercontent.com/assets/5657407/16461800/9ae669fc-3e2e-11e6-97f4-4e93f2c96dea.jpg) 
+
+## Welcome to the RAGE Analytics Wiki for game developers.
+
+### Game Developers Guidelines
+
+The first step to use RAGE Analytics is to correctly install: [Docker and Docker-Compose](https://github.com/e-ucm/rage-analytics/wiki/Installation-Guide#docker-and-docker-compose-installation) if needed, and [RAGE Analytics](https://github.com/e-ucm/rage-analytics/wiki/Installation-Guide#simple-usage).
+
+Then, you need to register the game in the front-end. This will provide a Tracking code for the game, used to link players with a particular game version. See further information on these steps in the [Quickstart page](https://github.com/e-ucm/rage-analytics/wiki/Quickstart#developer-steps), or [an example on how to set up the tracking code](https://github.com/e-ucm/rage-analytics/wiki/Tracking-code#setting-up-the-tracking-code).
+
+You also want to connect the game model to the actual game through a link, [adding a game link in the front-end](https://github.com/e-ucm/rage-analytics/wiki/Adding-game-links).
+
+To generate traces from your game, you can integrate one of the available [tracker implementations](https://github.com/e-ucm/rage-analytics/wiki/Tracker#implementations). To send the traces to an analysis server, you need to configure the `Host` parameter (usually will be: /api/proxy/gleaner/collector) and the `Tracking code` parameter (obtained from the previous set-up). See further information on the [tracker](https://github.com/e-ucm/rage-analytics/wiki/Tracker).
+
+### Selected table of contents
+
+  * **[[Home]]**
+  * **[[Game developers Guide | Main game developer]]**
+  * **[[Environment Overview | Rage analytics Overview]]**
+	* [[Installation Guide]]
+    * [[Quickstart]]
+    * [[Tracker]]
+  * **[[Analytics Front-end | Front end Overview]]**
+    * [[Analysis configuration]]
+      * [1.Select the analysis](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#select-the-analysis)
+      * [2.Select the index] (https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#select-the-index)
+      * [3.Select visualizations](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#select-visualizations)
+      * [4.Configure fields](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#configure-fields)
+      * [5.Test the configuration](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#test-the-configuration)
+    * [[Tracking code]]
+    * [[Adding game links]]
+    * [[Set up a class]]
+    * Default visualizations
+      * [[Teacher | Default visualizations teacher]]
+      * [[Developer | Default visualizations developer]]
+    * [[OpenLRS Dashboards]]
+  * **[[Analytics Back-end | Back end Overview]]**
+    * [[Collector | Back end collector]]

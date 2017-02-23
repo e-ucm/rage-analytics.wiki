@@ -1,5 +1,9 @@
 # Table of Contents
-  * **[[Developer Guide | Rage analytics Overview]]**
+
+  * **[[Home]]**
+  * **[[Game developers Guide | Main game developer]]**
+  * **[[Analytics developers Guide | Main analytics developer]]**
+  * **[[Environment Overview | Rage analytics Overview]]**
 	* [[Installation Guide]]
     * [[Quickstart]]
     * [[Tracker]]

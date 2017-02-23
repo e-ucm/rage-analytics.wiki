@@ -1,45 +1,13 @@
-![RAGE logo](https://cloud.githubusercontent.com/assets/5657407/16461800/9ae669fc-3e2e-11e6-97f4-4e93f2c96dea.jpg) 
+![RAGE logo](https://cloud.githubusercontent.com/assets/5657407/16461734/4620add8-3e2e-11e6-95aa-ee9232a3afe3.png) 
 
-Welcome to the **RAGE-Analytics Wiki!**
+# Welcome to the RAGE Analytics Wiki
+
+[![](https://cloud.githubusercontent.com/assets/19714314/23256878/98035f20-f9c1-11e6-98f8-88733bfeb29f.png)](https://github.com/e-ucm/rage-analytics/wiki/Main-game-developer)
 
 ***
 
-  * **[[Developer Guide | Rage analytics Overview]]**
-	* [[Installation Guide]]
-    * [[Quickstart]]
-    * [[Tracker]]
-  * **[[A2 | A2 Overview]]**
-    * [[Administration view | A2 Admin view]]
-    * [[Applications | A2 Applications]]
-    * [[Roles | A2 Roles]]
-    * [[Architecture | A2 Architecture]]
-    * [[Proxy | A2 Proxy]]
-    * [[JSON Web Token]]
-    * [[Login Plugins]]
-      * [[SAML]]
-      * [[LTI]]
-  * **[[Analytics Real-time | Real time Overview]]**
-    * [[Understanding RAGE Analytics traces flow]]
-      * [General flow of data](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#general-flow-of-data)
-      * [1.Tracker to collector](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#step-1---tracker-to-collector)
-      * [2.Collector to realtime](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#step-2---collector-to-realtime)
-      * [3.Realtime, from Kafka to Elasticsearch](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#step-3---realtime-from-kafka-to-elasticsearch)
-    * [[Default realtime analysis]]
-    * [[Alerts and warnings]]
-  * **[[Analytics Front-end | Front end Overview]]**
-    * [[Analysis configuration]]
-      * [1.Select the analysis](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#select-the-analysis)
-      * [2.Select the index] (https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#select-the-index)
-      * [3.Select visualizations](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#select-visualizations)
-      * [4.Configure fields](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#configure-fields)
-      * [5.Test the configuration](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#test-the-configuration)
-    * [[Tracking code]]
-    * [[Adding game links]]
-    * [[Set up a class]]
-    * Default visualizations
-      * [[Teacher | Default visualizations teacher]]
-      * [[Developer | Default visualizations developer]]
-    * [[OpenLRS Dashboards]]
-  * **[[Analytics Back-end | Back end Overview]]**
-    * [[Collector | Back end collector]]
-  * **[[Wiki Style Guide]]**
+[![](https://cloud.githubusercontent.com/assets/19714314/23256876/97fef8b8-f9c1-11e6-93e5-71ab042e4354.png)](https://github.com/e-ucm/rage-analytics/wiki/Main-analytics-developer)
+
+***
+
+[![](https://cloud.githubusercontent.com/assets/19714314/23256877/97ff8ddc-f9c1-11e6-9e97-5cdb9e3e6b0e.png)](https://github.com/e-ucm/rage-analytics/wiki/Main-complete)
