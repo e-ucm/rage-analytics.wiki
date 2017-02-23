@@ -13,7 +13,7 @@ You can also check our default visualizations for [teachers](https://github.com/
 ### Selected table of contents
 
   * **[[Home]]**
-  * **[[Environment Overview | Rage analytics Overview]]**
+  * **[[System Overview | Rage analytics Overview]]**
 	* [[Installation Guide]]
     * [[Quickstart]]
     * [[Tracker]]

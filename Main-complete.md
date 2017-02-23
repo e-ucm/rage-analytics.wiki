@@ -9,7 +9,7 @@ Complete information about the system can be found here.
   * **[[Home]]**
   * **[[Game developers Guide | Main game developer]]**
   * **[[Analytics developers Guide | Main analytics developer]]**
-  * **[[Environment Overview | Rage analytics Overview]]**
+  * **[[System Overview | Rage analytics Overview]]**
 	* [[Installation Guide]]
     * [[Quickstart]]
     * [[Tracker]]

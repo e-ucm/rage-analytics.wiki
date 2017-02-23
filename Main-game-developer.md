@@ -15,8 +15,7 @@ To generate traces from your game, you can integrate one of the available [track
 ### Selected table of contents
 
   * **[[Home]]**
-  * **[[Game developers Guide | Main game developer]]**
-  * **[[Environment Overview | Rage analytics Overview]]**
+  * **[[System Overview | Rage analytics Overview]]**
 	* [[Installation Guide]]
     * [[Quickstart]]
     * [[Tracker]]
