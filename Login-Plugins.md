@@ -3,8 +3,8 @@
 * **[Introduction](#introduction)**
 * **[Login plugins examples](#login-plugins-examples)**
 	* [Default login](#default-login)
-	* [SAML](#SAML)
-	* [LTI](#LTI)
+	* [SAML](#saml)
+	* [LTI](#lti)
 * **[Plugin development](#plugin-development)**
 
 ## Introduction

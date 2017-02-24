@@ -17,9 +17,9 @@ A class can be seen as a set of students playing the game during a period of tim
 
 **Figure 3**.: an active class. Interaction data from clients is collected and analyzed.
 
-When the teacher starts the class the [[rage-analytics real-time module | Real time Overview]] starts processing the xAPI statements sent from the students in order to create the data needed for the realtime dashboards.
+When the `teacher` starts the class the [[rage-analytics real-time module | Real time Overview]] starts processing the xAPI statements sent from the students in order to create the data needed for the realtime dashboards.
 
-The dashboards display information about the state of a learning class initiated by a `teacher`. More information about the default visualizations for teachers can be found [[here | Default visualizations teacher]].
+The dashboards display information about the state of a learning class initiated by a `teacher`. More information about the default visualizations for `teachers` can be found [[here | Default visualizations teacher]].
 
 ## Students configuration
 
