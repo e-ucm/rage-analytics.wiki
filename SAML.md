@@ -6,7 +6,7 @@
 
 ## Introduction
 
-The [SAML](https://github.com/e-ucm/a2/blob/master/loginPlugins/saml.js) login plugin follows the SAML standard. [SAML](https://www.oasis-open.org/standards#samlv2.0) is a Single Sign On authentication open-standard communicating (in this use case) with Stichting Praktijkleren.
+The SAML login plugin follows the SAML standard. [SAML](https://www.oasis-open.org/standards#samlv2.0) is a Single Sign On authentication open-standard communicating (in this use case) with Stichting Praktijkleren.
 
 
 The underlying communication is implemented using [passport-saml](https://github.com/bergie/passport-saml) module. 
@@ -30,3 +30,5 @@ This plugin is very easy to use. Once it has been activated a new button will be
 **Figure 1**.: RAGE Analytics Frontend interface with sign-in with SAML option available.
 
 By clicking on `Sign In with SAML` the user will be taken to the Identity Provider's login user interface. When the login has been successfully completed the user will be redirected to the RAGE Analytics frontend's `home` page.
+
+Complete implementation of the SAML plugin can be found [here](https://github.com/e-ucm/a2/blob/master/loginPlugins/_saml.js).

@@ -4,9 +4,9 @@
 * **[User guide](#user-guide)**
 	* [Select the game](#select-the-game)
 	* [Select the class](#create-or-select-the-class)
-	* [Configure LTI](#configure-LTI)
-	* [Configure the ToolConsumer](#configure-the-ToolConsumer)
-* **[How LTI works](#how-LTI-works)**
+	* [Configure LTI](#configure-lti)
+	* [Configure the ToolConsumer](#configure-the-toolconsumer)
+* **[How LTI works](#how-lti-works)**
 
 ## Introduction
 
@@ -115,3 +115,5 @@ Once the application has verified that the key-secret configuration is correct, 
 Once the token is generated, the user can navigate already authenticated through the application and will be redirected to the interface of the class in which the key was generated.
 
 You can read more info in the official site of [IMS LTI implementation guide](https://www.imsglobal.org/specs/ltiv2p0/implementation-guide).
+
+Complete implementation of the LTI plugin can be found [here](https://github.com/e-ucm/a2/blob/master/loginPlugins/_lti.js).

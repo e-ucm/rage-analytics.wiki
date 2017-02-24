@@ -6,12 +6,12 @@ The RAGE Analytics Environment is a key component of the [RAGE](http://rageproje
 
 Choose your interest for further information:
 
-[![](https://cloud.githubusercontent.com/assets/19714314/23256878/98035f20-f9c1-11e6-98f8-88733bfeb29f.png)](https://github.com/e-ucm/rage-analytics/wiki/Main-game-developer)
+[![](https://cloud.githubusercontent.com/assets/19714314/23301993/f62458d6-fa8c-11e6-84b0-b5530d048484.png)](https://github.com/e-ucm/rage-analytics/wiki/Main-game-developer)
 
 ***
 
-[![](https://cloud.githubusercontent.com/assets/19714314/23256876/97fef8b8-f9c1-11e6-93e5-71ab042e4354.png)](https://github.com/e-ucm/rage-analytics/wiki/Main-analytics-developer)
+[![](https://cloud.githubusercontent.com/assets/19714314/23301995/f62817aa-fa8c-11e6-8a29-2a582fae384d.png)](https://github.com/e-ucm/rage-analytics/wiki/Main-analytics-developer)
 
 ***
 
-[![](https://cloud.githubusercontent.com/assets/19714314/23258876/92eb65b0-f9ca-11e6-9725-35679ffb3242.png)](https://github.com/e-ucm/rage-analytics/wiki/Main-complete)
+[![](https://cloud.githubusercontent.com/assets/19714314/23301994/f62548c2-fa8c-11e6-9f7c-9992770d1189.png)](https://github.com/e-ucm/rage-analytics/wiki/Main-complete)
