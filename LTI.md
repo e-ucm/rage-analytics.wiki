@@ -1,37 +1,71 @@
+# Contents
+
+* **[Introduction](#introduction)**
+* **[User guide](#user-guide)**
+	* [Select the game](#select-the-game)
+	* [Select the class](#create-or-select-the-class)
+	* [Configure LTI](#configure-LTI)
+	* [Configure the ToolConsumer](#configure-the-ToolConsumer)
+* **[How LTI works](#how-LTI-works)**
+
+## Introduction
+
 [Learning Tools Interoperability](https://www.imsglobal.org/activity/learning-tools-interoperability) (LTI) is a standard specification developed by IMS Global Learning Consortium. The principal concept of LTI is to establish a way of integrating rich learning applications with platforms like learning management systems, portals, learning object repositories, or other educational environments. 
 
 In LTI the learning applications are called Tools (delivered by Tool Providers) and the LMS, or platforms, are called Tool Consumers.
 
 ## User Guide
 
-The `teacher`'s first step is to create or select the class to allow the LTI access:
+The `teacher`'s first step is to select the game:
 
 ### Select the game
 ![1true](https://cloud.githubusercontent.com/assets/5657407/21312248/58f3c6f8-c5eb-11e6-95ad-ded730e2417a.png)
 
+
+**Figure 1**.: game selection in RAGE Analytics frontend.
+
 ### Create or select the class
+
+After that, the `teacher` has to create a new class or select a previously-created class to allow the LTI access:
+
 ![2true](https://cloud.githubusercontent.com/assets/5657407/21312250/5ab326d2-c5eb-11e6-92cd-fcab2c8ee454.png)
 
+**Figure 2**.: class selection or creation in RAGE Analytics frontend.
+
 ### Configure LTI
-Once in the class, we will write our secret (any key) and we will press the button _Configure LTI_.
+Once in the class is selected, we will write our secret (could be any key) and we will press the button _Configure LTI_.
+
 ![4true](https://cloud.githubusercontent.com/assets/5657407/21312255/5df366b8-c5eb-11e6-81ed-ac42c7f3e53b.png)
 
-This operation will return three values ​​with which we must configure our LMS or "Tool Consumer", in our case Moodle.
-![5true](https://cloud.githubusercontent.com/assets/5657407/21312259/605e9742-c5eb-11e6-8006-7c17eacf4eae.png)
+**Figure 3**.: to configure LTI, after choosing a class to be used, a key must be entered.
 
-These values ​​are:
-* Key and Secret, to validate the communication between the ToolProvider (rage-analytics in this case) and the ToolConsumer
+This operation will return three values ​​with which we must configure our LMS or "Tool Consumer", in our case Moodle. These values ​​are:
+* Secret, previously entered
+* Key, together with secret is used to validate the communication between the ToolProvider (rage-analytics in this case) and the ToolConsumer
 * Launch URL, to tell the ToolProvider where to make the request to login the user
 
+![5true](https://cloud.githubusercontent.com/assets/5657407/21312259/605e9742-c5eb-11e6-8006-7c17eacf4eae.png)
+
+**Figure 4**.: values returned after LTI configuration are key, secret and launch URL.
+
 ### Configure the ToolConsumer
-With these values ​​the following is to configure the ToolConsumer, Moodle in this example, for this we create an external tool activity.
+With the previous values we can configure the tool consumer. In our example, the ToolConsumer is Moodle where we need to first create an external tool activity.
+
 ![5-1](https://cloud.githubusercontent.com/assets/5657407/21312260/624d72ee-c5eb-11e6-88a5-3bf69dcd4271.png)
 
-We have to configure the tool consumer with the key, the secret and the launch URL.
+**Figure 5**.: to configure LTI with Moodle as tool consumer, we first need to create an external tool activity in Moodle.
+
+We have to configure the tool consumer with the key, the secret and the launch URL:
+
 ![6](https://cloud.githubusercontent.com/assets/5657407/21312262/6445d474-c5eb-11e6-95e3-ba826fd0c7ac.png)
 
-We save the configuration and enter the activity. We will be able to verify how the user is logged in the activity automatically even if he does not have an account in RageAnalytics.
+**Figure 6**.: to configure the tool consumer (Moodle) we need to enter the previously obtained key, scret and launch URL.
+
+After saving the configuration, we can enter the activity in our tool consumer (Moodle). We will be able to verify how the user is logged in the activity automatically even if he does not have an account in RAGE Analytics.
+
 ![8](https://cloud.githubusercontent.com/assets/5657407/21312266/67db898a-c5eb-11e6-971a-b6570c13566f.png)
+
+**Figure 7**.: integration of the RAGE Analytics activity in the tool consumer (Moodle), where we can verify users logged in automatically.
 
 ## How LTI works 
 
@@ -80,4 +114,4 @@ Once the application has verified that the key-secret configuration is correct, 
 
 Once the token is generated, the user can navigate already authenticated through the application and will be redirected to the interface of the class in which the key was generated.
 
-You can read more info in the official site of [IMS LTI](https://www.imsglobal.org/specs/ltiv2p0/implementation-guide).
+You can read more info in the official site of [IMS LTI implementation guide](https://www.imsglobal.org/specs/ltiv2p0/implementation-guide).

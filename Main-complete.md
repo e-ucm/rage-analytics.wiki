@@ -1,10 +1,10 @@
 ![RAGE logo](https://cloud.githubusercontent.com/assets/5657407/16461800/9ae669fc-3e2e-11e6-97f4-4e93f2c96dea.jpg) 
 
-## Welcome to the RAGE Analytics Wiki.
+# Welcome to the RAGE Analytics Wiki
 
 Complete information about the system can be found here.
 
-### Table of Contents
+## Table of Contents
 
   * **[[Home]]**
   * **[[Game developers Guide | Main game developer]]**

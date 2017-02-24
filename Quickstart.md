@@ -1,3 +1,15 @@
+# Contents
+
+* **[Installation](#installation)**
+* **[Trying the analytics platform](#trying-the-analysis-platform)**
+	* [Developer steps](#developer-steps)
+	* [Teacher steps](#teacher-steps)
+	* [Student steps](#student-steps)
+* **[Further information](#other-info)**
+
+
+## Installation
+
 Start by following the steps described in the [[installation guide | Installation Guide]]; this will get docker and docker-compose installed, download the required docker containers, and attempt to launch them. 
 
 Once all docker containers are up and running correctly, you should have something similar to the following architecture:

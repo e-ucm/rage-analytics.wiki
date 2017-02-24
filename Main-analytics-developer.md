@@ -1,8 +1,8 @@
 ![RAGE logo](https://cloud.githubusercontent.com/assets/5657407/16461800/9ae669fc-3e2e-11e6-97f4-4e93f2c96dea.jpg) 
 
-## Welcome to the RAGE-Analytics Wiki for analytics developers
+# Welcome to the RAGE-Analytics Wiki for analytics developers
 
-### Analytics Developers Guidelines
+## Analytics Developers Guidelines
 
 A [default package](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#the-default-package) for analysis is provided, but you can also [configure analysis](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#the-analysis-package). 
 
@@ -10,7 +10,7 @@ You can also check our default visualizations for [teachers](https://github.com/
 
 #### More details coming soon....
 
-### Selected table of contents
+## Selected table of contents
 
   * **[[Home]]**
   * **[[System Overview | Rage analytics Overview]]**

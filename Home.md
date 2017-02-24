@@ -14,4 +14,4 @@ Choose your interest for further information:
 
 ***
 
-[![](https://cloud.githubusercontent.com/assets/19714314/23256877/97ff8ddc-f9c1-11e6-9e97-5cdb9e3e6b0e.png)](https://github.com/e-ucm/rage-analytics/wiki/Main-complete)
+[![](https://cloud.githubusercontent.com/assets/19714314/23258876/92eb65b0-f9ca-11e6-9725-35679ffb3242.png)](https://github.com/e-ucm/rage-analytics/wiki/Main-complete)

@@ -1,10 +1,9 @@
+# Contents
 
-The following table of contents is described in this document:
-
-* [General flow of data](#general-flow-of-data)
-* [Step 1 - Tracker (Client) to Collector](#step-1---tracker-to-collector)
-* [Step 2 - Collector (Backend) to Kibana then Storm Realtime](#step-2---collector-to-realtime)
-* [Step 3 - Realtime, transforming data from Kafka to ElasticSearch](#step-3---realtime-from-kafka-to-elasticsearch)
+* **[General flow of data](#general-flow-of-data)**
+* **[Step 1 : Tracker to Collector](#step-1---tracker-to-collector)**
+* **[Step 2 : Collector to Kibana and Storm Realtime](#step-2---collector-to-realtime)**
+* **[Step 3 : Realtime, from Kafka to ElasticSearch](#step-3---realtime-from-kafka-to-elasticsearch)**
     * Considerations
         * [Storm Flux configuration files](#storm-flux-configuration-files)
         * [Accessing Storm Flux configuration from Storm Trident code](#accessing-storm-flux-configuration-from-storm-trident-code)
@@ -12,8 +11,8 @@ The following table of contents is described in this document:
         * [Storm Trident computation](#storm-trident-computation)
         * ['sessionId' index](#sessionid-index)
         * ['results-sessionId' index](#results-sessionid-index)
-    * [Step 3.1 - Sanitize the document for Kibana Visualizations](#31-sanitize-the-document-for-kibana-visualizations)
-    * [Step 3.2 - Compute the realtime gameplay state for the Alerts and Warnings System](#32-compute-the-realtime-gameplay-state-for-the-alerts-and-warnings-system)
+    * [Step 3.1 : Sanitize the document for Kibana Visualizations](#31-sanitize-the-document-for-kibana-visualizations)
+    * [Step 3.2 : Compute the realtime gameplay state for the Alerts and Warnings System](#32-compute-the-realtime-gameplay-state-for-the-alerts-and-warnings-system)
     * [Implementing a RAGE Analytics Realtime Analysis](#implementing-a-custom-rage-analytics-realtime-analysis)
 
 

@@ -1,19 +1,29 @@
+# Contents
+
+* **[Introduction](#introduction)**
+* **[Storage types](#storage-types)**
+	* [Network storage](#network-storage)
+	* [Local storage](#local-storage)
+* **[Generating traces](#generating-traces)**
+* **[Implementations](#implementations)**
+
+## Introduction
 You can integrate the tracker in your code to start generating traces from your game. These traces will be usually sent to an analysis server, however, you can also configure the tracker to store them locally for other purposes (debugging, manual analysis...).
 
 To make the tracker work you need to configure the storage and start sending traces.
 
-# Storage types
+## Storage types
 
-## Network Storage
+### Network Storage
 This storage sends the traces to an analysis server. The [[rage-analytics back-end | Back end Overview]] server expects the tracker to be configured using the xAPI traces format. It needs the following configuration parameters:
 
 * `Host`: of the server. This value usually looks like <rage_server_hostmane>/api/proxy/gleaner/collector. The [[collector | Back end collector]] is an endpoint designed to retrieve traces and send them to the analysis pipeline.
 * `Tracking code`: an unique tracking code identifying the game. [[This code | Tracking code]] is created in the frontend when creating a new game.
 
-## Local Storage
+### Local Storage
 This storage writes the traces in a local file. It needs the path where the traces should be stored.
 
-# Generating traces
+## Generating traces
 
 The tracker exposes an API designed to collect, analyze and visualize the data. The API defines a set of **game objects** which represent elements of the game on which players can perform one or several types of interactions. Some examples of player's interactions are:
 
@@ -30,7 +40,7 @@ The main types of game objects supported are:
 * [Alternative](https://github.com/e-ucm/unity-tracker/blob/master/Tracker/Format/AlternativeTracker.cs)
 * [TrackedGameObject](https://github.com/e-ucm/unity-tracker/blob/master/Tracker/Format/GameObjectTracker.cs)
 
-# Implementations
+## Implementations
 
 The tracker is implemented in the following technologies:
 

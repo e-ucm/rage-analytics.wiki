@@ -1,8 +1,8 @@
 ![RAGE logo](https://cloud.githubusercontent.com/assets/5657407/16461800/9ae669fc-3e2e-11e6-97f4-4e93f2c96dea.jpg) 
 
-## Welcome to the RAGE Analytics Wiki for game developers.
+# Welcome to the RAGE Analytics Wiki for game developers
 
-### Game Developers Guidelines
+## Game Developers Guidelines
 
 The first step to use RAGE Analytics is to correctly install: [Docker and Docker-Compose](https://github.com/e-ucm/rage-analytics/wiki/Installation-Guide#docker-and-docker-compose-installation) if needed, and [RAGE Analytics](https://github.com/e-ucm/rage-analytics/wiki/Installation-Guide#simple-usage).
 
@@ -12,7 +12,7 @@ You also want to connect the game model to the actual game through a link, [addi
 
 To generate traces from your game, you can integrate one of the available [tracker implementations](https://github.com/e-ucm/rage-analytics/wiki/Tracker#implementations). To send the traces to an analysis server, you need to configure the `Host` parameter (usually will be: /api/proxy/gleaner/collector) and the `Tracking code` parameter (obtained from the previous set-up). See further information on the [tracker](https://github.com/e-ucm/rage-analytics/wiki/Tracker).
 
-### Selected table of contents
+## Selected table of contents
 
   * **[[Home]]**
   * **[[System Overview | Rage analytics Overview]]**

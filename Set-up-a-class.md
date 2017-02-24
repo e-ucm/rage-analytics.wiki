@@ -1,4 +1,6 @@
-## Class ##
+Teacher can configure both [classes](#class-configuration) and [students](#students-configuration).
+
+## Class configuration
 
 A class can be seen as a set of students playing the game during a period of time. A class can be started and stopped by the `teacher` that created it.
 
@@ -19,7 +21,7 @@ When the teacher starts the class the [[rage-analytics real-time module | Real t
 
 The dashboards display information about the state of a learning class initiated by a `teacher`. More information about the default visualizations for teachers can be found [[here | Default visualizations teacher]].
 
-## Students ##
+## Students configuration
 
 
 The `teacher` can configure the students whose information should be tracked in real time during a class session.
