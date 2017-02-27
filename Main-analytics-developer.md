@@ -4,11 +4,15 @@
 
 ## Analytics Developers Guidelines
 
-A [default package](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#the-default-package) for analysis is provided, but you can also [configure analysis](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#the-analysis-package). 
+All the data tracked from games is stored for its later analysis. The analyzed information can be shown in different visualizations for its better communication with different stakeholders. For that purpose, analytics developers can configure analysis and visualizations with the data tracked from games. A [default package](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#the-default-package) for analysis is provided. You can also [configure your own analysis](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#the-analysis-package).
 
-You can also check our default visualizations for [teachers](https://github.com/e-ucm/rage-analytics/wiki/Default-visualizations-teacher) and [developers](https://github.com/e-ucm/rage-analytics/wiki/Default-visualizations-developer).
+With the analyzed information, different visualizations will be shown. You can [select one of the default visualizations](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#select-visualizations) or [create your own visualizations](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#how-to-create-your-own-visualizations).
 
-#### More details coming soon....
+For instance, the following visualization shows the progress of different players in three game levels:
+
+![](https://cloud.githubusercontent.com/assets/19714314/23369615/4492291c-fd12-11e6-8d5c-28d8ad629b15.png)
+
+You can also check out our default visualizations for [teachers](https://github.com/e-ucm/rage-analytics/wiki/Default-visualizations-teacher) and [developers](https://github.com/e-ucm/rage-analytics/wiki/Default-visualizations-developer).
 
 ## Selected table of contents
 
