@@ -1,4 +1,8 @@
-Some default visualizations are registered when the system starts. The default visualizations use the default index (also registered when the system starts) to query data from Elasticsearch and display the data in a predefined format. The default visualizations can be found [here](https://github.com/e-ucm/rage-analytics-backend/blob/master/lib/kibana/defaultVisualizations.js).
+## Overview
+
+Some default visualizations are registered when the system starts. The default visualizations use the default index (also registered when the system starts) to query data from Elasticsearch and display the data in a predefined format. The default visualizations can be found in the [default visualizations file](https://github.com/e-ucm/rage-analytics-backend/blob/master/lib/kibana/defaultVisualizations.js).
+
+## Teacher visualizations
 
 The `teacher` has the following set of default visualizations:
 
@@ -24,4 +28,4 @@ The `teacher` has the following set of default visualizations:
 ![teacher_visualizations_3](https://cloud.githubusercontent.com/assets/19714314/19185208/e7a07706-8c80-11e6-96b6-0a3a96f314cc.png)
 **Figure 3**.: default visualizations for developer include: progress of players in completables and game; and alternatives selected in multiple-choice questions.
 
-Check out the [[default visualizations for developers | Default visualizations developer]].
+You can also check out the [[default visualizations for developers | Default visualizations developer]].
