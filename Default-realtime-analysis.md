@@ -1,6 +1,6 @@
-A realtime analysis model is defined by the `developer` for each game. The realtime analysis model is used by the default analysis to define how realtime data will be visualized (in real-time dashboards during a class).
+A real-time analysis model is defined by the `developer` for each game. The real-time analysis model is used by the default analysis to define how real-time data will be visualized (in real-time dashboards during a class).
 
-When the xAPI statements are sent to the [[rage-analytics real-time | Real time Overview]] module they are [transformed](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/topologies/RealtimeTopology.java#L34) to keep the gameplay state for each player, with the following format:
+When the xAPI statements are sent to the [[rage-analytics real-time | Real time Overview]] module they are [transformed](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/topologies/RealtimeTopology.java#L34) to keep the game-play state for each player, with the following format:
 
 ```javascript
 {
@@ -170,6 +170,6 @@ When the xAPI statements are sent to the [[rage-analytics real-time | Real time 
 }
 ```
 
-The realtime analysis model can only be defined by a `developer` since only game developers know what variables and xAPI statements are sent from the game. 
+The real-time analysis model can only be defined by a `developer` since only game `developers` know what variables and xAPI statements are sent from the game. 
 
-To define a realtime analysis model that is compatible with the default analysis we must configure the field `Alias`, i.e. the name a given player will receive.
+To define a real-time analysis model that is compatible with the default analysis we must configure the field `Alias`, i.e. the name a given player will receive.

@@ -6,7 +6,7 @@
 
 The first step to use RAGE Analytics is to correctly install: [Docker and Docker-Compose](https://github.com/e-ucm/rage-analytics/wiki/Installation-Guide#docker-and-docker-compose-installation) if needed, and [RAGE Analytics](https://github.com/e-ucm/rage-analytics/wiki/Installation-Guide#simple-usage).
 
-Then, you need to register the game in the front-end. This will provide a Tracking code for the game, used to link players with a particular game version. See further information on these steps in the [Quickstart page](https://github.com/e-ucm/rage-analytics/wiki/Quickstart#developer-steps), or [an example on how to set up the tracking code](https://github.com/e-ucm/rage-analytics/wiki/Tracking-code#setting-up-the-tracking-code).
+Then, you need to register the game in the front-end. This will provide a Tracking code for the game, used to link players with a particular game version. See further information on these steps in the [QuickStart page](https://github.com/e-ucm/rage-analytics/wiki/Quickstart#developer-steps), or [an example on how to set up the tracking code](https://github.com/e-ucm/rage-analytics/wiki/Tracking-code#setting-up-the-tracking-code).
 
 You also want to connect the game model to the actual game through a link, [adding a game link in the front-end](https://github.com/e-ucm/rage-analytics/wiki/Adding-game-links).
 
@@ -17,7 +17,7 @@ To generate traces from your game, you can integrate one of the available [track
   * **[[Home]]**
   * **[[System Overview | Rage analytics Overview]]**
 	* [[Installation Guide]]
-    * [[Quickstart]]
+    * [[QuickStart | Quickstart]]
     * [[Tracker]]
   * **[[Analytics Front-end | Front end Overview]]**
     * [[Analysis configuration]]

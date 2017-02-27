@@ -39,7 +39,7 @@ Once in the class is selected, we will write our secret (could be any key) and w
 
 **Figure 3**.: to configure LTI, after choosing a class to be used, a key must be entered.
 
-This operation will return three values ​​with which we must configure our LMS or "Tool Consumer", in our case Moodle. These values ​​are:
+This operation will return three values ​​with which we must configure our LMS or "Tool Consumer", in our case the Learning Management System Moodle. These values ​​are:
 * Secret, previously entered
 * Key, together with secret is used to validate the communication between the ToolProvider (rage-analytics in this case) and the ToolConsumer
 * Launch URL, to tell the ToolProvider where to make the request to login the user
@@ -59,7 +59,7 @@ We have to configure the tool consumer with the key, the secret and the launch U
 
 ![6](https://cloud.githubusercontent.com/assets/5657407/21312262/6445d474-c5eb-11e6-95e3-ba826fd0c7ac.png)
 
-**Figure 6**.: to configure the tool consumer (Moodle) we need to enter the previously obtained key, scret and launch URL.
+**Figure 6**.: to configure the tool consumer (Moodle) we need to enter the previously obtained key, secret and launch URL.
 
 After saving the configuration, we can enter the activity in our tool consumer (Moodle). We will be able to verify how the user is logged in the activity automatically even if he does not have an account in RAGE Analytics.
 

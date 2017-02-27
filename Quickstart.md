@@ -22,7 +22,7 @@ Once all docker containers are up and running correctly, you should have somethi
 
 ## Trying the analytics platform
 
-Check out the Signup page of the Frontend: its default route is `http://localhost:3000/api/proxy/afront/signup`. A2 can be found at `http://localhost:3000`; all other RAGE Analytics services should be accessed using this prefix. At the Signup page you may create one account for a developer, a teacher and a student, selecting the type of account by choosing the corresponding icon.
+Check out the Signup page of the Frontend: its default route is `http://localhost:3000/api/proxy/afront/signup`. A2 can be found at `http://localhost:3000`; all other RAGE Analytics services should be accessed using this prefix. At the sign-up page you may create one account for a developer, a teacher and a student, selecting the type of account by choosing the corresponding icon.
 
 ![9](https://cloud.githubusercontent.com/assets/5657407/10457705/b3f25f48-71c7-11e5-89ac-0e97ed3c077b.png)
 
@@ -40,7 +40,7 @@ Roles are defined as follows:
 
 2. Set up the provided [[Tracking code]], the game link and `collectorHost` values.
 
-3. Define a [[realtime analysis model|Default-realtime-analysis]].
+3. Define a [[real-time analysis model | Default-realtime-analysis]].
 
 4. Define an [[analysis | Analysis Configuration]] model.
 

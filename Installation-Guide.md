@@ -21,7 +21,7 @@ Our testing environment:
 
 ## Docker and Docker-Compose Installation
 
-We rely on [docker](https://docs.docker.com/installation/) to modularize and simplify deployment; and on [docker-compose](https://docs.docker.com/compose/install/) to manage and orchestrate (or, dare I say, _compose_) those containers. 
+We rely on [docker](https://docs.docker.com/installation/) to simplify deployment and make it modular; and on [docker-compose](https://docs.docker.com/compose/install/) to manage and orchestrate (or, dare I say, _compose_) those containers. 
 
 We usually require the [latest version of docker](https://github.com/docker/docker/releases). For installation, check out [docker installation instructions](https://docs.docker.com/engine/installation/).
 
@@ -45,7 +45,7 @@ ElasticSearch configuration [documentation](https://www.elastic.co/guide/en/elas
 2. Mark the script as executable, and launch it: `chmod +x rage-analytics.sh && ./rage-analytics.sh launch` (note that it requires `bash` to run). Besides `launch`, the scripts accepts several other commands - use `./rage-analytics.sh --help` to see their names and descriptions.
 3. Follow the instructions in the [Quickstart guide](https://github.com/e-ucm/rage-analytics/wiki/Quickstart) to learn more. 
 
-Finnally, type `./rage-analytics.sh status` to check that everything has been launched. Expected output:
+Finally, type `./rage-analytics.sh status` to check that everything has been launched. Expected output:
 
 ```
      Name                    Command               State                        Ports                      
@@ -67,9 +67,9 @@ supervisor        /bin/sh -c ./goStorm.sh su ...   Up       6700/tcp, 6701/tcp, 
 ```
 
 The following services will be launched:
-* `a2` at `http://your-ip:3000`: running [Authentication&Authorization](https://github.com/e-ucm/a2) server. Allows registering server-side applications (such as the `rage-analytics-backend`) 
-* `back` at `http://your-ip:3000/api/proxy/gleaner/`: the [Analytics Back-end](https://github.com/e-ucm/rage-analytics-backend) server. Previously known as Gleaner-backend
-* `front` at `http://your-ip:3000/api/proxy/afront/`: the [Analytics Front-end](https://github.com/e-ucm/rage-analytics-frontend) server. Previously known as Gleaner-frontend
+* `a2` at `http://your-ip:3000`: running [Authentication&Authorization](https://github.com/e-ucm/a2) server. Allows registering server-side applications (such as the `rage-analytics-back-end`) .
+* `back` at `http://your-ip:3000/api/proxy/gleaner/`: the [Analytics Back-end](https://github.com/e-ucm/rage-analytics-backend) server. Previously known as Gleaner-back-end.
+* `front` at `http://your-ip:3000/api/proxy/afront/`: the [Analytics Front-end](https://github.com/e-ucm/rage-analytics-frontend) server. Previously known as Gleaner-frontend.
 
 Other servers, exposed by default but which would be firewalled of in a production deployment, include
 * OpenLRS at `http://your-ip:8180`
@@ -95,7 +95,7 @@ To rebuild a particular image, checkout the images' source with git, change what
 2. stop the affected service: `./rage-analytics.sh stop <id>` 
 3. start the affected service, using the new version: `./rage-analytics.sh start <id>` 
 
-Example: the following statements would rebuild `rage-analytics-backend`
+Example: the following statements would rebuild `rage-analytics-back-end`
 ```
   git clone https://github.com/e-ucm/rage-analytics-backend
   # ... change stuff

@@ -15,7 +15,7 @@ You can also check our default visualizations for [teachers](https://github.com/
   * **[[Home]]**
   * **[[System Overview | Rage analytics Overview]]**
 	* [[Installation Guide]]
-    * [[Quickstart]]
+    * [[QuickStart | Quickstart]]
     * [[Tracker]]
   * **[[Analytics Real-time | Real time Overview]]**
     * [[Alerts and warnings]]

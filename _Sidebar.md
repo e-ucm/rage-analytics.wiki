@@ -5,7 +5,7 @@
   * **[[Analytics developers Guide | Main analytics developer]]**
   * **[[System Overview | Rage analytics Overview]]**
 	* [[Installation Guide]]
-    * [[Quickstart]]
+    * [[QuickStart | Quickstart]]
     * [[Tracker]]
   * **[[A2 | A2 Overview]]**
     * [[Administration view | A2 Admin view]]
@@ -21,9 +21,9 @@
     * [[Traces flow | Understanding RAGE Analytics Traces Flow]]
       * [General flow of data](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#general-flow-of-data)
       * [1.Tracker to collector](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#step-1---tracker-to-collector)
-      * [2.Collector to realtime](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#step-2---collector-to-realtime)
-      * [3.Realtime, from Kafka to Elasticsearch](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#step-3---realtime-from-kafka-to-elasticsearch)
-    * [[Default realtime analysis]]
+      * [2.Collector to real-time](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#step-2---collector-to-real-time)
+      * [3.Real-time, from Kafka to Elasticsearch](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#step-3---real-time-from-kafka-to-elasticsearch)
+    * [[Default real-time analysis | Default realtime analysis]]
     * [[Alerts and warnings]]
   * **[[Analytics Front-end | Front end Overview]]**
     * [[Analysis configuration]]

@@ -19,7 +19,7 @@ The users tab allows you to change the role of a user, as well as other user inf
 
 ### Applications tab
 
-This tab allows to add and edit the applications used by the [A2](https://github.com/e-ucm/rage-analytics/wiki/A2-Overview) module, which include the [frontend](https://github.com/e-ucm/rage-analytics/wiki/Front-end-Overview) and the [backend](https://github.com/e-ucm/rage-analytics/wiki/Back-end-Overview).
+This tab allows to add and edit the applications used by the [A2](https://github.com/e-ucm/rage-analytics/wiki/A2-Overview) module, which include the [front-end](https://github.com/e-ucm/rage-analytics/wiki/Front-end-Overview) and the [back-end](https://github.com/e-ucm/rage-analytics/wiki/Back-end-Overview).
 
 ![applicationsview](https://cloud.githubusercontent.com/assets/5657407/10539399/a09ce780-73ff-11e5-947e-8a5758593148.png)
 **Figure 3**.: the applications tab in the administration view allows to edit the applications information.

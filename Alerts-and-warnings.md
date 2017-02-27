@@ -12,7 +12,7 @@ The `developer` can access and modify this information through the configuration
 
 ![firstaidgame_analysis_config](https://cloud.githubusercontent.com/assets/19714314/19113812/995e0ed0-8b0b-11e6-8040-6416b00a7b78.png)
 
-**Figure 1**.: warnings set-up example for the default realtime analysis.
+**Figure 1**.: warnings set-up example for the default real-time analysis.
 
 The `teacher` will then receive the corresponding warnings and alerts in the visualizations view:
 
@@ -24,4 +24,4 @@ To obtain more information of a single `student`, the `teacher` may click on the
 
 ![warning and alerts general and user](https://cloud.githubusercontent.com/assets/19714314/20304488/c9f02426-ab30-11e6-8c0f-6486db07f402.png)
 
-**Figure 3**.: teachers can obtain user-specific information cliking on a single user. Descriptions of the user's alerts and warning will be shown.
+**Figure 3**.: teachers can obtain user-specific information clicking on a single user. Descriptions of the user's alerts and warning will be shown.

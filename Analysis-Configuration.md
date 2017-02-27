@@ -2,7 +2,7 @@
 
 * **[Introduction](#introduction)**
 * **[Select the analysis](#select-the-analysis)**
-	* [The analysis pakage](#the-analysis-package)
+	* [The analysis package](#the-analysis-package)
 		* [realtime.jar](#realtimejar)
 		* [flux.yml](#fluxyml)
 		* [The default package](#the-default-package)
@@ -17,7 +17,7 @@
 RAGE Analytics provides a way of defining the type of analysis that is performed over the received data and configuring the resulting analysis. [[The rage-analytics frontend | Front-end-Overview]] provides a user interface to facilitate this process, described below.
 
 ## Select the Analysis
-This step allows the developer to define a customized analysis package that will be used to process the analysis data. 
+This step allows the `developer` to define a customized analysis package that will be used to process the analysis data. 
 
 ![1_select_analysis](https://cloud.githubusercontent.com/assets/5658058/16236614/505a8c16-37d9-11e6-922f-cf98d3b5a9d5.png)
 **Figure 1**.: developers can select either the a personalized analysis or the default analysis.
@@ -65,7 +65,7 @@ The [[rage-analytics back-end | Back end Overview]] transforms the received xAPI
 }
 ```  
 
-This transformation process is performed [here](https://github.com/e-ucm/rage-analytics-backend/blob/master/lib/tracesConverter.js). Some tests demmonstrating this process can be found [here](https://github.com/e-ucm/rage-analytics-backend/blob/master/test/tests/tracesConverterTest.js).
+This transformation process is performed [here](https://github.com/e-ucm/rage-analytics-backend/blob/master/lib/tracesConverter.js). Some tests demonstrating this process can be found [here](https://github.com/e-ucm/rage-analytics-backend/blob/master/test/tests/tracesConverterTest.js).
 
 #### flux.yml
 
@@ -88,7 +88,7 @@ config:
   topology.workers: 1
   topology.max.spout.pending: 1000
   zookeeperUrl: "{{zookeeperURL}}"             # Connects to Kafka (e.g. "localhost:2181")
-  sessionId: "{{sessionId}}"                   # Value used for the ElasticSearch indices namming (e.g. "57d95801c5b55edc3259b450")
+  sessionId: "{{sessionId}}"                   # Value used for the ElasticSearch indices naming (e.g. "57d95801c5b55edc3259b450")
   elasticsearchUrl: "{{elasticsearchUrl}}"     # Connects ElasticSearch host (without the port e.g. "localhost", default port 9200)
 
 # spout, bolts and streams definitions. Example: https://github.com/apache/storm/blob/master/external/flux/README.md#basic-word-count-example.
@@ -150,7 +150,7 @@ Following the previous steps, we have correctly configured the dashboards availa
 ![all_session](https://cloud.githubusercontent.com/assets/5658058/16236604/4f932978-37d9-11e6-9421-c1546b9e7a36.png)
 **Figure 5**.: configuration test result. 
 
-Note that if the visualizations display zero results, it can be caused because of the lack of data to fillthe given visualization, in which case we will need to use a bigger testing set: 
+Note that if the visualizations display zero results, it can be caused because of the lack of data to fill the given visualization, in which case we will need to use a bigger testing set: 
 
 ![no_results](https://cloud.githubusercontent.com/assets/5658058/16336580/d648b76c-3a0e-11e6-859e-d8b41a618db8.png)
 

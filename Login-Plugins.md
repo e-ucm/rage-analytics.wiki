@@ -25,14 +25,14 @@ The local (default) login mode is always available. The local mode authenticates
 ### SAML
 
 
-The [SAML plugin](https://github.com/e-ucm/rage-analytics/wiki/SAML) implements the  SAML Standard as a use case example. The [Security Assertion Markup Lanuage (SAML) Standard](https://www.oasis-open.org/standards#samlv2.0) is an open standard, based on XML, that allows to exchange authentication and authorization data.
+The [SAML plugin](https://github.com/e-ucm/rage-analytics/wiki/SAML) implements the  SAML Standard as a use case example. The [Security Assertion Markup Language (SAML) Standard](https://www.oasis-open.org/standards#samlv2.0) is an open standard, based on XML, that allows to exchange authentication and authorization data.
 
 Complete implementation of the SAML plugin can be found [here](https://github.com/e-ucm/a2/blob/master/loginPlugins/_saml.js).
 
 
 ### LTI
 
-The [LTI plugin](https://github.com/e-ucm/rage-analytics/wiki/LTI) implements the LTI Standard as a use case example. The [Learning Tools Interoperability (LTI) Standard](https://www.imsglobal.org/activity/learning-tools-interoperability) aims to facilitate the integration of learning applications with different platforms such as learning management systems. It has been tested against Moodle version 3.2.
+The [LTI plugin](https://github.com/e-ucm/rage-analytics/wiki/LTI) implements the LTI Standard as a use case example. The [Learning Tools Interoperability (LTI) Standard](https://www.imsglobal.org/activity/learning-tools-interoperability) aims to facilitate the integration of learning applications with different platforms such as learning management systems. It has been tested against the Learning Management System (LMS) Moodle, version 3.2.
 
 Complete implementation of the LTI plugin can be found [here](https://github.com/e-ucm/a2/blob/master/loginPlugins/_lti.js).
 

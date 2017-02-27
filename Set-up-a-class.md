@@ -17,7 +17,7 @@ A class can be seen as a set of students playing the game during a period of tim
 
 **Figure 3**.: an active class. Interaction data from clients is collected and analyzed.
 
-When the `teacher` starts the class the [[rage-analytics real-time module | Real time Overview]] starts processing the xAPI statements sent from the students in order to create the data needed for the realtime dashboards.
+When the `teacher` starts the class the [[rage-analytics real-time module | Real time Overview]] starts processing the xAPI statements sent from the students in order to create the data needed for the real-time dashboards.
 
 The dashboards display information about the state of a learning class initiated by a `teacher`. More information about the default visualizations for `teachers` can be found [[here | Default visualizations teacher]].
 
@@ -32,7 +32,7 @@ The `teacher` can configure the students whose information should be tracked in 
 The anonymous users option (`Allow anonymous users`) activates the real time tracking for players that are not identified. This means that the student does not need to have an account and be logged in when playing the game.
 
 ![image](https://cloud.githubusercontent.com/assets/5658058/10537303/2708b2f4-73f1-11e5-947b-9bd98762db15.png)
-**Figure 5**.: checking the allow anonymous users option in the student dialog allows students that do not have a rage-analytics-frontend account to submit game traces.
+**Figure 5**.: checking the allow anonymous users option in the student dialog allows students that do not have a rage-analytics-front-end account to submit game traces.
 
 The `teacher` can also add the username of its students, supposing they have a [[rage-analytics front-end | Front end Overview]] account:
 
