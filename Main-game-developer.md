@@ -1,6 +1,6 @@
-![RAGE logo](https://cloud.githubusercontent.com/assets/5657407/16461800/9ae669fc-3e2e-11e6-97f4-4e93f2c96dea.jpg) 
+<img src="https://cloud.githubusercontent.com/assets/5657407/16461800/9ae669fc-3e2e-11e6-97f4-4e93f2c96dea.jpg" align="right" hspace="10" vspace="3"> 
 
-# Welcome to the RAGE Analytics Wiki for game developers
+# RAGE Analytics Wiki for Game Developers
 
 ## Game Developers Guidelines
 
@@ -11,6 +11,10 @@ Then, you need to register the game in the front-end. This will provide a Tracki
 You also want to connect the game model to the actual game through a link, [adding a game link in the front-end](https://github.com/e-ucm/rage-analytics/wiki/Adding-game-links).
 
 To generate traces from your game, you can integrate one of the available [tracker implementations](https://github.com/e-ucm/rage-analytics/wiki/Tracker#implementations). To send the traces to an analysis server, you need to configure the `Host` parameter (usually will be: /api/proxy/gleaner/collector) and the `Tracking code` parameter (obtained from the previous set-up). See further information on the [tracker](https://github.com/e-ucm/rage-analytics/wiki/Tracker).
+
+![](https://cloud.githubusercontent.com/assets/19714314/19107313/e37be3e0-8aeb-11e6-8d24-d8c7a711856a.png)
+
+**Figure 1.**: Game developers can integrate different trackers in their games to send traces to RAGE Analytics.
 
 ## Selected table of contents
 

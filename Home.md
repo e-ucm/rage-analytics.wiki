@@ -2,7 +2,7 @@
 
 # Welcome to the RAGE Analytics Wiki
 
-The RAGE Analytics Environment is a key component of the [RAGE](http://rageproject.eu/) EU H2020 project (Realising an Applied Game Eco-system) in charge of providing extensible, scalable, and simple-to-manage game analytics for applied games.
+The **RAGE Analytics Environment** is a key component of the EU H2020 [RAGE](http://rageproject.eu/) (Realising an Applied Game Eco-system) project in charge of providing extensible, scalable, and simple-to-manage game analytics for applied games.
 
 Choose your interest for further information:
 
