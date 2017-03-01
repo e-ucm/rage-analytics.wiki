@@ -6,7 +6,23 @@
 
 The first step to use RAGE Analytics is to correctly install: [Docker and Docker-Compose](https://github.com/e-ucm/rage-analytics/wiki/Installation-Guide#docker-and-docker-compose-installation) if needed, and [RAGE Analytics](https://github.com/e-ucm/rage-analytics/wiki/Installation-Guide#simple-usage).
 
-Then, you need to register the game in the front-end. This will provide a Tracking code for the game, used to link players with a particular game version. See further information on these steps in the [QuickStart page](https://github.com/e-ucm/rage-analytics/wiki/Quickstart#developer-steps), or [an example on how to set up the tracking code](https://github.com/e-ucm/rage-analytics/wiki/Tracking-code#setting-up-the-tracking-code).
+To access the front-end, game developers first need to [log in](http://e-ucm.github.io/a2/#api-Login-Login) through a `POST`request to `http://your-ip:3000/api/login` with both the username and password on the request body. The response code will be 200 in case of successfully finding the user, or 401 otherwise. In case of success, the response will contain the username, email and registered roles of the user, as well as a [[token | JSON Web Token]] needed for back-end requests. An example success-response is:
+
+```javascript
+HTTP/1.1 200 OK
+       {
+           "user": {
+               "_id": "559a447831b7acec185bf513",
+               "username": "root",
+               "email": "yourmail@ucm.es",
+               "roles" : ["admin"],
+               "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIU..."
+           }
+       }
+
+ ```
+
+After login, you need to register the game in the front-end. This will provide a Tracking code for the game, used to link players with a particular game version. See further information on these steps in the [QuickStart page](https://github.com/e-ucm/rage-analytics/wiki/Quickstart#developer-steps), or [an example on how to set up the tracking code](https://github.com/e-ucm/rage-analytics/wiki/Tracking-code#setting-up-the-tracking-code).
 
 You also want to connect the game model to the actual game through a link, [adding a game link in the front-end](https://github.com/e-ucm/rage-analytics/wiki/Adding-game-links).
 

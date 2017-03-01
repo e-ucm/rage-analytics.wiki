@@ -10,7 +10,9 @@
 ## Introduction
 You can integrate the tracker in your code to start generating traces from your game. These traces will be usually sent to an analysis server, however, you can also configure the tracker to store them locally for other purposes (debugging, manual analysis...).
 
-To make the tracker work you need to configure the storage and start sending traces.
+To make the tracker work you need to [configure the storage](#storage-types) and [start sending traces](#generating-traces).
+
+Currently, we provide some [tracker implementations](#implementations).
 
 ## Storage types
 
@@ -18,7 +20,7 @@ To make the tracker work you need to configure the storage and start sending tra
 This storage sends the traces to an analysis server. The [[rage-analytics back-end | Back end Overview]] server expects the tracker to be configured using the xAPI traces format. It needs the following configuration parameters:
 
 * `Host`: of the server. This value usually looks like <rage_server_hostmane>/api/proxy/gleaner/collector. The [[collector | Back end collector]] is an endpoint designed to retrieve traces and send them to the analysis pipeline.
-* `Tracking code`: an unique tracking code identifying the game. [[This code | Tracking code]] is created in the frontend when creating a new game.
+* `Tracking code`: a unique tracking code identifying the game. [[This code | Tracking code]] is created in the frontend when creating a new game.
 
 ### Local Storage
 This storage writes the traces in a local file. It needs the path where the traces should be stored.
