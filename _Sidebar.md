@@ -4,10 +4,10 @@
   * **[[Game developers Guide | Main game developer]]**
   * **[[Analytics developers Guide | Main analytics developer]]**
   * **[[System Overview | Rage analytics Overview]]**
-	  * [[Installation Guide]]
+    * [[Installation Guide]]
     * [[QuickStart | Quickstart]]
     * [[Tracker]]
-    * [[Game Storage Server]]
+    * [[Game Storage Server | Game storage server]]
   * **[[A2 | A2 Overview]]**
     * [[Administration view | A2 Admin view]]
     * [[Applications | A2 Applications]]
