@@ -6,8 +6,8 @@
   * **[[System Overview | Rage analytics Overview]]**
     * [[Installation Guide]]
     * [[QuickStart | Quickstart]]
-    * [[Tracker]]
-    * [[Game Storage Server | Game storage server]]
+  * **[[Tracker]]**
+  * **[[Game Storage Server | Game storage server]]**
   * **[[A2 | A2 Overview]]**
     * [[Administration view | A2 Admin view]]
     * [[Applications | A2 Applications]]
