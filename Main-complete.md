@@ -13,6 +13,7 @@ Complete information about the system can be found here.
 	* [[Installation Guide]]
     * [[QuickStart | Quickstart]]
     * [[Tracker]]
+    * [[Game Storage Server | Game storage server]]
   * **[[A2 | A2 Overview]]**
     * [[Administration view | A2 Admin view]]
     * [[Applications | A2 Applications]]
