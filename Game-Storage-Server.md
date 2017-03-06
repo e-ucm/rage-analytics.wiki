@@ -1,10 +1,18 @@
 ## Introduction
-The Game Storage Server-Side allows game developers to store information from game-plays. In particular, it allows to manage player preferences storing them in a database for later use.
+The Game Storage Server-Side allows game developers to store information from game-plays. Information to be stored may include:
+* player preferences
+* game status
+* other player saved settings
+
+This storage of information allows developers to load the information back to the game when the user starts a new game play, managing the players' preferences or the status of the game.
 
 Information from game-plays can be stored through `POST` requests to `/api/proxy/gamestorage/storage/<game>`. To obtain the stored information for a user, a `GET` request should be made to `/api/proxy/gamestorage/storage/<game>/<user>`
 
 All the available routes can be found in the Game Storage Server-Side [routes folder](https://github.com/e-ucm/rage-gamestorage-server/blob/master/routes/gamestorage.js). A [Game Storage server API](http://e-ucm.github.io/rage-gamestorage-server/) is also available.
 
+Currently, the access to the database is not transactional, so developers should take this into account for their information storage.
+
+Next section shows an example of use of the Game Storage, in this case to store and load max scores achieved in a game.
 
 ## Example of use: max scores
 Using the [QuizDemo](https://github.com/e-ucm/QuizDemo) mini-game, we can obtain the max score achieved in the game via a `GET` request to `/api/proxy/gamestorage/storage/quizDemo/maxScore`.

@@ -36,10 +36,10 @@ To generate traces from your game, you can integrate one of the available [track
 
   * **[[Home]]**
   * **[[System Overview | Rage analytics Overview]]**
-	* [[Installation Guide]]
+    * [[Installation Guide]]
     * [[QuickStart | Quickstart]]
-    * [[Tracker]]
-    * [[Game Storage Server | Game storage server]]
+  * **[[Tracker]]**
+  * **[[Game Storage Server | Game storage server]]**
   * **[[Analytics Front-end | Front end Overview]]**
     * [[Analysis configuration]]
       * [1.Select the analysis](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#select-the-analysis)

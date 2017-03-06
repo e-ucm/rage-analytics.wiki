@@ -19,9 +19,9 @@ Some [[alerts and warnings | Alerts and warnings]] can also be configured to be 
 
   * **[[Home]]**
   * **[[System Overview | Rage analytics Overview]]**
-	* [[Installation Guide]]
+    * [[Installation Guide]]
     * [[QuickStart | Quickstart]]
-    * [[Tracker]]
+  * **[[Tracker]]**
   * **[[Analytics Real-time | Real time Overview]]**
     * [[Alerts and warnings]]
   * **[[Analytics Front-end | Front end Overview]]**
