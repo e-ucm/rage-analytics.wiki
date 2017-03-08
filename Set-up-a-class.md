@@ -23,6 +23,7 @@ The dashboards display information about the state of a learning class initiated
 
 ## Students configuration
 
+This part of the setup allows teachers to specify the students that will be considered part of their class. Note that it does not actually register the students with A2 -- this can be done either via API calls to A2, or through the "signup" functionality of the front-end.
 
 The `teacher` can configure the students whose information should be tracked in real time during a class session.
 
@@ -34,7 +35,7 @@ The anonymous users option (`Allow anonymous users`) activates the real time tra
 ![image](https://cloud.githubusercontent.com/assets/5658058/10537303/2708b2f4-73f1-11e5-947b-9bd98762db15.png)
 **Figure 5**.: checking the allow anonymous users option in the student dialog allows students that do not have a rage-analytics-front-end account to submit game traces.
 
-The `teacher` can also add the username of its students, supposing they have a [[rage-analytics front-end | Front end Overview]] account:
+The `teacher` can also add the username of class students, supposing they have a [[rage-analytics front-end | Front end Overview]] account:
 
 ![addstudent](https://cloud.githubusercontent.com/assets/5657407/10538021/fc524fb6-73f5-11e5-9948-a1da9a78663c.png)
 
