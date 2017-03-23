@@ -10,9 +10,9 @@ The [`trackingCode`](https://github.com/e-ucm/rage-analytics/wiki/Tracking-code)
 
 This API call expects an 'Authorization' header with the following format if the sesssion should be logged in and identified:
  
-    1.- <Authorization, 'Bearer JSON Web Token'> 
-    2.- No Headers and no body (creates a new anonymous session)
-    3.- No Headers but with a body specifying the `playerId` of an anonymous session from the past
+*  <Authorization, 'Bearer JSON Web Token'> 
+*  No Headers and no body (creates a new anonymous session)
+*  No Headers but with a body specifying the `playerId` of an anonymous session from a previosu anonymous session (see below for fmore details):
 
 ```json
 {
