@@ -102,16 +102,18 @@ For the purpose of this example, the xAPI trace carries some additional variable
     "response": "Tutorial Mode",
 
     // Result.extensions parsing
-    "performanceAnalysis": 0.7,
-    "hasInventory": false,
-    "previousResponse": "Job completed!",
+    "ext" : {
+        "performanceAnalysis": 0.7,
+        "hasInventory": false,
+        "previousResponse": "Job completed!"
+    },
 
     // Timestamp field used by the visualizations
     "timestamp": "2016-12-31T13:05:12Z"
 }
 ``` 
 
-As we can se, the xapi-seriousgames structure has been greatly simplified inside a simple JSON document preserving the key information such as "timestamp", "name", "event", "target", "type", response (extracted from Actor, Verb, Object and Result sub-documents) and the additional metadata variables ("performanceAnalysis", "hasInventory" and "previousResponse") from the extensions sub-document.
+As we can se, the xapi-seriousgames structure has been greatly simplified inside a simple JSON document preserving the key information such as "timestamp", "name", "event", "target", "type", response (extracted from Actor, Verb, Object and Result sub-documents) and the additional metadata variables ("performanceAnalysis", "hasInventory" and "previousResponse") from the extensions sub-document are stored inside the "ext" sub-document.
 
 This transformation process is performed at the [RAGE Analytics Back-end TracesConverter.js](https://github.com/e-ucm/rage-analytics-back-end/blob/master/lib/tracesConverter.js). Some tests demmonstrating this process can be found at the [RAGE Analytics Back-end TracesConverter Tests](https://github.com/e-ucm/rage-analytics-back-end/blob/master/test/tests/tracesConverterTest.js).
 
@@ -379,9 +381,11 @@ Considering the previous example, the final structure of the simple JSON documen
     "target": "Menu_Start",
     "type": "Alternative",
     "response": "Tutorial Mode",
-    "performanceAnalysis": 0.7,
-    "hasInventory": false,
-    "previousResponse": "Job completed!",
+    "ext" : {
+        "performanceAnalysis": 0.7,
+        "hasInventory": false,
+        "previousResponse": "Job completed!"
+    },
     "timestamp": "2016-12-31T13:05:12Z",
 
     // Fields sanitized by the RAGE Analytics Real-time (step 3)
