@@ -81,7 +81,7 @@ For the purpose of this example, the xAPI trace carries some additional variable
 [[RAGE Analytics Back-end | Back-end-Overview]] outputs the data to the Kafka queue (step 3) in a simple JSON format. This JSON format collects the key information from the xapi-seriousgames input (step 2) structure into a simple JSON document adding some minor improvements to the data.
 
 * Information about the version of the game and the game-play of the student is added (a student can have multiple game-plays). This is useful to the RAGE Analytics Real-time (step 3) to perform specific analysis functions (for instance aggregations by game, gameplay or session).
-* Information from the [xapi-seriousgames](https://github.com/e-ucm/xapi-seriousgames) JSON structure is extracted. Full information can be found at the [RAGE Analytics Back-end TracesConverter.js](https://github.com/e-ucm/rage-analytics-back-end/blob/master/lib/tracesConverter.js). The resulting simple JSON document is sent to Kafka queue to be analysed by the RAGE Analytics Real-time (step 3). The resulting simple JSON document is the following:
+* Information from the [xapi-seriousgames](https://github.com/e-ucm/xapi-seriousgames) JSON structure is extracted. Full information can be found at the [RAGE Analytics Back-end TracesConverter.js](https://github.com/e-ucm/rage-analytics-backend/blob/master/lib/tracesConverter.js). The resulting simple JSON document is sent to Kafka queue to be analysed by the RAGE Analytics Real-time (step 3). The resulting simple JSON document is the following:
 
 ```javascript
 {
