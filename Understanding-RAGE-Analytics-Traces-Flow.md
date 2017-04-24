@@ -145,7 +145,7 @@ More information about the Storm-Flux specification can be found at the [Storm F
 
 The previous variables are used by the RAGE Analytics Back-end to compile a `flux.yml` configuration file with the following structure:
 
-````yml
+```yml
 # required, otherwise it wont work
 name: "{{sessionId}}"                          # Topology name, must be uniquely identified using the "sessionId" value (e.g. "57d95801c5b55edc3259b450")
 
