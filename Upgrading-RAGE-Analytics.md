@@ -13,9 +13,52 @@ By the way, if you have a clean (but old version of RAGE Analytics) system insta
 
 ### CASE 2 - Upgrading RAGE without traces data!
 
-This case is when we have deployed our RAGE Analytics instance and played with the dashboard but there hasn't been any clients sending data to the system (e.g. from the tracker clients).
+This case is when we have deployed our RAGE Analytics instance and played with the dashboard frontend but there hasn't been any clients sending data to the system (e.g. from the tracker clients).
 
-This means that maybe some user accounts have been created with different roles (a developer, a teacher, and a student) and the developer might have played around in the system creating a new game.
+This means that maybe some user accounts have been created with different roles (a developer, a teacher, and a student).
+
+If the developer hasn't created any game, your are free to upgrade the RAGE Analytics System to the latest stable release.
+
+If the developer has played around in the system creating a new game we must upgrade the index attribute of two of our visualization templates, since they conflict with the recent changes. This is done accessing the ElasticSearch 5 endpoint and performing the following two request per each game created (in this example only one game) to the index `.games<GAME_ID_OBTAINED_FROM_THE_FRONTEND_URL>`:
+
+```json
+POST <ELASTICSEARCH_REST_ENDPOINT>/.games<GAME_ID_OBTAINED_FROM_THE_FRONTEND_URL>/visualization/TotalSessionPlayers-Cmn
+
+{
+  "title" : "TotalSessionPlayers-Cmn",
+  "visState" : "{\"title\":\"Total Session Players\",\"type\":\"metric\",\"params\":{\"handleNoResults\":true,\"fontSize\":60},\"aggs\":[{\"id\":\"1\",\"type\":\"cardinality\",\"schema\":\"metric\",\"params\":{\"field\":\"name.keyword\",\"customLabel\":\"SessionPlayers\"}}],\"listeners\":{}}",
+  "uiStateJSON" : "{}",
+  "description" : "",
+  "version" : 1,
+  "kibanaSavedObjectMeta" : {
+    "searchSourceJSON" : "{\"index\":\"57604f53f552624300d9caa6\",\"query\":{\"query_string\":{\"query\":\"*\",\"analyze_wildcard\":true}},\"filter\":[]}"
+  },
+  "author" : "_default_",
+  "isTeacher" : true,
+  "isDeveloper" : true
+}
+
+```
+```json
+POST <ELASTICSEARCH_REST_ENDPOINT>/.games<GAME_ID_OBTAINED_FROM_THE_FRONTEND_URL>/visualization/xAPIVerbsActivity
+
+{
+  "title" : "xAPIVerbsActivity",
+  "visState" : "{\"title\":\"xAPI Verbs Activity\",\"type\":\"histogram\",\"params\":{\"shareYAxis\":true,\"addTooltip\":true,\"addLegend\":true,\"scale\":\"linear\",\"mode\":\"stacked\",\"times\":[],\"addTimeMarker\":false,\"defaultYExtents\":false,\"setYExtents\":false,\"yAxis\":{}},\"aggs\":[{\"id\":\"1\",\"type\":\"count\",\"schema\":\"metric\",\"params\":{\"customLabel\":\"Activity Count\"}},{\"id\":\"2\",\"type\":\"terms\",\"schema\":\"segment\",\"params\":{\"field\":\"event.keyword\",\"size\":15,\"order\":\"desc\",\"orderBy\":\"1\",\"customLabel\":\"xAPI Verb\"}}],\"listeners\":{}}",
+  "uiStateJSON" : "{}",
+  "description" : "",
+  "version" : 1,
+  "kibanaSavedObjectMeta" : {
+    "searchSourceJSON" : "{\"index\":\"57604f53f552624300d9caa6\",\"query\":{\"query_string\":{\"query\":\"*\",\"analyze_wildcard\":true}},\"filter\":[]}"
+  },
+  "author" : "_default_",
+  "isTeacher" : false,
+  "isDeveloper" : true
+}
+```
+
+`ELASTICSEARCH_REST_ENDPOINT` could be obtained momentarly by logging in the [A2](https://github.com/e-ucm/a2) applications dashboard as an administrator (e.g. `root`, obtaining the password from the `.env` file where the RAGE Analytics launching script has been executed) and adding a new application with the following prefix `temporalelasticendpoint`, host `http://elastic5:9200` and fill the `Allow  anonymous requests` with `*`. 
+NOTE: This application exposes a free/uncontrolled endpoint directly to your ElasticSearch 5 database, which means that anybody could delete data from the database. Please remember to DELETE this application once the upgrade has been correctly performed to remove the access uncontrolled to the database.
 
 * If a teacher hasn't created any content for the system, only the developer then a full upgrade of the RAGE Analytics can be performed without problems.
 
