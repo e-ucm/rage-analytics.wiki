@@ -94,6 +94,8 @@ These changes related to creating a new `Class` are necessary due to changes on 
 
 
 
+***
+
 We are continuously working to improve the experiece of the system user when upgrading RAGE Analytics. We know some of the changes could be tedious and that's why we're developing a systematized system that would take care of most of the previously steps automatically, informing of changes that should be performed manually because they can't be automatized.
 
 
