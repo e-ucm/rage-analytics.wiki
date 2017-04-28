@@ -45,5 +45,7 @@ This means that maybe some user accounts have been created with different roles 
 ```
 and update the `Session` document corresponding to the session of this example with the field `"classId" : ObjectId("same Mongo DB Object Id that the previous class was created with")`
 
+These changes related to creating a new `Class` are necessary due to changes on the [Backend - Classes pull request](https://github.com/e-ucm/rage-analytics-backend/pull/78)
+
 
 
