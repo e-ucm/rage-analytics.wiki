@@ -35,3 +35,4 @@ Some [[alerts and warnings | Alerts and warnings]] can also be configured to be 
       * [[Teacher | Default visualizations teacher]]
       * [[Developer | Default visualizations developer]]
     * [[OpenLRS Dashboards]]
+  * **[[ Upgrading RAGE Analytics]]**
