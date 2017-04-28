@@ -59,6 +59,9 @@ POST <ELASTICSEARCH_REST_ENDPOINT>/.games<GAME_ID_OBTAINED_FROM_THE_FRONTEND_URL
 
 This changes are required due to the recent [Improves "searchSourceJSON.index" field for kibana visualizations to accept more complex configurations](https://github.com/e-ucm/rage-analytics-backend/commit/ce517673df9cc4f772b3f562951b4aa0400eadd3) changes in the backend.
 
+Furthermore the final format of the ending traces has changed in this [Traces converter updated, extensions saved in 'ext' subdocument](https://github.com/e-ucm/rage-analytics-backend/commit/cc5e3ca86c6499207b7fdf64e7a4471b21b1d9db) backend changes. Now everything that is not a "core" attribute of the trace it's considered an extensions and has been moves to a sub-object of the original trace under the key `ext`. For more information check out the (https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#step-2---collector-to-real-time).
+To change this we must identify each attribute that we send that is an "extension". To do this we must carefully (and consciously) see if the attribute from the trace belongs to the core attributes of a trace or is an extension. Then we must update all the visualisations (at each `.games<GAME_ID_OBTAINED_FROM_THE_FRONTEND_URL>` and `.kibana` ElasticSearch index) that use an uld version of an attribute field for the `ext.` prefix. This should be done for the visualisations from `.kibana` index that belong to the given <VERSION_ID> and also for every <SESSION_ID>, their `_id` field is `<VISUALISATION_NAME>_<VERSION_ID>` or `<VISUALISATION_NAME>_<SESSION_ID>`. The <VERSION_ID> value can be obtained from the frontend dashboard url when the developer goes inside the game created and <SESSION_ID> is obtained from the frontend dashboard when the teacher goes inside the created session.
+
 `ELASTICSEARCH_REST_ENDPOINT` could be obtained momentarly by logging in the [A2](https://github.com/e-ucm/a2) applications dashboard as an administrator (e.g. `root`, obtaining the password from the `.env` file where the RAGE Analytics launching script has been executed) and adding a new application with the following prefix `temporalelasticendpoint`, host `http://elastic5:9200` and fill the `Allow  anonymous requests` with `*`. 
 NOTE: This application exposes a free/uncontrolled endpoint directly to your ElasticSearch 5 database, which means that anybody could delete data from the database. Please remember to DELETE this application once the upgrade has been correctly performed to remove the access uncontrolled to the database.
 
@@ -93,6 +96,9 @@ and update the `Session` document corresponding to the session of this example w
 These changes related to creating a new `Class` are necessary due to changes on the [Backend - Classes pull request](https://github.com/e-ucm/rage-analytics-backend/pull/78)
 
 
+### CASE 3 - Upgrading RAGE with traces data!
+
+Here, after doing the previous steps, we must also update the current data (traces) inside each ElasticSearch index identified by <VERSION_IDs> and <SESSION_IDs> adding the values that are `extensions` to the `ext.` sub-document. For more information check (https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#step-2---collector-to-real-time).
 
 ***
 
