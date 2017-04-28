@@ -57,6 +57,8 @@ POST <ELASTICSEARCH_REST_ENDPOINT>/.games<GAME_ID_OBTAINED_FROM_THE_FRONTEND_URL
 }
 ```
 
+This changes are required due to the recent [Improves "searchSourceJSON.index" field for kibana visualizations to accept more complex configurations](https://github.com/e-ucm/rage-analytics-backend/commit/ce517673df9cc4f772b3f562951b4aa0400eadd3) changes in the backend.
+
 `ELASTICSEARCH_REST_ENDPOINT` could be obtained momentarly by logging in the [A2](https://github.com/e-ucm/a2) applications dashboard as an administrator (e.g. `root`, obtaining the password from the `.env` file where the RAGE Analytics launching script has been executed) and adding a new application with the following prefix `temporalelasticendpoint`, host `http://elastic5:9200` and fill the `Allow  anonymous requests` with `*`. 
 NOTE: This application exposes a free/uncontrolled endpoint directly to your ElasticSearch 5 database, which means that anybody could delete data from the database. Please remember to DELETE this application once the upgrade has been correctly performed to remove the access uncontrolled to the database.
 
@@ -70,7 +72,7 @@ NOTE: This application exposes a free/uncontrolled endpoint directly to your Ela
     * (NOT RECOMMENDED: REQUIRES ADVANCED KNOWLEDGE OF DOCKER AND MONGODB) Upgrade the system and, if you don't want to lose the `Session` (which shouldn't have any value at all since no data has gone through the system yet, if this is not the case go to CASE 3) you should:
       1. Create a new MongoDB collection called `classes` inside `analytics-backend` database
       2. Add a new document, for each `Session` that you have (only one session in this example) with the following format: 
-```json 
+```javascript 
 {
     "_id" : ObjectId("new unique MongoDB id"),
     "gameId" : ObjectId("the Mongo DB Object Id of the game the session belongs to"),
