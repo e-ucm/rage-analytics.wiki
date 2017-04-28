@@ -24,6 +24,26 @@ This means that maybe some user accounts have been created with different roles 
   * The teacher has created atleast new `Class` for the given game and (optionally) a new `Session` for the given class (previously created by the teacher). If the `Class` concept is available, this means that the version of the RAGE Analytics system has you have has the latest data model changes. In this case you are free to upgrade your system without conflicts or problems.
   * The teacher has created a `Session` for the given game created by the developer, but there is no such thing as a `Class` inbetween. In this case, it means the the version of your RAGE Analytics infrastructure is a very old one, you have two options:
     * (RECOMMENDED) Upgrade the system and lose the `Session`. This is recommended since there shouldn't be any relevant data within that system because no traces have been sent yet (if this is not the case, check out CASE 3). When the system is upgraded, the teacher should be able to create a new `Class` for the given game and then a new `Session` for that given class.
-    * (NOT RECOMMENDED: REQUIRES ADVANCED KNOWLEDGE OF DOCKER AND MONGODB) Upgrade the system and, if you don't want to lose the `Session` (which shouldn't have any value at all since no data has gone through the system yet, if this is not the case go to CASE 3) you should
+    * (NOT RECOMMENDED: REQUIRES ADVANCED KNOWLEDGE OF DOCKER AND MONGODB) Upgrade the system and, if you don't want to lose the `Session` (which shouldn't have any value at all since no data has gone through the system yet, if this is not the case go to CASE 3) you should:
+      1. Create a new MongoDB collection called `classes` inside `analytics-backend` database
+      2. Add a new document, for each `Session` that you have (only one session in this example) with the following format: 
+```json 
+{
+    "_id" : ObjectId("new unique MongoDB id"),
+    "gameId" : ObjectId("the Mongo DB Object Id of the game the session belongs to"),
+    "versionId" : ObjectId("the Mongo DB Object Id of the game version the session belongs to"),
+    "name" : "New Class Name",
+    "created" : ISODate("2017-04-03T12:45:47.297Z"),
+    "authors" : [ 
+        "username of the teacher that created the class"
+    ],
+    "teachers" : [ 
+        "username of the teacher that created the class"
+    ],
+    "students" : []
+}
+```
+and update the `Session` document corresponding to the session of this example with the field `"classId" : ObjectId("same Mongo DB Object Id that the previous class was created with")`
+
 
 
