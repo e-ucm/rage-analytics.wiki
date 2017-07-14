@@ -14,7 +14,7 @@ Rage-analytics is composed by several modules:
 
 Figure 2 comprises the architecture and technologies of RAGE Analytics:
 
-![architecture-3-style-unified-and-updated pptx 7](https://cloud.githubusercontent.com/assets/19714314/19107325/eede487c-8aeb-11e6-9b2a-7fd3184b14ec.png)
+![architecture-3-style-unified-and-updated pptx](https://user-images.githubusercontent.com/5657407/28160045-4a483136-67bf-11e7-941e-2db0cd786869.png)
 **Figure 2**.: overview of RAGE architecure and technologies. The client side contains the players, the analytics front-end (for students, teachers and developers) and the administration A2 front-end. A2 controls authentication and authorization of users and roles via a JSON Web Token. The different applications accessed via A2 include the analytics back-end, analysis and visualizations tools.
 
 Three main sides can be found:
