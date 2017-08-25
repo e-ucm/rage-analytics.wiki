@@ -1,6 +1,6 @@
 All statements sent by the tracker are saved in a Learning Record Store ([LRS](https://tincanapi.com/learning-record-store/)). OpenLRS is the implementation used by default.
 
-OpenLRS dashboards are visualizations created as a result of applying a simple analysis on the saved statements:
+OpenLRS dashboards are visualizations created as a result of applying a simple analysis on all saved statements collected in the server, regardless of game:
 
 ![lrs_analytics_firstaid](https://cloud.githubusercontent.com/assets/19714314/19187046/a3370e46-8c89-11e6-92bc-3bdccf2663a0.png)
 
