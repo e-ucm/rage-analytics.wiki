@@ -1,11 +1,11 @@
 ## Step by step guide
-Once the analytics server is installed and the framework running, you can start working with all the features it provides. Those features are divided for two roles: _Developer_ and _Teacher_. Notice that although the interface is aim to be used for both roles, its use is mainly for programmers. 
+Once the analytics server is installed and the framework running, you can start working with all the features it provides. Those features are divided for two roles: _[Developer](#Developer)_ and _[Teacher](#Teacher)_. Notice that although the interface is aim to be used for both roles, its use is mainly for programmers. 
 
 ### Developer
 
 1. If you do not have an account, sign up in the analytics front-end to create a developer account with username, email and password, selecting _Developer_ as role.
 1. With your account created, log in the analytics front-end.
-1. Once you’re logged, in the developer homepage, you can create games by using the Create a new Game formulary, which needs a game name.
+1. Once you’re logged, in the developer homepage, you can create games by using the _Create a new Game_ formulary, which needs a game name.
 
 ![developer](https://user-images.githubusercontent.com/19714314/30171616-c105b6a4-93f2-11e7-879e-10c5d0ffa921.png)
 
@@ -15,14 +15,15 @@ Once the analytics server is installed and the framework running, you can start 
 
 5. In the information tab you have the _Tracking Code_ and a small form to add more developers to your game, so they can manage too the game.
 6. The Alerts and Warnings setup has more specific configuration. Here you can set up certain assertions to trigger alerts or warnings when something happen. All the variables are analyzed for each player. More information in [[Alerts and warnings]]. For example:
- a. If you want to trigger a warning when one of your learners fails a Game, you have to add a warning like this:
+
+* If you want to trigger a warning when one of your learners fails a Game, you have to add a warning like this:
 
 ```javascript
 ( this.completed.level.MyGame.score < 0.5 )
 ```  
 ![warnings](https://user-images.githubusercontent.com/19714314/30171626-cb2738f6-93f2-11e7-9e57-e46dc97344fd.png)
 
- b. If you want to trigger a warning when something more complex happens, like, for example, a student that has failed more than the half of the alternatives (minimum 5 answers given), you have to add a warning like this:
+* If you want to trigger a warning when something more complex happens, like, for example, a student that has failed more than the half of the alternatives (minimum 5 answers given), you have to add a warning like this:
 
 ```javascript
 ( function(res){
@@ -57,9 +58,30 @@ Once the analytics server is installed and the framework running, you can start 
 1. If you do not have an account, sign up in the analytics front-end to create a teacher account with username, email and password, selecting _Teacher_ as role.
 1. With your account created, log in the analytics front-end.
 1. Choose the game to use from the list of available games.
-1. Create a new class by using the Create a new Class formulary which needs a class name or select an already-created class.
-1. Create a new activity by using the Create a new Activity formulary which needs a activity name, a game and a class, or select an already-create activity.
+1. Create a new class by using the _Create a new Class_ formulary which needs a class name or select an already-created class.
+1. Create a new activity by using the _Create a new Activity_ formulary which needs a activity name, a game and a class, or select an already-create activity.
 
-![](https://user-images.githubusercontent.com/19714314/30169850-cd88d8ca-93ed-11e7-81fc-2fab85c6a763.png)
+![main teacher](https://user-images.githubusercontent.com/19714314/30171677-eb2a41b6-93f2-11e7-80f9-55ee2cf76f6f.png)
 
-TO-DO
+6. Open the activity to start tracking students’ information (initial state for the activity will be _Closed_).
+7. If required, LTI can be configured from the class main view by typing the secret.
+8. If more teachers are involved in a class, they can be added from the class main view.
+
+![class view](https://user-images.githubusercontent.com/19714314/30171690-ef9199fc-93f2-11e7-9317-fc9217ebcd08.png)
+
+9. The activity main view provides information about the game (link and tracking code) in the _Information_ tab.
+
+![activity information](https://user-images.githubusercontent.com/19714314/30171696-f4aa0e1a-93f2-11e7-9d74-c856c28aabb5.png)
+
+10. In the _Students_ tab, teachers may allow (or disallowed, by default) anonymous users. A complete class may be added by uploading a class file. Also, specific students can be added to the activity.
+
+![activity students](https://user-images.githubusercontent.com/19714314/30171705-f9f1ef28-93f2-11e7-826a-1533de32b165.png)
+
+11. In the _Real Time_ tab, teachers will receive real time information tracked during the activity.
+
+* First, teaches can see the number of Alerts and Warnings triggered in the activity for each student.
+* Below, they can see the [[teacher visualizations | Default visualizations teacher]].
+
+![activity real time](https://user-images.githubusercontent.com/19714314/30171707-fb4906b8-93f2-11e7-86f5-8a7c49c1cf5a.png)
+
+
