@@ -3,6 +3,7 @@
   * **[[Home]]**
   * **[[Game developers Guide | Main game developer]]**
   * **[[Analytics developers Guide | Main analytics developer]]**
+  * **[[Analytics users Guide | Using the analytics interface]]**
   * **[[System Overview | Rage analytics Overview]]**
     * [[Installation Guide]]
     * [[QuickStart | Quickstart]]
