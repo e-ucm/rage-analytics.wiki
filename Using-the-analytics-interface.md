@@ -1,5 +1,5 @@
 ## Step by step guide
-Once the analytics server is installed and the framework running, you can start working with all the features it provides. Those features are divided for two roles: _[Developer](#Developer)_ and _[Teacher](#Teacher)_. Notice that although the interface is aim to be used for both roles, its use is mainly for programmers. 
+Once the analytics server is installed and the framework running, you can start working with all the features it provides. Those features are divided for two roles: _[Developer](#developer)_ and _[Teacher](#teacher)_. Notice that although the interface is aim to be used for both roles, its use is mainly for programmers. 
 
 ### Developer
 
@@ -83,5 +83,28 @@ Once the analytics server is installed and the framework running, you can start 
 * Below, they can see the [[teacher visualizations | Default visualizations teacher]].
 
 ![activity real time](https://user-images.githubusercontent.com/19714314/30171707-fb4906b8-93f2-11e7-86f5-8a7c49c1cf5a.png)
+
+## API Usage
+
+### Developer
+
+APIs are available for ![creating a game](http://e-ucm.github.io/rage-analytics-backend/#api-Games-PostGames) and for ![creating a game version](http://e-ucm.github.io/rage-analytics-backend/#api-Games-PostVersions).
+
+There are two possibilities:
+
+1. You can create only 1 game, and send all the traces to this game. The problem with this is that you have to make sure you tag every trace with an extension of, for example, which minigame has sent this trace. This way the Kibana dashboard will be a little bit of a mess unless you filter the traces.
+2. On the other hand, you can create a game for each game, and for each minigame. This way every dashboard will be useful by itself, with no need to filter:
+  * If you decide to do this, you have to provide each tracking code to each minigame.
+  * Remember also you have to create an activity for each minigame and class.
+
+### Teacher
+
+After creating a game, log in as teacher, and you create a class.
+
+* For creating a class you have to make a post with the class name as body `` {“name”: “activityname”, “gameId”: “ID”, “versionId”: “ID”, “classId”: “ID”} `` to https://analytics.beaconing.eu/api/proxy/gleaner/activities/  
+* Once you have the activity, you have to start the activity sending a post requesto to https://analytics.beaconing.eu/api/proxy/gleaner/activities/:activityId/:event. Here event can be start or end.
+
+
+
 
 
