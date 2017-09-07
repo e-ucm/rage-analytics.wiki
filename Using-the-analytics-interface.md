@@ -79,7 +79,7 @@ Once the analytics server is installed and the framework running, you can start 
 
 11. In the _Real Time_ tab, teachers will receive real time information tracked during the activity.
 
-* First, teaches can see the number of Alerts and Warnings triggered in the activity for each student.
+* First, teachers can see the number of Alerts and Warnings triggered in the activity for each student.
 * Below, they can see the [[teacher visualizations | Default visualizations teacher]].
 
 ![activity real time](https://user-images.githubusercontent.com/19714314/30171707-fb4906b8-93f2-11e7-86f5-8a7c49c1cf5a.png)
@@ -88,7 +88,7 @@ Once the analytics server is installed and the framework running, you can start 
 
 ### Developer
 
-APIs are available for ![creating a game](http://e-ucm.github.io/rage-analytics-backend/#api-Games-PostGames) and for ![creating a game version](http://e-ucm.github.io/rage-analytics-backend/#api-Games-PostVersions).
+APIs are available for [creating a game](http://e-ucm.github.io/rage-analytics-backend/#api-Games-PostGames) and for [creating a game version](http://e-ucm.github.io/rage-analytics-backend/#api-Games-PostVersions).
 
 There are two possibilities:
 
