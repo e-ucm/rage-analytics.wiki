@@ -9,9 +9,13 @@ Once the analytics server is installed and the framework running, you can start 
 
 ![developer](https://user-images.githubusercontent.com/19714314/30171616-c105b6a4-93f2-11e7-879e-10c5d0ffa921.png)
 
+**Figure 1**.: Developer home page with formulary to create games.
+
 4. After creating a game, the game configuration page with information as the _Tracking Code_ will be displayed.
 
 ![game guide](https://user-images.githubusercontent.com/19714314/30171621-c656735a-93f2-11e7-881e-83c93044aac8.png)
+
+**Figure 2**.: Information about a game for developers including tracking code.
 
 5. In the information tab you have the _Tracking Code_ and a small form to add more developers to your game, so they can manage too the game.
 6. The Alerts and Warnings setup has more specific configuration. Here you can set up certain assertions to trigger alerts or warnings when something happen. All the variables are analyzed for each player. More information in [[Alerts and warnings]]. For example:
@@ -22,6 +26,8 @@ Once the analytics server is installed and the framework running, you can start 
 ( this.completed.level.MyGame.score < 0.5 )
 ```  
 ![warnings](https://user-images.githubusercontent.com/19714314/30171626-cb2738f6-93f2-11e7-9e57-e46dc97344fd.png)
+
+**Figure 3**.: Warnings configuration requires a message and a condition.
 
 * If you want to trigger a warning when something more complex happens, like, for example, a student that has failed more than the half of the alternatives (minimum 5 answers given), you have to add a warning like this:
 
@@ -45,13 +51,19 @@ Once the analytics server is installed and the framework running, you can start 
 
 ![public game](https://user-images.githubusercontent.com/19714314/30171636-d13309f0-93f2-11e7-89c4-9ac70ef35447.png)
 
+**Figure 4**.: Option to make the game public.
+
 8. Analytics setup tab allows the developer to manage complex details about how the traces are going to be analyzed. As they are considered advanced configuration, we recommend you to read the wiki [[Analysis Configuration]].
 
 ![analytics setup](https://user-images.githubusercontent.com/19714314/30171652-dccc1928-93f2-11e7-8a65-6198e2cca873.png)
 
+**Figure 5**.: Analytics setup page.
+
 9. Finally, you have developer visualizations:
 
 ![developer real time](https://user-images.githubusercontent.com/19714314/30171672-e734df30-93f2-11e7-9656-dc4012e17abf.png)
+
+**Figure 6**.: Developer visualizations tab.
 
 ### Teacher
 
@@ -63,19 +75,27 @@ Once the analytics server is installed and the framework running, you can start 
 
 ![main teacher](https://user-images.githubusercontent.com/19714314/30171677-eb2a41b6-93f2-11e7-80f9-55ee2cf76f6f.png)
 
+**Figure 7**.: Teachers page to access available games, create classes and activities.
+
 6. Open the activity to start tracking students’ information (initial state for the activity will be _Closed_).
 7. If required, LTI can be configured from the class main view by typing the secret.
 8. If more teachers are involved in a class, they can be added from the class main view.
 
 ![class view](https://user-images.githubusercontent.com/19714314/30171690-ef9199fc-93f2-11e7-9317-fc9217ebcd08.png)
 
+**Figure 8**.: Class view where activities can be created, teachers can be added and LTI can be configured.
+
 9. The activity main view provides information about the game (link and tracking code) in the _Information_ tab.
 
 ![activity information](https://user-images.githubusercontent.com/19714314/30171696-f4aa0e1a-93f2-11e7-9d74-c856c28aabb5.png)
 
+**Figure 9**.: Information tab of the activity with information about the game including tracking code.
+
 10. In the _Students_ tab, teachers may allow (or disallowed, by default) anonymous users. A complete class may be added by uploading a class file. Also, specific students can be added to the activity.
 
 ![activity students](https://user-images.githubusercontent.com/19714314/30171705-f9f1ef28-93f2-11e7-826a-1533de32b165.png)
+
+**Figure 10**.: Students tab of the activity where teachers can allow anonymous users or include students or a complete class.
 
 11. In the _Real Time_ tab, teachers will receive real time information tracked during the activity.
 
@@ -83,6 +103,8 @@ Once the analytics server is installed and the framework running, you can start 
 * Below, they can see the [[teacher visualizations | Default visualizations teacher]].
 
 ![activity real time](https://user-images.githubusercontent.com/19714314/30171707-fb4906b8-93f2-11e7-86f5-8a7c49c1cf5a.png)
+
+**Figure 11**.: Real time tab of the activity where teachers can see alerts, warnings and visualizations displayed with the information tracked from students.
 
 ## API Usage
 
