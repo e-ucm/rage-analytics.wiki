@@ -5,13 +5,13 @@ Once the analytics server is installed and the framework running, you can start 
 
 1. If you do not have an account, sign up in the analytics front-end to create a developer account with username, email and password, selecting _Developer_ as role.
 1. With your account created, log in the analytics front-end.
-1. Once you’re logged, in the developer homepage, you can create games by using the _Create a new Game_ formulary, which needs a game name.
+1. Once you’re logged, in the developer homepage (Figure 1), you can create games by using the _Create a new Game_ formulary, which needs a game name.
 
 ![developer](https://user-images.githubusercontent.com/19714314/30171616-c105b6a4-93f2-11e7-879e-10c5d0ffa921.png)
 
 **Figure 1**.: Developer home page with formulary to create games.
 
-4. After creating a game, the game configuration page with information as the _Tracking Code_ will be displayed.
+4. After creating a game, the game configuration page with information as the _Tracking Code_ will be displayed (Figure 2).
 
 ![game guide](https://user-images.githubusercontent.com/19714314/30171621-c656735a-93f2-11e7-881e-83c93044aac8.png)
 
@@ -20,7 +20,7 @@ Once the analytics server is installed and the framework running, you can start 
 5. In the information tab you have the _Tracking Code_ and a small form to add more developers to your game, so they can manage too the game.
 6. The Alerts and Warnings setup has more specific configuration. Here you can set up certain assertions to trigger alerts or warnings when something happen. All the variables are analyzed for each player. More information in [[Alerts and warnings]]. For example:
 
-* If you want to trigger a warning when one of your learners fails a Game, you have to add a warning like this:
+* If you want to trigger a warning when one of your learners fails a Game (Figure 3), you have to add a warning like this:
 
 ```javascript
 ( this.completed.level.MyGame.score < 0.5 )
@@ -47,19 +47,19 @@ Once the analytics server is installed and the framework running, you can start 
 
 ```  
 
-7. Also, in the Alerts and Warning Setup, you have a checkbox that allows you to set the game as public game, so the teachers can create activities for their classes using this game. **If you don’t active this option, the game will be only accessible to you as developer. Teachers won't be able to use it.**
+7. Also, in the Alerts and Warning Setup, you have a checkbox that allows you to set the game as public game (Figure 4), so the teachers can create activities for their classes using this game. **If you don’t active this option, the game will be only accessible to you as developer. Teachers won't be able to use it.**
 
 ![public game](https://user-images.githubusercontent.com/19714314/30171636-d13309f0-93f2-11e7-89c4-9ac70ef35447.png)
 
 **Figure 4**.: Option to make the game public.
 
-8. Analytics setup tab allows the developer to manage complex details about how the traces are going to be analyzed. As they are considered advanced configuration, we recommend you to read the wiki [[Analysis Configuration]].
+8. Analytics setup tab (Figure 5) allows the developer to manage complex details about how the traces are going to be analyzed. As they are considered advanced configuration, we recommend you to read the wiki [[Analysis Configuration]].
 
 ![analytics setup](https://user-images.githubusercontent.com/19714314/30171652-dccc1928-93f2-11e7-8a65-6198e2cca873.png)
 
 **Figure 5**.: Analytics setup page.
 
-9. Finally, you have developer visualizations:
+9. Finally, you have developer visualizations (Figure 6):
 
 ![developer real time](https://user-images.githubusercontent.com/19714314/30171672-e734df30-93f2-11e7-9656-dc4012e17abf.png)
 
@@ -69,35 +69,35 @@ Once the analytics server is installed and the framework running, you can start 
 
 1. If you do not have an account, sign up in the analytics front-end to create a teacher account with username, email and password, selecting _Teacher_ as role.
 1. With your account created, log in the analytics front-end.
-1. Choose the game to use from the list of available games.
-1. Create a new class by using the _Create a new Class_ formulary which needs a class name or select an already-created class.
-1. Create a new activity by using the _Create a new Activity_ formulary which needs a activity name, a game and a class, or select an already-create activity.
+1. Choose the game to use from the list of available games (Figure 7).
+1. Create a new class by using the _Create a new Class_ formulary which needs a class name or select an already-created class (Figure 7).
+1. Create a new activity by using the _Create a new Activity_ formulary which needs a activity name, a game and a class, or select an already-create activity (Figure 7).
 
 ![main teacher](https://user-images.githubusercontent.com/19714314/30171677-eb2a41b6-93f2-11e7-80f9-55ee2cf76f6f.png)
 
 **Figure 7**.: Teachers page to access available games, create classes and activities.
 
-6. Open the activity to start tracking students’ information (initial state for the activity will be _Closed_).
-7. If required, LTI can be configured from the class main view by typing the secret.
-8. If more teachers are involved in a class, they can be added from the class main view.
+6. Open the activity to start tracking students’ information (initial state for the activity will be _Closed_, see Figure 7).
+7. If required, LTI can be configured from the class main view by typing the secret (Figure 8).
+8. If more teachers are involved in a class, they can be added from the class main view (Figure 8).
 
 ![class view](https://user-images.githubusercontent.com/19714314/30171690-ef9199fc-93f2-11e7-9317-fc9217ebcd08.png)
 
 **Figure 8**.: Class view where activities can be created, teachers can be added and LTI can be configured.
 
-9. The activity main view provides information about the game (link and tracking code) in the _Information_ tab.
+9. The activity main view (Figure 9) provides information about the game (link and tracking code) in the _Information_ tab.
 
 ![activity information](https://user-images.githubusercontent.com/19714314/30171696-f4aa0e1a-93f2-11e7-9d74-c856c28aabb5.png)
 
 **Figure 9**.: Information tab of the activity with information about the game including tracking code.
 
-10. In the _Students_ tab, teachers may allow (or disallowed, by default) anonymous users. A complete class may be added by uploading a class file. Also, specific students can be added to the activity.
+10. In the _Students_ tab (Figure 10), teachers may allow (or disallowed, by default) anonymous users. A complete class may be added by uploading a class file. Also, specific students can be added to the activity.
 
 ![activity students](https://user-images.githubusercontent.com/19714314/30171705-f9f1ef28-93f2-11e7-826a-1533de32b165.png)
 
 **Figure 10**.: Students tab of the activity where teachers can allow anonymous users or include students or a complete class.
 
-11. In the _Real Time_ tab, teachers will receive real time information tracked during the activity.
+11. In the _Real Time_ tab (Figure 11), teachers will receive real time information tracked during the activity.
 
 * First, teachers can see the number of Alerts and Warnings triggered in the activity for each student.
 * Below, they can see the [[teacher visualizations | Default visualizations teacher]].
