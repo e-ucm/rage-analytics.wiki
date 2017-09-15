@@ -13,7 +13,7 @@ If you have been updating manually the rage-analytics images (specially rage-ana
 To execute the automatic upgrade, we have to:
 
 1. Log into rage-analytics-backend with a shell: `./rage-analytics.sh shell back`
-2. Execute the upgrade script from the docker container: 'npm run upgrade' which will perform all the steps described below wutomatically. The current version of the databases (ElasticSearch and MongoDB) will be detected and the necessary steps to perform the upgrading will be triggered.
+2. Execute the upgrade script from the docker container: `npm run upgrade` which will perform all the steps described below wutomatically. The current version of the databases (ElasticSearch and MongoDB) will be detected and the necessary steps to perform the upgrading will be triggered.
 3. Wait untill the upgrade finishes successfully (it might take a couple of minutes) depending on the amount of raw data available in the databases (ElasticSearch and MongoDB)
 4. If the update couldn't be performed, the automatic upgrading has an automatically triggered reverting system in case something goes wrong during the upgrade, which will guarantee a certain layer of security in case the automatic upgrade module fails.
 
