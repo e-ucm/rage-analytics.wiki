@@ -4,7 +4,22 @@ For this reasons, since the data model of the traces and the data model of the m
 
 The following docummentation aims to highlight the major area of interest (data models) that are subject to changes from our experience when new releases are made. Also, to guide the reader if a system upgrade is required to be conscious that there might be some breaking changes, and their consequences.
 
-The main factor to consider when upgrading the RAGE Analytics system is the amount of data the old version has.
+## Automatic
+
+We have been working hard on developing an automatic upgrading module designed to perform all the different cases detailed below automatically. 
+
+If you have been updating manually the rage-analytics images (specially rage-analytics-backend and/or A2) there's a high chance that you might need to upgrade your data (if available).
+
+To execute the automatic upgrade, we have to:
+
+1. Log into rage-analytics-backend with a shell: `./rage-analytics.sh shell back`
+2. Execute the upgrade script from the docker container: 'npm run upgrade' which will perform all the steps described below wutomatically. The current version of the databases (ElasticSearch and MongoDB) will be detected and the necessary steps to perform the upgrading will be triggered.
+3. Wait untill the upgrade finishes successfully (it might take a couple of minutes) depending on the amount of raw data available in the databases (ElasticSearch and MongoDB)
+4. If the update couldn't be performed, the automatic upgrading has an automatically triggered reverting system in case something goes wrong during the upgrade, which will guarantee a certain layer of security in case the automatic upgrade module fails.
+
+## Manual
+
+The main factor to consider when upgrading the RAGE Analytics manually system is the amount of data the old version has.
 Depending on how much data the system that is going to be upgraded has we might need to do some major changes or not worry at all. We have layed out the three possible cases hierarchically.
 
 ### CASE 1 - Upgrading RAGE Analytics without data always works!
