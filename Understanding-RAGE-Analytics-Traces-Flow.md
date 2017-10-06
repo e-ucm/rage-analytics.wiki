@@ -18,8 +18,8 @@
 
 ## General flow of data
 
-* **Step 1.** The [[RAGE Analytics Tracker | Tracker]] sends xAPI formatted [xapi-seriousgames](https://github.com/e-ucm/xapi-seriousgames) traces from the client side (generally speaking because a student is playing a game, but the tracker can also be used to send traces directly from a test environment for testing purposes).
-* **Step 2.** The [[RAGE Analytics Back-end Collector | Back-end-Overview]] receives the sent traces. The xAPI formatted data is parsed into a simple JSON format with some minor additions (considering the traces are following the correct xAPI format) and sent to a Kafka topic.
+* **Step 1.** The [[RAGE Analytics Tracker | Tracker]] sends [xAPI-serious games](https://github.com/e-ucm/xapi-seriousgames) traces from the client side. This generally happens while students play tracking-enabled games; but can also be used from a test environment to test the tracker and analytics.
+* **Step 2.** The [[RAGE Analytics Back-end Collector | Back-end-Overview]] receives the sent traces. The xAPI-formatted data is parsed into a simple-JSON format with some minor additions (assuming that traces are following the correct xAPI format) and sent to a Kafka topic.
 * **Step 3.** The [[RAGE Analytics Real-time | Real-time-Overview]] pulls the simple-JSON data from the Kafka topic. Composes the real-time state information per player (analysis) and stores the data in two ElasticSearch indices. This data is used to create dashboards. To sumarize the Inputs/Outputs of this step:
     * Kafka (Input): Kafka partition (identified by the `sessionId`) containing the data from step 2.
     * ElasticSearch (output 1): index (identified by `sessionId`) containing the sanitized traces for Kibana visualizations (step 4).
