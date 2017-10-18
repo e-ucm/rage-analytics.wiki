@@ -9,21 +9,21 @@ A flow of traces conform the input of the analysis with the following format:
 ```json
 {
 
-  “statement”: “xAPI statement object collected”,
+   "statement": "xAPI statement object collected",
 
-   “gameId”: “identifier of the game in case is needed for the analysis”,
+   "gameId": "identifier of the game in case is needed for the analysis",
 
-   “versionId”: “identifier of the version in case is needed for the analysis”,
+   "versionId": "identifier of the version in case is needed for the analysis",
 
-   “classId”: “identifier of the class in case is needed for the analysis”,
+   "classId": "identifier of the class in case is needed for the analysis",
 
-   “activityId”: “identifier of the activity in case is needed for the analysis”,
+   "activityId": "identifier of the activity in case is needed for the analysis",
 
-   “gameplayId”: “identifier of the player gameplay in case is needed for the analysis”,
+   "gameplayId": "identifier of the player gameplay in case is needed for the analysis",
 
-   “session”: “the current attempt count of the gameplay”,
+   "session": "the current attempt count of the gameplay",
 
-   “out”: “flattened JSON object from the xAPI Statement”
+   "out": "flattened JSON object from the xAPI Statement"
 
 }
 ```
@@ -39,23 +39,23 @@ List of traces with the same format as the IN flow but with an additional field
 ```json
 {
 
-  “statement”: “xAPI statement object collected”,
+   "statement": "xAPI statement object collected",
 
-   “gameId”: “identifier of the game in case is needed for the analysis”,
+   "gameId": "identifier of the game in case is needed for the analysis",
 
-   “versionId”: “identifier of the version in case is needed for the analysis”,
+   "versionId": "identifier of the version in case is needed for the analysis",
 
-   “classId”: “identifier of the class in case is needed for the analysis”,
+   "classId": "identifier of the class in case is needed for the analysis",
 
-   “activityId”: “identifier of the activity in case is needed for the analysis”,
+   "activityId": "identifier of the activity in case is needed for the analysis",
 
-   “gameplayId”: “identifier of the player gameplay in case is needed for the analysis”,
+   "gameplayId": "identifier of the player gameplay in case is needed for the analysis",
 
-   “session”: “the current attempt count of the gameplay”,
+   "session": "the current attempt count of the gameplay",
 
-   “out”: “flattened JSON object from the xAPI Statement”,
+   "out": "flattened JSON object from the xAPI Statement",
 
-   “stored”: “timestamp of the moment the document has been stored”
+   "stored": "timestamp of the moment the document has been stored"
 
 }
 ```
