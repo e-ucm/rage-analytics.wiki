@@ -154,7 +154,7 @@ List of traces with the same format as the IN flow but with an additional field
 ...
 ```
 
-Real Time Analysis per Activity associated to a Game
+**Real Time Analysis per Activity associated to a Game**
 
 As a final remark we should note that the real-time analysis is executed every time we create a new activity. An activity is a high level abstraction managed by the teacher. An activity is links a game with a class, e.g. “my students participate in this activity playing a specific game”. To better understand what high level abstractions the teacher manages as well as the developer, please check the below figure:
 
