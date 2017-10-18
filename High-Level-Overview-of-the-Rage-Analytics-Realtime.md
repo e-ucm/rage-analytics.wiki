@@ -160,4 +160,4 @@ As a final remark we should note that the real-time analysis is executed every t
 
 ![image2](https://user-images.githubusercontent.com/5658058/31728694-452d4f5a-b42d-11e7-9ab7-d7a6e9b61cc6.png)
 
-For further details, check the in-depth [Low Level Backend 2.0 Overview](https://www.google.com/url?q=https://docs.google.com/document/d/1cGfj8lEn_qUbfjavE8dreGlfs77y2j3VLsZ1nnufUUA/edit&sa=D&ust=1508344658417000&usg=AFQjCNG6Tk6shv3JdagneG6mQiY1oY6jDA) 
+For further details, check the in-depth [[Detailed Overview of the Rage Analytics Realtime]].
