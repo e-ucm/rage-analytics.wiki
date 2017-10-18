@@ -2,7 +2,7 @@ A High Level Overview of the data model for the Backend 2.0 infrastructure is re
 
 ![image1](https://user-images.githubusercontent.com/5658058/31728693-450e109a-b42d-11e7-9da9-d1aa36114606.png)
 
-IN:
+**IN:**
 
 A flow of traces conform the input of the analysis with the following format:
 
@@ -26,14 +26,15 @@ A flow of traces conform the input of the analysis with the following format:
 
 }
 
-OUT:
+**OUT:**
 
 The output of the default analysis is composed by two streams:
 
-Historical Traces Logs:
+**Historical Traces Logs:**
 
 List of traces with the same format as the IN flow but with an additional field “stored”:
 
+```json
 {
 
   “statement”: “xAPI statement object collected”,
@@ -55,11 +56,13 @@ List of traces with the same format as the IN flow but with an additional field
    “stored”: “timestamp of the moment the document has been stored”
 
 }
+```
 
-Current Gameplay State:
+**Current Gameplay State:**
 
         List of documents, one document per player. A snapshot of the current state (aggregated core xAPI Serious Games Profile attributes)  of the behaviour of each player is stored with the following format:
 
+```json
 {
 
         "gameplayId": "123432234...",
@@ -217,6 +220,7 @@ Current Gameplay State:
         }
 
 }
+```
 
 Real Time Analysis per Activity associated to a Game
 
@@ -224,4 +228,4 @@ As a final remark we should note that the real-time analysis is executed every t
 
 ![image2](https://user-images.githubusercontent.com/5658058/31728694-452d4f5a-b42d-11e7-9ab7-d7a6e9b61cc6.png)
 
-For further details, check the in-depth Low Level Backend 2.0 Overview: [https://docs.google.com/document/d/1cGfj8lEn\_qUbfjavE8dreGlfs77y2j3VLsZ1nnufUUA/edit](https://www.google.com/url?q=https://docs.google.com/document/d/1cGfj8lEn_qUbfjavE8dreGlfs77y2j3VLsZ1nnufUUA/edit&sa=D&ust=1508344658417000&usg=AFQjCNG6Tk6shv3JdagneG6mQiY1oY6jDA) 
+For further details, check the in-depth [Low Level Backend 2.0 Overview](https://www.google.com/url?q=https://docs.google.com/document/d/1cGfj8lEn_qUbfjavE8dreGlfs77y2j3VLsZ1nnufUUA/edit&sa=D&ust=1508344658417000&usg=AFQjCNG6Tk6shv3JdagneG6mQiY1oY6jDA) 
