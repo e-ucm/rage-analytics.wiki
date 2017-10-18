@@ -1,6 +1,6 @@
 A High Level Overview of the data model for the Backend 2.0 infrastructure is represented in the following figure:
 
-![](images/image1.png)
+![image1](https://user-images.githubusercontent.com/5658058/31728693-450e109a-b42d-11e7-9da9-d1aa36114606.png)
 
 IN:
 
@@ -222,6 +222,6 @@ Real Time Analysis per Activity associated to a Game
 
 As a final remark we should note that the real-time analysis is executed every time we create a new activity. An activity is a high level abstraction managed by the teacher. An activity is links a game with a class, e.g. “my students participate in this activity playing a specific game”. To better understand what high level abstractions the teacher manages as well as the developer, please check the below figure:
 
-![](images/image2.png)
+![image2](https://user-images.githubusercontent.com/5658058/31728694-452d4f5a-b42d-11e7-9ab7-d7a6e9b61cc6.png)
 
 For further details, check the in-depth Low Level Backend 2.0 Overview: [https://docs.google.com/document/d/1cGfj8lEn\_qUbfjavE8dreGlfs77y2j3VLsZ1nnufUUA/edit](https://www.google.com/url?q=https://docs.google.com/document/d/1cGfj8lEn_qUbfjavE8dreGlfs77y2j3VLsZ1nnufUUA/edit&sa=D&ust=1508344658417000&usg=AFQjCNG6Tk6shv3JdagneG6mQiY1oY6jDA) 
