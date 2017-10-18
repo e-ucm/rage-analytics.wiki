@@ -6,6 +6,7 @@ A High Level Overview of the data model for the Backend 2.0 infrastructure is re
 
 A flow of traces conform the input of the analysis with the following format:
 
+```json
 {
 
   “statement”: “xAPI statement object collected”,
@@ -25,6 +26,7 @@ A flow of traces conform the input of the analysis with the following format:
    “out”: “flattened JSON object from the xAPI Statement”
 
 }
+```
 
 **OUT:**
 
