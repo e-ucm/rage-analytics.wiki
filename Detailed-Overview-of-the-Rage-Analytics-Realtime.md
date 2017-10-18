@@ -54,11 +54,11 @@ Following the traces flow we can observe three main stages:
 
 1.  Analysis Output: The output of the enriched traces analyzed to produce a result. The result may vary depending on the type of analysis. Described below is the output of the three different predefined analysis available at the moment:
 
--   default: This analysis is available by default, hence the name. It performs two outputs, (1) for the Kibana Dashboard and (2) aggregated traces for the Alerts & Warnings Management:
+    -   default: This analysis is available by default, hence the name. It performs two outputs, (1) for the Kibana Dashboard and (2) aggregated traces for the Alerts & Warnings Management:
 
-1.  Kibana Dashboards: In order to interpret the data correctly Kibana Dashboards require an ElasticSearch index named by the activityId with a list documents (xAPI Statements). The output is an index named activityId with a list of the enriched documents from stage 2.
-2.  Alerts & Warnings: Triggered when certain conditions are fulfilled. The name of this index is composed of results- prefix and the activityId, i.e. results-activityId.The index is composed on the current state of each player (identified by a gameplayId). An in-depth description about the format of the documents in this index can be viewed at the Compute the real-time gameplay state for the [Alerts and Warnings System](https://www.google.com/url?q=https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow%2332-compute-the-real-time-gameplay-state-for-the-alerts-and-warnings-system&sa=D&ust=1508343880338000&usg=AFQjCNGcsV5lltQlAF2ubb-K3NtjST6lFw). 
+        1.  Kibana Dashboards: In order to interpret the data correctly Kibana Dashboards require an ElasticSearch index named by the activityId with a list documents (xAPI Statements). The output is an index named activityId with a list of the enriched documents from stage 2.
+        2.  Alerts & Warnings: Triggered when certain conditions are fulfilled. The name of this index is composed of results- prefix and the activityId, i.e. results-activityId.The index is composed on the current state of each player (identified by a gameplayId). An in-depth description about the format of the documents in this index can be viewed at the Compute the real-time gameplay state for the [Alerts and Warnings System](https://www.google.com/url?q=https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow%2332-compute-the-real-time-gameplay-state-for-the-alerts-and-warnings-system&sa=D&ust=1508343880338000&usg=AFQjCNGcsV5lltQlAF2ubb-K3NtjST6lFw). 
 
--   thomas-kilmann: Certain Kibana visualizations require an additional analysis. This analysis is performed by this analysis and is stored in the thomas-kilmann-activityId ElasticSearch index.
--   mean: This analysis computes the mean of certain attributes of the initial xAPI Statement.
+    -   thomas-kilmann: Certain Kibana visualizations require an additional analysis. This analysis is performed by this analysis and is stored in the thomas-kilmann-activityId ElasticSearch index.
+    -   mean: This analysis computes the mean of certain attributes of the initial xAPI Statement.
 
