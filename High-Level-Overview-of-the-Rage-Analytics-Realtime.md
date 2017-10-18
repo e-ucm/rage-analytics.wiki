@@ -64,164 +64,94 @@ List of traces with the same format as the IN flow but with an additional field
 
         List of documents, one document per player. A snapshot of the current state (aggregated core xAPI Serious Games Profile attributes)  of the behaviour of each player is stored with the following format:
 
-```json
+```
 {
-
-        "gameplayId": "123432234...",
-
-        "name": "wild-grey-fox",
-
-        "progressed": { // progressed xAPI verb
-
-            "level": { // level xAPI activity type
-
-                "DolorToracico": {
-
-                    "progress": 1
-
-                }
-
-            },
-
-            "serious-game": { // serious-game xAPI activity type
-
-                "JuegoCompleto": {
-
-                    "progress": 1
-
-                }
-
-            }
-
-        },
-
-        "selected": { // selected xAPI verb
-
-            "menu": { // menu xAPI activity type
-
-                "Inicio": {
-
-                    "Atragantamiento": 1,
-
-                    "Inconsciente": 1,
-
-                    "DolorToracico": 1
-
-                }
-
-            },
-
-            "alternative": { // alternative xAPI activity type
-
-                "ComoAsistir": {
-
-                    "DolorToracico": 1
-
-                }
-
-            },
-
-            "question": { // question xAPI activity type
-
-                "INCQueSucede": {
-
-                    "Un hombre está inconsciente en el suelo": 1,
-
-                    "Hay un tio tirado en el suelo": 1
-
-                }
-
-            }
-
-        },
-
-        "initialized": { // initialized xAPI verb
-
-            "level": { // level xAPI activity type
-
-                "Atragantamiento": 1,
-
-                "Inconsciente": 1,
-
-                "DolorToracico": 1
-
-            },
-
-            "serious-game": { // serious-game xAPI activity type
-
-                "JuegoCompleto": 3
-
-            }
-
-        },
-
-        "interacted": { // interacted xAPI verb
-
-            "non-player-character": { // non-player-character xAPI activity type
-
-                "Persona": 2,
-
-                "Victima": 7
-
-            }
-
-        },
-
-        "accessed": { // accessed xAPI verb
-
-            "cutscene": { // cutscene xAPI activity type
-
-                "VideoInciarTos": 1
-
-            },
-
-            "area": { // area xAPI activity type
-
-                "FinAtragantamiento": 1
-
-            }
-
-        },
-
-        "skipped": { // skipped xAPI verb
-
-            "cutscene": { // cutscene xAPI activity type
-
-                "VideoInciarTos": 1
-
-            }
-
-        },
-
-        "completed": { // completed xAPI verb
-
-            "level": { // level xAPI activity type
-
-                "DolorToracico": {
-
-                    "success": true,
-
-                    "score": 0.4
-
-                }
-
-            },
-
-            "serious-game": { // serious-game xAPI activity type
-
-                "JuegoCompleto": {
-
-                    "success": true,
-
-                    "score": 0.6666667
-
-                }
-
-            }
-
-        }
-
-}
+        "gameplayId": "123432234...",
+        "name": "wild-grey-fox",
+        "progressed": { // progressed xAPI verb
+            "level": { // level xAPI activity type
+                "DolorToracico": {
+                    "progress": 1
+                }
+            },
+            "serious-game": { // serious-game xAPI activity type
+                "JuegoCompleto": {
+                    "progress": 1
+                }
+            }
+        },
+        "selected": { // selected xAPI verb
+            "menu": { // menu xAPI activity type
+                "Inicio": {
+                    "Atragantamiento": 1,
+                    "Inconsciente": 1,
+                    "DolorToracico": 1
+                }
+            },
+            "alternative": { // alternative xAPI activity type
+                "ComoAsistir": {
+                    "DolorToracico": 1
+                }
+            },
+            "question": { // question xAPI activity type
+                "INCQueSucede": {
+                    "Un hombre está inconsciente en el suelo": 1,
+                    "Hay un tio tirado en el suelo": 1
+                }
+            }
+        },
+        "initialized": { // initialized xAPI verb
+            "level": { // level xAPI activity type
+                "Atragantamiento": 1,
+                "Inconsciente": 1,
+                "DolorToracico": 1
+            },
+            "serious-game": { // serious-game xAPI activity type
+                "JuegoCompleto": 3
+            }
+        },
+        "interacted": { // interacted xAPI verb
+            "non-player-character": { // non-player-character xAPI activity type
+                "Persona": 2,
+                "Victima": 7
+            }
+        },
+        "accessed": { // accessed xAPI verb
+            "cutscene": { // cutscene xAPI activity type
+                "VideoInciarTos": 1
+            },
+            "area": { // area xAPI activity type
+                "FinAtragantamiento": 1
+            }
+        },
+        "skipped": { // skipped xAPI verb
+            "cutscene": { // cutscene xAPI activity type
+                "VideoInciarTos": 1
+            }
+        },
+        "completed": { // completed xAPI verb
+            "level": { // level xAPI activity type
+                "DolorToracico": {
+                    "success": true,
+                    "score": 0.4
+                }
+            },
+            "serious-game": { // serious-game xAPI activity type
+                "JuegoCompleto": {
+                    "success": true,
+                    "score": 0.6666667
+                }
+            }
+        }
+},
+{
+        "gameplayId": "3214325345...",
+        // Player 2 data...
+        ... 
+},
+
+// Another player's data...
+...
 ```
 
 Real Time Analysis per Activity associated to a Game
