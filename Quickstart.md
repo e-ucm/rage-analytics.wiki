@@ -36,7 +36,7 @@ Roles are defined as follows:
 
 ### Developer steps
 
-1. Create a game and make it public (see Figure 4). 
+1. Create a game (see Figure 4) and **make it public** for teachers to see it, otherwise only you as a developer will be able to see the game (see Figure 5). 
 
 2. Set up the provided [[Tracking code]], the game link and `collectorHost` values.
 
@@ -52,9 +52,13 @@ Roles are defined as follows:
 
 **Figure 4**.: developers can add a new game from the front-end. 
 
+![image](https://user-images.githubusercontent.com/19714314/30171636-d13309f0-93f2-11e7-89c4-9ac70ef35447.png)
+
+**Figure 5**.: developers need to make games public for teachers to be able to see them.
+
 ### Teacher steps
 
-1. Create a class for a game (see Figure 5). 
+1. Create a class for a game (see Figure 6). 
 
 2. [[Set up a class]].
 
@@ -62,11 +66,11 @@ Roles are defined as follows:
 
 ![image](https://cloud.githubusercontent.com/assets/5658058/10537265/d825ba24-73f0-11e5-918f-3daf47a119aa.png) 
 
-**Figure 5**.: teachers can set-up a new class from the front-end.
+**Figure 6**.: teachers can set-up a new class from the front-end.
 
 ### Student steps
 
-1. Play the game, available when you log in.
+1. Play the game, available when you log in or, without log in, with the game provided by teachers (in this case, teachers will need to allow anonymous users to track data from).
 
 ## Other info
 
