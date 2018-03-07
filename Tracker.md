@@ -37,10 +37,10 @@ A **gameplay** is the flow of interactions that a player performs over these gam
 
 The main types of game objects supported are:
 
-* [Completable](https://github.com/e-ucm/unity-tracker/blob/master/Tracker/Format/CompletableTracker.cs)
-* [Accessible](https://github.com/e-ucm/unity-tracker/blob/master/Tracker/Format/AccessibleTracker.cs)
-* [Alternative](https://github.com/e-ucm/unity-tracker/blob/master/Tracker/Format/AlternativeTracker.cs)
-* [TrackedGameObject](https://github.com/e-ucm/unity-tracker/blob/master/Tracker/Format/GameObjectTracker.cs)
+* [Completable](https://github.com/e-ucm/csharp-tracker/blob/c1f11ba7f69bd93f525aca4237a397d93afb3193/TrackerAsset/Interfaces/CompletableTracker.cs)
+* [Accessible](https://github.com/e-ucm/csharp-tracker/blob/c1f11ba7f69bd93f525aca4237a397d93afb3193/TrackerAsset/Interfaces/AccessibleTracker.cs)
+* [Alternative](https://github.com/e-ucm/csharp-tracker/blob/c1f11ba7f69bd93f525aca4237a397d93afb3193/TrackerAsset/Interfaces/AlternativeTracker.cs)
+* [GameObject](https://github.com/e-ucm/csharp-tracker/blob/c1f11ba7f69bd93f525aca4237a397d93afb3193/TrackerAsset/Interfaces/GameObjectTracker.cs)
 
 ## Implementations
 
