@@ -52,7 +52,7 @@ Following the traces flow we can observe three main stages:
 }
 ```
 
-1.  Analysis Output: The output of the enriched traces analyzed to produce a result. The result may vary depending on the type of analysis. Described below is the output of the three different predefined analysis available at the moment:
+3.  Analysis Output: The output of the enriched traces analyzed to produce a result. The result may vary depending on the type of analysis. Described below is the output of the three different predefined analysis available at the moment:
 
     -   default: This analysis is available by default, hence the name. It performs two outputs, (1) for the Kibana Dashboard and (2) aggregated traces for the Alerts & Warnings Management:
 
