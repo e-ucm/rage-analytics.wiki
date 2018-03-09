@@ -8,6 +8,7 @@
     * [[Installation Guide]]
     * [[QuickStart | Quickstart]]
   * **[[Tracker]]**
+    * [[Experience API (xAPI) Statements]]
   * **[[Game Storage Server | Game storage server]]**
   * **[[A2 | A2 Overview]]**
     * [[Administration view | A2 Admin view]]
