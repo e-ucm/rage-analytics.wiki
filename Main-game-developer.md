@@ -39,6 +39,7 @@ To generate traces from your game, you can integrate one of the available [track
     * [[Installation Guide]]
     * [[QuickStart | Quickstart]]
   * **[[Tracker]]**
+    * [[Experience API (xAPI) Statements]]
   * **[[Game Storage Server | Game storage server]]**
   * **[[Analytics Front-end | Front end Overview]]**
     * [[Analysis configuration]]
