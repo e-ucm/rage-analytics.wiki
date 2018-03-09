@@ -22,6 +22,7 @@ Some [[alerts and warnings | Alerts and warnings]] can also be configured to be 
     * [[Installation Guide]]
     * [[QuickStart | Quickstart]]
   * **[[Tracker]]**
+    * [[Experience API (xAPI) Statements]]
   * **[[Analytics Real-time | Real time Overview]]**
     * [[Alerts and warnings]]
   * **[[Analytics Front-end | Front end Overview]]**
