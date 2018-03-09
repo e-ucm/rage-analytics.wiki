@@ -13,6 +13,7 @@ Complete information about the system can be found here.
     * [[Installation Guide]]
     * [[QuickStart | Quickstart]]
   * **[[Tracker]]**
+    * [[Experience API (xAPI) Statements]]
   * **[[Game Storage Server | Game storage server]]**
   * **[[A2 | A2 Overview]]**
     * [[Administration view | A2 Admin view]]
@@ -32,6 +33,8 @@ Complete information about the system can be found here.
       * [3.Real-time, from Kafka to Elasticsearch](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#step-3---realtime-from-kafka-to-elasticsearch)
     * [[Default real-time analysis | Default realtime analysis]]
     * [[Alerts and warnings]]
+    * [[Detailed Overview of the Rage Analytics Realtime]]
+    * [[High Level Overview of the Rage Analytics Realtime]]
   * **[[Analytics Front-end | Front end Overview]]**
     * [[Analysis configuration]]
       * [1.Select the analysis](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#select-the-analysis)
