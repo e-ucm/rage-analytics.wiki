@@ -4,57 +4,58 @@ The architecture has several components related to each other, that can be acces
 
 ## Game
 
-Games can be created by developers and updated or removed only for those who created them.
+Games can be created by developers and updated or removed only for those who created them. The list of all available games can be obtained by all users.
 
 ### Fields
 
-* title
-* created
-* authors
-* public
-* developers
-* deleted
+* `title`
+* `created`
+* `authors`
+* `link`
+* `public`
+* `developers`
+* `deleted`
 
 ## Version
 
-Games may have different versions. Each version is associated with a game via the gameId field.
+Games may have different versions. Each version is associated with a game via the gameId field, and can have a link.
 
 ### Fields
 
-* gameId
-* trackingCode
+* `gameId`
+* `trackingCode`
 
 ## Class
 
-Classes can be created, updated and removed. Classes are defined for teachers, assistants and students, and are related to a course by the courseId field. Classes may have groups and groupings.
+Classes can be created, updated and removed (by its authors). Classes are defined for teachers, assistants and students, and are related to a course by the courseId field. Classes may have groups and groupings.
 
 ### Fields 
 
-* name
-* created
-* courseId
-* groups
-* groupings
-* participants (students, assistants and teachers)
+* `name`
+* `created`
+* `courseId`
+* `groups`
+* `groupings`
+* `participants (students, assistants and teachers)`
 
 ## Activity
 
-Activities can be created for a particular game and version. They can be opened (started) or closed (ended). Teachers can assign activities for classes and students.
+Activities can be created by the teacher of the class (classId) for a particular game and version (versionId). They can be opened (started) or closed (ended). Teachers can assign activities for classes and students.
 
-* trackingCode
-* name
-* parent
-* gameId
-* versionId
-* classId
-* allowAnonymous
-* groups
-* groupings
-* created
-* start
-* end
-* open
-* visible
+* `trackingCode`
+* `name`
+* `parent`
+* `gameId`
+* `versionId`
+* `classId`
+* `allowAnonymous`
+* `groups`
+* `groupings`
+* `created`
+* `start`
+* `end`
+* `open`
+* `visible`
 
 ## Attempt
 
@@ -62,12 +63,12 @@ Attempts represent gameplays of a particular user given by the userId of a parti
 
 ### Fields
 
-* authToken
-* activityId
-* anonymous
-* userId
-* start
-* end
+* `authToken`
+* `activityId`
+* `anonymous`
+* `userId`
+* `start`
+* `end`
 
 ## Course
 
@@ -75,9 +76,9 @@ Courses can be created for different assistants and teachers.
 
 ### Fields
 
-* title
-* teachers
-* assistants
+* `title`
+* `teachers`
+* `assistants`
 
 ## Group
 
@@ -85,9 +86,9 @@ Groups of students can be created, updated or removed for a particular class giv
 
 ### Fields
 
-* name
-* classId
-* participants (students, assistants, teachers)
+* `name`
+* `classId`
+* `participants (students, assistants, teachers)`
 
 ## Grouping
 
@@ -95,7 +96,7 @@ Groupings of students can be created, updated or removed for a particular class 
 
 ### Fields
 
-* name
-* classId
-* teachers
-* groups
+* `name`
+* `classId`
+* `teachers`
+* `groups`
