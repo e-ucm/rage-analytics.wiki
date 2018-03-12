@@ -57,4 +57,5 @@ To generate traces from your game, you can integrate one of the available [track
     * [[OpenLRS Dashboards]]
   * **[[Analytics Back-end | Back end Overview]]**
     * [[Collector | Back end collector]]
+    * [[Architecture Overview | Backend architecture overview]]
   * **[[ Upgrading RAGE Analytics]]**
