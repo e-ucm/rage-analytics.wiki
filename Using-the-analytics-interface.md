@@ -5,11 +5,11 @@ Once the analytics server is installed and the framework running, you can start 
 
 1. If you do not have an account, sign up in the analytics front-end to create a developer account with username, email and password, selecting _Developer_ as role.
 1. With your account created, log in the analytics front-end.
-1. Once you’re logged, in the developer homepage (Figure 1), you can create games by using the _Create a new Game_ formulary, which needs a game name.
+1. Once you’re logged, in the developer homepage (Figure 1), you can create games by using the _Create a new Game_ form, which needs a game name.
 
 ![developer](https://user-images.githubusercontent.com/19714314/30171616-c105b6a4-93f2-11e7-879e-10c5d0ffa921.png)
 
-**Figure 1**.: Developer home page with formulary to create games.
+**Figure 1**.: Developer home page with form to create games.
 
 4. After creating a game, the game configuration page with information as the _Tracking Code_ will be displayed (Figure 2).
 
@@ -70,8 +70,8 @@ Once the analytics server is installed and the framework running, you can start 
 1. If you do not have an account, sign up in the analytics front-end to create a teacher account with username, email and password, selecting _Teacher_ as role.
 1. With your account created, log in the analytics front-end.
 1. Choose the game to use from the list of available games (Figure 7).
-1. Create a new class by using the _Create a new Class_ formulary which needs a class name or select an already-created class (Figure 7).
-1. Create a new activity by using the _Create a new Activity_ formulary which needs a activity name, a game and a class, or select an already-create activity (Figure 7).
+1. Create a new class by using the _Create a new Class_ form which needs a class name or select an already-created class (Figure 7).
+1. Create a new activity by using the _Create a new Activity_ form which needs a activity name, a game and a class, or select an already-create activity (Figure 7).
 
 ![main teacher](https://user-images.githubusercontent.com/19714314/30171677-eb2a41b6-93f2-11e7-80f9-55ee2cf76f6f.png)
 
