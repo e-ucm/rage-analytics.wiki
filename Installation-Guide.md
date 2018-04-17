@@ -2,8 +2,8 @@
 
 In theory, only requirements are:
 
-- docker installed, minimum required version specified in the [rage-analytics.sh](https://github.com/e-ucm/rage-analytics/blob/master/rage-analytics.sh#L21) file
-- docker-compose installed, required version specified in the [rage-analytics.sh](https://github.com/e-ucm/rage-analytics/blob/master/rage-analytics.sh#L23) file
+- docker installed, minimum required version specified in the [rage-analytics.sh](https://github.com/e-ucm/rage-analytics/blob/master/rage-analytics.sh#L23) file
+- docker-compose installed, required version specified in the [rage-analytics.sh](https://github.com/e-ucm/rage-analytics/blob/master/rage-analytics.sh#L25) file
 - Hardware:
     * More then 12 Gb free HDD space (Note that one of the services, MongoDB, requires 3.4 Gb free HDD space to run)
     * 4 Gb of RAM
@@ -25,7 +25,7 @@ We rely on [docker](https://docs.docker.com/installation/) to simplify deploymen
 
 We usually require the [latest version of docker](https://github.com/docker/docker/releases). For installation, check out [docker installation instructions](https://docs.docker.com/engine/installation/).
 
-We require a specific version of docker-compose. To see what docker-compose version we specifically require for the platform to work, check out the [rage-analytics.sh](https://github.com/e-ucm/rage-analytics/blob/master/rage-analytics.sh#L23) file. For installation, execute the following commands:
+We require a specific version of docker-compose. To see what docker-compose version we specifically require for the platform to work, check out the [rage-analytics.sh](https://github.com/e-ucm/rage-analytics/blob/master/rage-analytics.sh#L25) file. For installation, execute the following commands:
 
           curl -L https://github.com/docker/compose/releases/download/[INSTALL_COMPOSE_VERSION]/docker-compose-`uname -s`-`uname -m` > /usr/local/bin/docker-compose
           chmod +x /usr/local/bin/docker-compose
