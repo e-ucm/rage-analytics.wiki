@@ -42,3 +42,10 @@
 ![activity real time](https://user-images.githubusercontent.com/19714314/30171707-fb4906b8-93f2-11e7-86f5-8a7c49c1cf5a.png)
 
 **Figure 5**.: Real time tab of the activity where teachers can see alerts, warnings and visualizations displayed with the information tracked from students.
+
+## API Usage
+
+After creating a game, log in as teacher, and you create a class.
+
+* For creating a class you have to make a post with the class name as body `` {“name”: “activityname”, “gameId”: “ID”, “versionId”: “ID”, “classId”: “ID”} `` to https://analytics.beaconing.eu/api/proxy/gleaner/activities/  
+* Once you have the activity, you have to start the activity sending a post request to https://analytics.beaconing.eu/api/proxy/gleaner/activities/:activityId/:event. Here event can be start or end.
