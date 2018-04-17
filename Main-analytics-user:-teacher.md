@@ -10,7 +10,7 @@
 
 **Figure 1**.: Analytics System Sign Up page.
 
-2. After creating the teacher account, teachers can log in the analytics front-end.
+2. After creating the teacher account, teachers can login in the analytics front-end.
 3. After login in the Analytics System, teachers can access the **teacher main view**. In this view, teachers have an overview of their activities, public games and their classes (see Figure 2). On the left bottom part of this view, teachers can see the list of public games available for them (that have been published by developers). From this view, teachers can create activities and classes:
 
     *  To create a new **activity**, teachers can use the _Create a new Activity_ form on the top of the page. To create an activity, teachers have to provide an activity name, the game they want to use in the activity (one from the game of public games) and a class from the list of previously created classes by the teacher. Then teachers have to click on “_New activity_”. The activity will then appear on the list of created activities below.
