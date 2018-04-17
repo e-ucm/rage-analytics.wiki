@@ -2,14 +2,9 @@
 
 # RAGE Analytics Wiki for Analytics Users
 
-## Step by step guide
-Once the analytics server is installed and the framework running, you can start working with all the features it provides. The following roles are available in the Analytics System:
+## Guidelines for Analytics Users
 
-![roles](https://user-images.githubusercontent.com/19714314/38861563-62b7fe20-4222-11e8-9587-67b94c347356.png)
+Once the analytics server is installed and the framework running, you can start working with all the features it provides. The following roles are available in the Analytics System. Click on your role to access more information about the use of the Analytics System for you:
 
-**Figure 1**.: Available roles in the Analytics System.
-
-For details of the Analytics System for those users see the links below:
-
-* **[Teacher](https://github.com/e-ucm/rage-analytics/wiki/Main-analytics-user:-teacher)**
-* **[Developer](https://github.com/e-ucm/rage-analytics/wiki/Main-analytics-user:-developer)**
+[![teacherrole](https://user-images.githubusercontent.com/19714314/38863629-c7b12c70-4227-11e8-93cd-753b523fe009.png)](https://github.com/e-ucm/rage-analytics/wiki/Main-analytics-user:-teacher)
+[![developerrole](https://user-images.githubusercontent.com/19714314/38863636-caacef54-4227-11e8-9014-fbb21a4ead47.png)](https://github.com/e-ucm/rage-analytics/wiki/Main-analytics-user:-developer)
