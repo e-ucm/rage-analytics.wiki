@@ -65,3 +65,14 @@
 ![developer real time](https://user-images.githubusercontent.com/19714314/30171672-e734df30-93f2-11e7-9656-dc4012e17abf.png)
 
 **Figure 6**.: Developer visualizations tab.
+
+## API Usage
+
+APIs are available for [creating a game](http://e-ucm.github.io/rage-analytics-backend/#api-Games-PostGames) and for [creating a game version](http://e-ucm.github.io/rage-analytics-backend/#api-Games-PostVersions).
+
+There are two possibilities:
+
+1. You can create only 1 game, and send all the traces to this game. The problem with this is that you have to make sure you tag every trace with an extension of, for example, which minigame has sent this trace. This way the Kibana dashboard will be a little bit of a mess unless you filter the traces.
+2. On the other hand, you can create a game for each game, and for each minigame. This way every dashboard will be useful by itself, with no need to filter:
+  * If you decide to do this, you have to provide each tracking code to each minigame.
+  * Remember also you have to create an activity for each minigame and class.
