@@ -1,0 +1,67 @@
+<img src="https://cloud.githubusercontent.com/assets/5657407/16461800/9ae669fc-3e2e-11e6-97f4-4e93f2c96dea.jpg" align="right" hspace="10" vspace="3"> 
+
+# RAGE Analytics Wiki for Analytics Users: Developer Role
+
+## Analytics Users: Developer Role Guidelines
+
+1. If you do not have an account, sign up in the analytics front-end to create a developer account with username, email and password, selecting _Developer_ as role.
+1. With your account created, log in the analytics front-end.
+1. Once you’re logged, in the developer homepage (Figure 1), you can create games by using the _Create a new Game_ form, which needs a game name.
+
+![developer](https://user-images.githubusercontent.com/19714314/30171616-c105b6a4-93f2-11e7-879e-10c5d0ffa921.png)
+
+**Figure 1**.: Developer home page with form to create games.
+
+4. After creating a game, the game configuration page with information as the _Tracking Code_ will be displayed (Figure 2).
+
+![game guide](https://user-images.githubusercontent.com/19714314/30171621-c656735a-93f2-11e7-881e-83c93044aac8.png)
+
+**Figure 2**.: Information about a game for developers including tracking code.
+
+5. In the information tab you have the _Tracking Code_ and a small form to add more developers to your game, so they can manage too the game.
+6. The Alerts and Warnings setup has more specific configuration. Here you can set up certain assertions to trigger alerts or warnings when something happen. All the variables are analyzed for each player. More information in [[Alerts and warnings]]. For example:
+
+* If you want to trigger a warning when one of your learners fails a Game (Figure 3), you have to add a warning like this:
+
+```javascript
+( this.completed.level.MyGame.score < 0.5 )
+```  
+![warnings](https://user-images.githubusercontent.com/19714314/30171626-cb2738f6-93f2-11e7-9e57-e46dc97344fd.png)
+
+**Figure 3**.: Warnings configuration requires a message and a condition.
+
+* If you want to trigger a warning when something more complex happens, like, for example, a student that has failed more than the half of the alternatives (minimum 5 answers given), you have to add a warning like this:
+
+```javascript
+( function(res){
+    var incorrects = 0, corrects = 0;
+    for(var i in res.selected.alternative){
+        for(var j in res.selected.alternative[i]){
+            if(j == "Incorrect")
+                incorrects += res.selected.alternative[i][j];
+            else
+                corrects += res.selected.alternative[i][j];
+        }
+    }
+    return (incorrects + corrects) > 5 && incorrects > corrects;
+}(this) )
+
+```  
+
+7. Also, in the Alerts and Warning Setup, you have a checkbox that allows you to set the game as public game (Figure 4), so the teachers can create activities for their classes using this game. **If you don’t active this option, the game will be only accessible to you as developer. Teachers won't be able to use it.**
+
+![public game](https://user-images.githubusercontent.com/19714314/30171636-d13309f0-93f2-11e7-89c4-9ac70ef35447.png)
+
+**Figure 4**.: Option to make the game public.
+
+8. Analytics setup tab (Figure 5) allows the developer to manage complex details about how the traces are going to be analyzed. As they are considered advanced configuration, we recommend you to read the wiki [[Analysis Configuration]].
+
+![analytics setup](https://user-images.githubusercontent.com/19714314/30171652-dccc1928-93f2-11e7-8a65-6198e2cca873.png)
+
+**Figure 5**.: Analytics setup page.
+
+9. Finally, you have developer visualizations (Figure 6):
+
+![developer real time](https://user-images.githubusercontent.com/19714314/30171672-e734df30-93f2-11e7-9656-dc4012e17abf.png)
+
+**Figure 6**.: Developer visualizations tab.
