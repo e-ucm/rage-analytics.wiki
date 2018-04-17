@@ -9,9 +9,9 @@ Complete information about the system can be found here.
   * **[[Home]]**
   * **[[Game developers Guide | Main game developer]]**
   * **[[Analytics developers Guide | Main analytics developer]]**
-  * **[[Analytics users Guide | Using the analytics interface]]**
-    * [Developer Guide](https://github.com/e-ucm/rage-analytics/wiki/Using-the-analytics-interface#developer)
-    * [Teacher Guide](https://github.com/e-ucm/rage-analytics/wiki/Using-the-analytics-interface#teacher)
+  * **[[Analytics users Guide | Main analytics user]]**
+    * [Teacher Guide](https://github.com/e-ucm/rage-analytics/wiki/Main-analytics-user:-teacher)
+    * [Developer Guide](https://github.com/e-ucm/rage-analytics/wiki/Main-analytics-user:-developer)
   * **[[System Overview | Rage analytics Overview]]**
     * [[Installation Guide]]
     * [[QuickStart | Quickstart]]
