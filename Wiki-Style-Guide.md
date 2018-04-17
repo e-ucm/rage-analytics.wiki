@@ -4,11 +4,14 @@ This page is a notice on how to edit RAGE analytics wiki pages. Please read this
 
 ### Stakeholders considered
 
-We currently consider three main stakeholders interested in RAGE analytics. Each of them has a personalized home page, all of which can be accessed from the [[RAGE Analytics Wiki home page | Home]]:
+We currently consider five main stakeholders interested in RAGE analytics. Each of them has a personalized home page, all of which can be accessed from the [[RAGE Analytics Wiki home page | Home]]:
 
 1. [[Game developers | Main game developer]]
-2. [[Analytics developers | Main analytics developer]]
-3. [[User interested in complete information | Main complete]]
+1. [[Analytics developers | Main analytics developer]]
+1. [[Analytics users | Main analytics user]], including:
+    * [Teachers](https://github.com/e-ucm/rage-analytics/wiki/Main-analytics-user:-teacher)
+    * [Developers](https://github.com/e-ucm/rage-analytics/wiki/Main-analytics-user:-developer)
+1. [[User interested in complete information | Main complete]]
 
 ### Modules structure
 
