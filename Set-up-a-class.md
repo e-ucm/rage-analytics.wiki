@@ -5,6 +5,7 @@ Teachers can configure both [classes](#class-configuration) and [students](#stud
 Only games that have been marked as **public** by developers will be visible to teachers.
 
 ![public-button](https://user-images.githubusercontent.com/2271676/29711669-4bdda46a-8996-11e7-8a75-0f516e1aed38.png)
+
 **Figure 1**.: This game will not be visible to teachers until the check-box is marked.
 
 ## Class configuration
