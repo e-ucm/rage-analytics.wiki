@@ -28,9 +28,9 @@ By the way, if you have a clean (but old version of RAGE Analytics) system insta
 
 ### CASE 2 - Upgrading RAGE without traces data!
 
-This case is when we have deployed our RAGE Analytics instance and played with the dashboard front-end but there has not been any clients sending data to the system (e.g. from the tracker clients).
+This case is when we have deployed our RAGE Analytics instance and played with the dashboard [[front-end | front end overview]] but there has not been any clients sending data to the system (e.g. from the tracker clients).
 
-This means that maybe some user accounts have been created with different roles (a developer, a teacher, and a student).
+This means that maybe some user accounts have been created with different [[roles | A2 roles]] (a developer, a teacher, and a student).
 
 If the developer has not created any game, your are free to upgrade the RAGE Analytics System to the latest stable release.
 
@@ -72,12 +72,12 @@ POST <ELASTICSEARCH_REST_ENDPOINT>/.games<GAME_ID_OBTAINED_FROM_THE_FRONTEND_URL
 }
 ```
 
-This changes are required due to the recent [Improves "searchSourceJSON.index" field for kibana visualizations to accept more complex configurations](https://github.com/e-ucm/rage-analytics-backend/commit/ce517673df9cc4f772b3f562951b4aa0400eadd3) changes in the backend.
+This changes are required due to the recent [Improves "searchSourceJSON.index" field for kibana visualizations to accept more complex configurations](https://github.com/e-ucm/rage-analytics-backend/commit/ce517673df9cc4f772b3f562951b4aa0400eadd3) changes in the [[back-end | back end overview]].
 
 Furthermore the final format of the ending traces has changed in this [Traces converter updated, extensions saved in 'ext' subdocument](https://github.com/e-ucm/rage-analytics-backend/commit/cc5e3ca86c6499207b7fdf64e7a4471b21b1d9db) backend changes. Now everything that is not a "core" attribute of the trace it is considered an extensions and has been moves to a sub-object of the original trace under the key `ext`. For more information check out the [Understanding RAGE Analytics Traces Flow](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#step-2---collector-to-real-time).
 To change this we must identify each attribute that we send that is an "extension". To do this we must carefully (and consciously) see if the attribute from the trace belongs to the core attributes of a trace or is an extension. Then we must update all the visualisations (at each `.games<GAME_ID_OBTAINED_FROM_THE_FRONTEND_URL>` and `.kibana` ElasticSearch index) that use an uld version of an attribute field for the `ext.` prefix. This should be done for the visualisations from `.kibana` index that belong to the given <VERSION_ID> and also for every <SESSION_ID>, their `_id` field is `<VISUALISATION_NAME>_<VERSION_ID>` or `<VISUALISATION_NAME>_<SESSION_ID>`. The <VERSION_ID> value can be obtained from the frontend dashboard url when the developer goes inside the game created and <SESSION_ID> is obtained from the frontend dashboard when the teacher goes inside the created session.
 
-`ELASTICSEARCH_REST_ENDPOINT` could be obtained momentarly by logging in the [A2](https://github.com/e-ucm/a2) applications dashboard as an administrator (e.g. `root`, obtaining the password from the `.env` file where the RAGE Analytics launching script has been executed) and adding a new application with the following prefix `temporalelasticendpoint`, host `http://elastic5:9200` and fill the `Allow  anonymous requests` with `*`. 
+`ELASTICSEARCH_REST_ENDPOINT` could be obtained momentarly by logging in the [[A2 applications]] dashboard as an administrator (e.g. `root`, obtaining the password from the `.env` file where the RAGE Analytics launching script has been executed) and adding a new application with the following prefix `temporalelasticendpoint`, host `http://elastic5:9200` and fill the `Allow  anonymous requests` with `*`. 
 NOTE: This application exposes a free/uncontrolled endpoint directly to your ElasticSearch 5 database, which means that anybody could delete data from the database. Please remember to DELETE this application once the upgrade has been correctly performed to remove the access uncontrolled to the database.
 
 * If a teacher has not created any content for the system, only the developer then a full upgrade of the RAGE Analytics can be performed without problems.
@@ -86,8 +86,8 @@ NOTE: This application exposes a free/uncontrolled endpoint directly to your Ela
 
   * The teacher has created at least new `Class` for the given game and (optionally) a new `Session` for the given class (previously created by the teacher). If the `Class` concept is available, this means that the version of the RAGE Analytics system has you have has the latest data model changes. In this case you are free to upgrade your system without conflicts or problems.
   * The teacher has created a `Session` for the given game created by the developer, but there is no such thing as a `Class` in between. In this case, it means the the version of your RAGE Analytics infrastructure is a very old one, you have two options:
-    * (RECOMMENDED) Upgrade the system and lose the `Session`. This is recommended since there shouldn't be any relevant data within that system because no traces have been sent yet (if this is not the case, check out CASE 3). When the system is upgraded, the teacher should be able to create a new `Class` for the given game and then a new `Session` for that given class.
-    * (NOT RECOMMENDED: REQUIRES ADVANCED KNOWLEDGE OF DOCKER AND MONGODB) Upgrade the system and, if you do not want to lose the `Session` (which shouldn't have any value at all since no data has gone through the system yet, if this is not the case go to CASE 3) you should:
+    * (RECOMMENDED) Upgrade the system and lose the `Session`. This is recommended since there should not be any relevant data within that system because no traces have been sent yet (if this is not the case, check out CASE 3). When the system is upgraded, the teacher should be able to create a new `Class` for the given game and then a new `Session` for that given class.
+    * (NOT RECOMMENDED: REQUIRES ADVANCED KNOWLEDGE OF DOCKER AND MONGODB) Upgrade the system and, if you do not want to lose the `Session` (which should not have any value at all since no data has gone through the system yet, if this is not the case go to CASE 3) you should:
       1. Create a new MongoDB collection called `classes` inside `analytics-backend` database
       2. Add a new document, for each `Session` that you have (only one session in this example) with the following format: 
 ```javascript 
