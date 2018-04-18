@@ -41,8 +41,8 @@ Note that the [[RAGE analytics back-end | Back end Overview]] expects an array o
 
 As a Tracking client that wants send data to the Collector endpoint it must follow the following process:
 
-1.  Send one POST `<base_path>/collector/start/:trackingCode`
-2.  Send many POST `<base_path>/collector/track`
+1.  Send one `POST` to `<base_path>/collector/start/:trackingCode`
+2.  Send many `POST` to `<base_path>/collector/track`
 
 Depending on the information sent to the start method (1. `POST` to `<base_path>/collector/start/:trackingCode`)
 the responses might vary. The following use cases are possible:
