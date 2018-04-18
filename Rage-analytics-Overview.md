@@ -32,9 +32,7 @@ Three main sides can be found:
   * Kafka keeps queues of traces to be processed.
   * Storm topologies manage the analysis process.
   * The results are stored in ElasticSearch.
-  * Kibana manages the visualization of results via ElasticSearch.
-
-
+  * Kibana manages the visualization of results via ElasticSearch (by default, for [[teachers | Default visualizations teacher]] and [[developers | Default visualizations developer]]).
 
 For more information you can check out the [[QuickStart | Quickstart]] guide.
 Also, you can integrate the [[tracker]] in your code to start generating traces from your game.
