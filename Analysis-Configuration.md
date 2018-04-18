@@ -32,7 +32,7 @@ The analysis package is a .zip package composed of the following files:
 
 #### realtime.jar
 
-The `realtime.jar` contains the classes (and dependencies) referenced within the 'flux.yml' configuration file. It may also contain the complete topology used in the analysis and launched by Flux, more information [here](https://github.com/apache/storm/blob/master/external/flux/README.md#existing-topologies).
+The `realtime.jar` contains the classes (and dependencies) referenced within the 'flux.yml' configuration file. It may also contain the complete topology used in the analysis and launched by Flux, more information [here](https://github.com/apache/storm/blob/master/flux/README.md#existing-topologies).
 
 
 The [[rage-analytics back-end | Back end Overview]] transforms the received xAPI Statements into data that will be sent to the realtime analysis. The received data from the [[tracker]] is transformed to the following JSON format:
@@ -74,8 +74,7 @@ The `flux.yml` file can contain some variables that might be useful for the anal
 * `sessionId`: this is a unique identifier that must be used as the index name when writing the analysis documents to elasticsearch.
 * `elasticsearchUrl`: used to connect to elasticsearch without the port (the default elasticsearch port is 9200) and persist the results.
 
-More information about the Storm-Flux specification can be found [here](https://github.com/apache/storm/blob/master/external/flux/README.md).
-
+More information about the Storm-Flux specification can be found [here](https://github.com/apache/storm/blob/master/flux/README.md).
 
 The basic information contained inside the `flux.yml` file is:
 
@@ -102,10 +101,10 @@ topologySource:
 A default analysis package is provided.
 
 * An example of the default `flux.yml` file can be found here: `https://github.com/e-ucm/rage-analytics-backend/blob/master/default-flux.yml`
-* The default realtime.jar file is generated from [[rage-analytics real-time | Real time Overview]] project and the topology used can be found [here](https://github.com/e-ucm/rage-analytics-realtime/blob/master/src/main/java/es/eucm/rage/realtime/topologies/RealtimeTopology.java).
+* The default realtime.jar file is generated from [[rage-analytics real-time | Real time Overview]] project and the topology used can be found [here](https://github.com/e-ucm/rage-analytics-realtime/blob/master/common/src/main/java/es/eucm/rage/realtime/topologies/TopologyBuilder.java).
 
 
-The default topology uses the [Storm Trident API](http://storm.apache.org/releases/1.0.1/Trident-tutorial.html). The default topology is launched using the [Flux Trident API Support](https://github.com/apache/storm/blob/master/external/flux/README.md#micro-batching-trident-api-support). The default topology does the following operations:
+The default topology uses the [Storm Trident API](http://storm.apache.org/releases/2.0.0-SNAPSHOT/Trident-tutorial.html). The default topology is launched using the [Flux Trident API Support](https://github.com/apache/storm/blob/master/flux/README.md#micro-batching-trident-api-support). The default topology does the following operations:
 
 
 1.  Connect to Kafka queue using the `zookeeperURL` provided by the `flux.yml` file.
@@ -125,7 +124,7 @@ Kibana and Elastic Search use "Index Patterns" to describe the structure of the 
 A default index is registered when the system starts. The default index is configured to connect Kibana default visualizations with the results from the Storm Flux realtime analysis. An example of the default index can be found [here](https://github.com/e-ucm/rage-analytics-backend/blob/master/lib/kibana/defaultIndex.js).
 
 ## Select Visualizations
-We have to upload the visualizations that we want to use to show the results of the analysis. For that, we can upload a file with the visualization or write it in the textarea. The visualization is stored in the server as a template so they can be used in several games. All added visualizations will be displayed as a list. We can choose what visualizations we want to use in the current game.
+We have to upload the visualizations that we want to use to show the results of the analysis. For that, we can upload a file with the visualization or write it in the text-area. The visualization is stored in the server as a template so they can be used in several games. All added visualizations will be displayed as a list. We can choose what visualizations we want to use in the current game.
 
 ![3_select_visualizations](https://cloud.githubusercontent.com/assets/5658058/16236616/505f0700-37d9-11e6-914e-f34ad928f39c.png)
 **Figure 3**.: developers can select a visualizations template or some of the default visualizations.
@@ -145,7 +144,7 @@ Once we have selected the index and visualizations that you want to display to t
 **Figure 4**.: fields configuration.
 
 ## Test the Configuration
-Following the previous steps, we have correctly configured the dashboards available to a user with the teacher role. If we wish to test the visualizations and the available analysis we can add a statements file with xAPI straces (JSON-formatted). The format of the JSON file is defined [here](https://github.com/e-ucm/rage-analytics-backend/blob/master/routes/sessions.js#L361). You can obtain an example file with data to test your visualizations [here](https://github.com/RotaruDan/rage-analytics/files/326087/statements.txt). A dashboard with the selected visualizations will be displayed:
+Following the previous steps, we have correctly configured the dashboards available to a user with the teacher role. If we wish to test the visualizations and the available analysis we can add a statements file with xAPI traces (JSON-formatted). The format of the JSON file is defined [here](https://github.com/e-ucm/rage-analytics-backend/blob/master/routes/activities.js). You can obtain an example file with data to test your visualizations [here](https://github.com/RotaruDan/rage-analytics/files/326087/statements.txt). A dashboard with the selected visualizations will be displayed:
 
 ![all_session](https://cloud.githubusercontent.com/assets/5658058/16236604/4f932978-37d9-11e6-9421-c1546b9e7a36.png)
 **Figure 5**.: configuration test result. 
