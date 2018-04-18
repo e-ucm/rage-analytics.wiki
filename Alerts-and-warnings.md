@@ -1,4 +1,4 @@
-After configuring the basic information, we can define alerts and warnings:
+After configuring the basic information, we can define **alerts and warnings**:
 
 1. An `Alert` is a message that requires immediate action from the teacher. It has the following fields:
     * `Message`: a string to be displayed if the `Value` is higher than the `Maximum difference` field.
@@ -14,7 +14,7 @@ The `developer` can access and modify this information through the configuration
 
 **Figure 1**.: warnings set-up example for the default real-time analysis.
 
-The `teacher` will then receive the corresponding warnings and alerts in the visualizations view:
+The `teacher` will then receive the corresponding warnings and alerts in the visualizations view, on top of the [[visualizations for teachers | Default visualizations teacher]]:
 
 ![alertas_general](https://user-images.githubusercontent.com/19714314/29449118-ce498e8e-83f9-11e7-946f-fd4fb6b45306.png)
 
