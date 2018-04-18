@@ -4,22 +4,22 @@
 
 ## Analytics Users: Developer Role Guidelines
 
-1. If you do not have an account, sign up in the analytics front-end to create a developer account with username, email and password, selecting _Developer_ as role.
-1. With your account created, log in the analytics front-end.
-1. Once you’re logged, in the developer homepage (Figure 1), you can create games by using the _Create a new Game_ form, which needs a game name.
+1. If you do not have an account, sign up in the [[analytics front-end | front end overview]] to create a developer account with _username_, _email_ and _password_, selecting _Developer_ as role.
+1. With your account created, log in the [[analytics front-end | front end overview]].
+1. Once you are logged, in the developer homepage (Figure 1), you can create games by using the _Create a new Game_ form, which needs a game name.
 
 ![developer](https://user-images.githubusercontent.com/19714314/30171616-c105b6a4-93f2-11e7-879e-10c5d0ffa921.png)
 
 **Figure 1**.: Developer home page with form to create games.
 
-4. After creating a game, the game configuration page with information as the _Tracking Code_ will be displayed (Figure 2).
+4. After creating a game, the game configuration page with information as the _[[Tracking Code]]_ will be displayed (Figure 2).
 
 ![game guide](https://user-images.githubusercontent.com/19714314/30171621-c656735a-93f2-11e7-881e-83c93044aac8.png)
 
 **Figure 2**.: Information about a game for developers including tracking code.
 
-5. In the information tab you have the _Tracking Code_ and a small form to add more developers to your game, so they can manage too the game.
-6. The Alerts and Warnings setup has more specific configuration. Here you can set up certain assertions to trigger alerts or warnings when something happen. All the variables are analyzed for each player. More information in [[Alerts and warnings]]. For example:
+5. In the information tab you have the _[[Tracking Code]]_ and a small form to add more developers to your game, so they can manage the game too.
+6. The [[Alerts and Warnings]] setup has more specific configuration. Here you can set up certain assertions to trigger alerts or warnings when something happen. All the variables are analyzed for each player. For example:
 
 * If you want to trigger a warning when one of your learners fails a Game (Figure 3), you have to add a warning like this:
 
@@ -48,23 +48,23 @@
 
 ```  
 
-7. Also, in the Alerts and Warning Setup, you have a checkbox that allows you to set the game as public game (Figure 4), so the teachers can create activities for their classes using this game. **If you don’t active this option, the game will be only accessible to you as developer. Teachers won't be able to use it.**
+7. Also, in the [[Alerts and Warnings]] Setup, you have a check-box that allows you to set the game as public game (Figure 4), so the teachers can create activities for their classes using this game. **If you do not active this option, the game will be only accessible to you as developer. Teachers will not be able to use it.**
 
 ![public game](https://user-images.githubusercontent.com/19714314/30171636-d13309f0-93f2-11e7-89c4-9ac70ef35447.png)
 
 **Figure 4**.: Option to make the game public.
 
-8. Analytics setup tab (Figure 5) allows the developer to manage complex details about how the traces are going to be analyzed. As they are considered advanced configuration, we recommend you to read the wiki [[Analysis Configuration]].
+8. Analytics setup tab (Figure 5) allows the developer to manage complex details about how the traces are going to be analyzed. As this is considered advanced configuration, we recommend you to read the [[Analysis Configuration wiki page | Analysis Configuration]].
 
 ![analytics setup](https://user-images.githubusercontent.com/19714314/30171652-dccc1928-93f2-11e7-8a65-6198e2cca873.png)
 
 **Figure 5**.: Analytics setup page.
 
-9. Finally, you have developer visualizations (Figure 6):
+9. Finally, you have the [[default visualizations for developers | Default visualizations developer]] (Figure 6):
 
-![developer real time](https://user-images.githubusercontent.com/19714314/30171672-e734df30-93f2-11e7-9656-dc4012e17abf.png)
+![developer real time](https://cloud.githubusercontent.com/assets/19714314/19185210/e976c63e-8c80-11e6-9fc7-a45b12ccb8fe.png)
 
-**Figure 6**.: Developer visualizations tab.
+**Figure 6**.: Some of the default visualizations for developers.
 
 ## API Usage
 
