@@ -9,10 +9,9 @@
 
 ## Introduction
 
-Login plugins are a mechanism that allows third parties to define their own login (authentication and authorization) method.
+Login plugins are a mechanism that allows third parties to define their own login ([[authentication and authorization | A2 Overview]]) method.
 
-
-Login plugins mechanism has been designed so that the authentication and authorization methods can be extended by stakeholders. For instance, an organization might already have a user database and is interested in logging in (authenticating and authorizing) its users in RAGE Analytics system. This can be done implementing a standard communication mechanism between the organization and RAGE Analytics (e.g. a Single Sign On mechanism much as SAML or Oauth2). Finally, a login plugin must be implemented inside RAGE Analytics, to inform the system about this new method of communication for the authentication and authorization of the users.
+Login plugins mechanism has been designed so that the [[authentication and authorization | A2 Overview]] methods can be extended by stakeholders. For instance, an organization might already have a user database and is interested in logging in (authenticating and authorizing) its users in RAGE Analytics system. This can be done implementing a standard communication mechanism between the organization and RAGE Analytics (e.g. a Single Sign On mechanism much as SAML or Oauth2). Finally, a login plugin must be implemented inside RAGE Analytics, to inform the system about this new method of communication for the authentication and authorization of the users.
 
 ## Login plugins examples
 
@@ -24,18 +23,15 @@ The local (default) login mode is always available. The local mode authenticates
 
 ### SAML
 
-
-The [SAML plugin](https://github.com/e-ucm/rage-analytics/wiki/SAML) implements the  SAML Standard as a use case example. The [Security Assertion Markup Language (SAML) Standard](https://www.oasis-open.org/standards#samlv2.0) is an open standard, based on XML, that allows to exchange authentication and authorization data.
+The [[SAML plugin | SAML]] implements the  SAML Standard as a use case example. The [Security Assertion Markup Language (SAML) Standard](https://www.oasis-open.org/standards#samlv2.0) is an open standard, based on XML, that allows to exchange authentication and authorization data.
 
 Complete implementation of the SAML plugin can be found [here](https://github.com/e-ucm/a2/blob/master/loginPlugins/_saml.js).
 
-
 ### LTI
 
-The [LTI plugin](https://github.com/e-ucm/rage-analytics/wiki/LTI) implements the LTI Standard as a use case example. The [Learning Tools Interoperability (LTI) Standard](https://www.imsglobal.org/activity/learning-tools-interoperability) aims to facilitate the integration of learning applications with different platforms such as learning management systems. It has been tested against the Learning Management System (LMS) Moodle, version 3.2.
+The [[LTI plugin | LTI]] implements the LTI Standard as a use case example. The [Learning Tools Interoperability (LTI) Standard](https://www.imsglobal.org/activity/learning-tools-interoperability) aims to facilitate the integration of learning applications with different platforms such as learning management systems. It has been tested against the Learning Management System (LMS) Moodle, version 3.2.
 
 Complete implementation of the LTI plugin can be found [here](https://github.com/e-ucm/a2/blob/master/loginPlugins/_lti.js).
-
 
 ## Plugin development
 
