@@ -1,7 +1,7 @@
 # Contents
 
 * **[Installation](#installation)**
-* **[Trying the analytics platform](#trying-the-analysis-platform)**
+* **[Trying the analytics platform](https://github.com/e-ucm/rage-analytics/wiki/Quickstart#trying-the-analytics-platform)**
 	* [Developer steps](#developer-steps)
 	* [Teacher steps](#teacher-steps)
 	* [Student steps](#student-steps)
@@ -22,15 +22,15 @@ Once all docker containers are up and running correctly, you should have somethi
 
 ## Trying the analytics platform
 
-Check out the Signup page of the Frontend: its default route is `http://localhost:3000/api/proxy/afront/signup`. A2 can be found at `http://localhost:3000`; all other RAGE Analytics services should be accessed using this prefix. At the sign-up page you may create one account for a developer, a teacher and a student, selecting the type of account by choosing the corresponding icon.
+Check out the Sign up page of the [[Analytics Front-end | Front end overview]]: its default route is `http://localhost:3000/api/proxy/afront/signup`. [[A2 | A2 overview]] can be found at `http://localhost:3000`; all other RAGE Analytics services should be accessed using this prefix. At the sign-up page you may create one account for a developer, a teacher and a student, selecting the type of account by choosing the corresponding icon.
 
 ![9](https://cloud.githubusercontent.com/assets/5657407/10457705/b3f25f48-71c7-11e5-89ac-0e97ed3c077b.png)
 
 **Figure 3**.: front-end sign-up page. _Access to this page should only be available to properly authorized users in production environments_
 
-Roles are defined as follows:
+[[Roles | A2 Roles]] are defined as follows:
 
-1. A `developer` creates and registers games. The developer programs the game to send information on user interactions, via xAPI statements (using the [tracker](https://github.com/e-ucm/rage-analytics/wiki/Tracker) to simplify and automate the process). Developers also configure the real-time analytics that will be performed on incoming statements, and can configure the game with the `tracking code` provided when a new game is created, setting up the correct game host-link and creating an analysis model for the real-time dashboard.
+1. A `developer` creates and registers games. The developer programs the game to send information on user interactions, via [[xAPI statements | Experience API (xAPI) Statements]] (using the [[tracker]] to simplify and automate the process). Developers also configure the [[real-time analytics | real time overview]] that will be performed on incoming statements, and can configure the game with the [[tracking code]] provided when a new game is created, [[setting up the correct game host-link | adding game links]] and creating an analysis model for the real-time dashboard.
 2. A `teacher` creates, starts and closes _classes_ (which group game-play sessions for a particular version of the game, and a particular set of student players, during a limited time-period) for a game and manages the players that can join that class in order to see their data in real time.
 3. A `student` plays the game and gets tracked.
 
@@ -46,7 +46,7 @@ Roles are defined as follows:
 
 5. [[Add a game link|Adding-game-links]] where the students can play the game (this link will appear in the students view)
 
-6. Wait for the people to play the game in order to see the [[OpenLRS dashboards|OpenLRS-Dashboards]].
+6. Wait for the people to play the game in order to see the [[default set of visualizations for developers | Default visualizations developer]].
 
 ![image](https://cloud.githubusercontent.com/assets/5658058/10462405/d14eac9c-71de-11e5-8917-fbf2d33d75e5.png)
 
@@ -74,4 +74,4 @@ Roles are defined as follows:
 
 ## Other info
 
-If you want know how to manage users, roles and applications by the A2 interface you can see the [[A2 Admin view]]
+If you want to know how to manage users, [[A2 roles]] and [[A2 applications]] by the [[A2 | A2 Overview]] interface you can see the [[administration view | A2 Admin view]].
