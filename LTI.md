@@ -16,13 +16,13 @@ In LTI the learning applications are called Tools (delivered by Tool Providers) 
 
 ## User Guide
 
-The `teacher`'s first step is to select the game:
+The `teacher`'s first step is to select the game in the [[front-end | front end overview]]:
 
 ### Select the game
 ![1true](https://cloud.githubusercontent.com/assets/5657407/21312248/58f3c6f8-c5eb-11e6-95ad-ded730e2417a.png)
 
 
-**Figure 1**.: game selection in RAGE Analytics frontend.
+**Figure 1**.: game selection in RAGE Analytics front-end.
 
 ### Create or select the class
 
@@ -30,7 +30,7 @@ After that, the `teacher` has to create a new class or select a previously-creat
 
 ![2true](https://cloud.githubusercontent.com/assets/5657407/21312250/5ab326d2-c5eb-11e6-92cd-fcab2c8ee454.png)
 
-**Figure 2**.: class selection or creation in RAGE Analytics frontend.
+**Figure 2**.: class selection or creation in RAGE Analytics front-end.
 
 ### Configure LTI
 Once in the class is selected, we will write our secret (could be any key) and we will press the button _Configure LTI_.
@@ -39,10 +39,10 @@ Once in the class is selected, we will write our secret (could be any key) and w
 
 **Figure 3**.: to configure LTI, after choosing a class to be used, a key must be entered.
 
-This operation will return three values ​​with which we must configure our LMS or "Tool Consumer", in our case the Learning Management System Moodle. These values ​​are:
-* Secret, previously entered
-* Key, together with secret is used to validate the communication between the ToolProvider (rage-analytics in this case) and the ToolConsumer
-* Launch URL, to tell the ToolProvider where to make the request to login the user
+This operation will return three values ​​with which we must configure our LMS or "Tool Consumer", in our case the Learning Management System [Moodle](https://moodle.org/). These values ​​are:
+* _Secret_, previously entered
+* _Key_, together with secret is used to validate the communication between the ToolProvider (rage-analytics in this case) and the ToolConsumer
+* _Launch URL_, to tell the ToolProvider where to make the request to login the user
 
 ![5true](https://cloud.githubusercontent.com/assets/5657407/21312259/605e9742-c5eb-11e6-8006-7c17eacf4eae.png)
 
@@ -108,11 +108,11 @@ The ToolProvider sends a request to the base URL specified in its configuration,
 }
 ``` 
 
-The different generated pairs of key and secret are stored in a database. When the request of the tool consumer arrives at the tool provider it is verified that the key exists in the database, then the secret is recovered and the provider is created through the passport library with the key-secret values. This secret serves to encrypt the communication between consumer and provider through Oauth.
+The different generated pairs of _key_ and _secret_ are stored in a database. When the request of the tool consumer arrives at the tool provider it is verified that the _key_ exists in the database, then the _secret_ is recovered and the provider is created through the passport library with the _key-secret_ values. This secret serves to encrypt the communication between consumer and provider through Oauth.
 
-Once the application has verified that the key-secret configuration is correct, the user is authenticated using the `lis_person_contact_email_primary` field, if the user with that email exists in the user database of the application, the user is then logged in by generating an authentication token. If it doesn't exist, the user is created in the database and the authentication token is also generated. 
+Once the application has verified that the _key-secret_ configuration is correct, the user is authenticated using the `lis_person_contact_email_primary` field, if the user with that email exists in the user database of the application, the user is then logged in by generating an authentication token. If it does not exist, the user is created in the database and the authentication token is also generated. 
 
-Once the token is generated, the user can navigate already authenticated through the application and will be redirected to the interface of the class in which the key was generated.
+Once the token is generated, the user can navigate already authenticated through the application and will be redirected to the interface of the class in which the _key_ was generated.
 
 You can read more info in the official site of [IMS LTI implementation guide](https://www.imsglobal.org/specs/ltiv2p0/implementation-guide).
 
