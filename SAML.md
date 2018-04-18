@@ -16,9 +16,9 @@ The underlying communication is implemented using [passport-saml](https://github
 For a correct plugin operation some parameters must be defined as static environment variables if the plugin is activated.
 
 
-* SAML_PATH, default value `api/login/saml/callback` defined the return callback URL after the login has been successfully done on the Identity Provider side.
-* SAML_ENTRY_POINT, the Identity Provider's entry point to start the SAML process.
-* SAML_ISSUER, the SAML issuer defined within the Identity Provider configuration for the correct flow.
+* _SAML_PATH_, default value `api/login/saml/callback` defined the return callback URL after the login has been successfully done on the Identity Provider side.
+* _SAML_ENTRY_POINT_, the Identity Provider's entry point to start the SAML process.
+* _SAML_ISSUER_, the SAML issuer defined within the Identity Provider configuration for the correct flow.
 
 
 ## User Guide
