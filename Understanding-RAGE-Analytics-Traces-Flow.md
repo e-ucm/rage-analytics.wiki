@@ -167,7 +167,7 @@ As we can see these are the Storm Flux configuration parameters, defined inside 
 
 #### Accessing Storm Flux configuration from Storm Trident code
 
-This `flux.yml` file is executed with the Storm Trident analysis files defined within a `.jar` file (`real-time-jar-with-dependencies.jar`). Storm Flux executes a Storm Trident defined topology specifying the topology source class name. Our main analysis class is [Analysis.java](https://github.com/e-ucm/rage-analytics-real-time/blob/master/src/main/java/es/eucm/rage/real-time/Analysis.java). The method required by Storm Flux is [`Analysis#getTopology(Map<String, Object> conf)`](https://github.com/e-ucm/rage-analytics-real-time/blob/master/src/main/java/es/eucm/rage/real-time/Analysis.java#L50). Within the code of our analysis we can easily access the `flux.yml` configuration values (previously described):
+This `flux.yml` file is executed with the Storm Trident analysis files defined within a `.jar` file (`real-time-jar-with-dependencies.jar`). Storm Flux executes a Storm Trident defined topology specifying the topology source class name. Our main analysis class is [Analysis.java](https://github.com/e-ucm/rage-analytics-realtime/blob/master/default/src/main/java/es/eucm/rage/realtime/simple/Analysis.java). The method required by Storm Flux is [`Analysis#getTopology(Map<String, Object> conf)`](https://github.com/e-ucm/rage-analytics-realtime/blob/master/default/src/main/java/es/eucm/rage/realtime/simple/Analysis.java#L37). Within the code of our analysis we can easily access the `flux.yml` configuration values (previously described):
 
 ```Java
 // Storm flux Start-up function
@@ -188,7 +188,7 @@ public StormTopology getTopology(Map<String, Object> conf) {
 }
 ```
 
-Once we know how to access the Flux configuration parameters, the next step is to connect to Kafka (topic as `sessionId`) and pull data into the system to analyse it. For further understanding keep reading below.
+Once we know how to access the Flux configuration parameters, the next step is to connect to Kafka (topic as `sessionId`) and pull data into the system to analyze it. For further understanding keep reading below.
 
 #### Connecting to Kibana to pull data and parsing the data to usable objects
 
@@ -246,7 +246,7 @@ An example on how to connect to Kibana from the Storm Trident Java API is the fo
 	}
 ```
 
-For a full view at the code check out [RAGE Analytics Real-time KafkaTopology.java file](https://github.com/e-ucm/rage-analytics-real-time/blob/master/src/main/java/es/eucm/rage/real-time/topologies/KafkaTopology.java) which is an extension of the [RAGE Analytics Real-timeTopology.java file](https://github.com/e-ucm/rage-analytics-real-time/blob/master/src/main/java/es/eucm/rage/real-time/topologies/Real-timeTopology.java) that pulls data from a Kafka topic identified by the `sessionId` as a Storm Topology Spout.
+For a full view at the code check out [RAGE Analytics Real-time Kafka Topology file](https://github.com/e-ucm/rage-analytics-realtime/blob/master/common/src/main/java/es/eucm/rage/realtime/topologies/KafkaSpoutBuilder.java) which is an extension of the [RAGE Analytics Real-time Topology file](https://github.com/e-ucm/rage-analytics-realtime/blob/master/common/src/main/java/es/eucm/rage/realtime/topologies/TopologyBuilder.java) that pulls data from a Kafka topic identified by the `sessionId` as a Storm Topology Spout.
 
 #### Storm Trident computation
 
@@ -254,12 +254,12 @@ For a full view at the code check out [RAGE Analytics Real-time KafkaTopology.ja
 
 Using the Storm Trident API we process the data to:
 
-1. Sanitize each pulled document for Kibana Visualizations. Persists into `sessionId` ElasticSearch index as it can bee seen in the value returned from the method [`getTracesIndex`](https://github.com/e-ucm/rage-analytics-real-time/blob/master/src/main/java/es/eucm/rage/real-time/utils/DBUtils.java#L87).
-2. Compute the real-time gameplay state for the Alerts and Warnings System. Persists into `results-sessionId` ElasticSearch index as it can bee seen in the value returned from the method [`getResultsIndex`](https://github.com/e-ucm/rage-analytics-real-time/blob/master/src/main/java/es/eucm/rage/real-time/utils/DBUtils.java#L76).
+1. Sanitize each pulled document for Kibana Visualizations. Persists into `sessionId` ElasticSearch index as it can bee seen in the value returned from the method [`getTracesIndex`](https://github.com/e-ucm/rage-analytics-realtime/blob/master/common/src/main/java/es/eucm/rage/realtime/utils/ESUtils.java#L65).
+2. Compute the real-time gameplay state for the Alerts and Warnings System. Persists into `results-sessionId` ElasticSearch index as it can bee seen in the value returned from the method [`getResultsIndex`](https://github.com/e-ucm/rage-analytics-realtime/blob/master/common/src/main/java/es/eucm/rage/realtime/utils/ESUtils.java#L54).
 
-After the real-time analysis computation the resulting data is persisted in two different ElasticSearch indices. These indices must be named with the values of `sessionId` and `results-sessionId`. `sessionId` is a unique identifier of the class session of gameplay. A session is considered a time frame on which students play the game (e.g. a two hours exam), it has a starting date and it can end, or remain open forever. During a session multiple students play a game. Their traces are collected and processed by the system (described above). The `sessionId` value is provided to the analysis by the RAGE Analytics Back-end and it can be easily accessed as a configuration constant, described above (Flux deployment).
+After the real-time analysis computation the resulting data is persisted in two different ElasticSearch indices. These indices must be named with the values of `sessionId` and `results-sessionId`. `sessionId` is a unique identifier of the class session of gameplay. A session is considered a time frame on which students play the game (e.g. a two hours exam), it has a starting date and it can end, or remain open forever. During a session multiple students play a game. Their traces are collected and processed by the system (described above). The `sessionId` value is provided to the analysis by the [[RAGE Analytics Back-end | Back end overview]] and it can be easily accessed as a configuration constant, described above (Flux deployment).
 
-Note that these two ElasticSearch indices (`sessionId` and `results-sessionId`) are used later in the process and they must follow a defined structure.
+Note that these two ElasticSearch indexes (`sessionId` and `results-sessionId`) are used later in the process and they must follow a defined structure.
 
 #### `sessionId` index 
 
@@ -294,7 +294,7 @@ Note that these two ElasticSearch indices (`sessionId` and `results-sessionId`) 
 ...
 ```
 
-As we can see, the `sessionId` index is composed of one document per trace received with the correct `timestamp` and additional data from the trace "sanitized" (explained in the step 3.1).
+As we can see, the `sessionId` index is composed of one document per trace received with the correct `timestamp` and additional data from the trace "sanitized" (explained in the [step 3.1](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#31-sanitize-the-document-for-kibana-visualizations)).
 
 #### `results-sessionId` index 
 
@@ -327,11 +327,11 @@ The resulting structure of the `results-sessionId` index looks like the followin
 
 ```
 
-As we can se this index contains one document per player (identified by the `gameplayId`) that is playing the given session (identified by the `sessionId` value). This allows us to query information about the game play state of each player of a session in order to display an alerts and warnings system to the teacher. See step 3.2 for an in-depth look at the contents of a "game play state".
+As we can se this index contains one document per player (identified by the `gameplayId`) that is playing the given session (identified by the `sessionId` value). This allows us to query information about the game play state of each player of a session in order to display an alerts and warnings system to the teacher. See [step 3.2](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#32-compute-the-real-time-gameplay-state-for-the-alerts-and-warnings-system) for an in-depth look at the contents of a "game play state".
 
 ### 3.1 Sanitize the document for Kibana Visualizations
 
-Sanitize the document and persist it inside an ElasticSearch index (step 4). The resulting JSON document is designed to be used by Kibana (step 4) to create visualizations. This process sanitizes some fields adding basic trace values useful for the Kibana visualizations. The Storm Trident stream definition is as follows:
+Sanitize the document and persist it inside an ElasticSearch index (_step 4_). The resulting JSON document is designed to be used by Kibana (_step 4_) to create visualizations. This process sanitizes some fields adding basic trace values useful for the Kibana visualizations. The Storm Trident stream definition is as follows:
 
 ```java
 
@@ -357,11 +357,11 @@ Sanitize the document and persist it inside an ElasticSearch index (step 4). The
    // ... continue with further topology configuration...
 ```
 
-Defining [the analysis stream](https://github.com/e-ucm/rage-analytics-real-time/blob/master/src/main/java/es/eucm/rage/real-time/topologies/Real-timeTopology.java#L41): for each "trace" that we recieve from Kafka, [sanitize the trace](https://github.com/e-ucm/rage-analytics-real-time/blob/master/src/main/java/es/eucm/rage/real-time/states/DocumentBuilder.java#L86) and persist it to [`sessionId`](https://github.com/e-ucm/rage-analytics-real-time/blob/master/src/main/java/es/eucm/rage/real-time/states/ESGameplayState.java#L173) ElasticSearch index (traces index).
+Defining [the analysis stream](https://github.com/e-ucm/rage-analytics-realtime/blob/master/common/src/main/java/es/eucm/rage/realtime/topologies/TopologyBuilder.java): for each "trace" that we receive from Kafka, [sanitize the trace](https://github.com/e-ucm/rage-analytics-realtime/blob/master/common/src/main/java/es/eucm/rage/realtime/functions/DocumentBuilder.java) and persist it to [`sessionId`](https://github.com/e-ucm/rage-analytics-realtime/blob/master/common/src/main/java/es/eucm/rage/realtime/states/GameplayStateUpdater.java) ElasticSearch index (traces index).
 
 Kibana only allows numeric values for the Y-axis of its visualizations. In order to correctly display some common values (such as score or progress) we make sure they have a numeric format before persisting them in ElasticSearch for Kibana visualizations. The following changes are described below, for full information see the [RAGE Analytics Real-time DocumentBuilder buildTrace method](#step-1---tracker-to-collector):
 
-*  Adds "stored" field, similar to "timestamp" field. The "stored" field informs about the moment the trace has been stored inside the ElasticSearch database. The "timestamp" field describes the moment the trace has been created inside the [RAGE Analytics Tracker client](). Note that is different from "timestamp" field.
+*  Adds "stored" field, similar to "timestamp" field. The "stored" field informs about the moment the trace has been stored inside the ElasticSearch database. The "timestamp" field describes the moment the trace has been created inside the [[RAGE Analytics Tracker client | Tracker]]. Note that is different from "timestamp" field.
 * Sanitizes "score" field (if available) to be a float field (if it is a "string") that can be used in the Y-axis of Kibana visualizations.
 * Sanitizes "progress" field (if available) to be a float field (if it is a "string") that can be used in the Y-axis of Kibana visualizations.
 * Sanitizes "health" field (if available) to be a float field (if it is a "string") that can be used in the Y-axis of Kibana visualizations.
@@ -400,9 +400,9 @@ Considering the previous example, the final structure of the simple JSON documen
 Note that the fields "score", "progress", "health", "time" and "success" are not available so there are no changes made to that part of the document. The changes made are:
 
 1. Additional "stored" field with the moment the document has been stored inside the ElasticSearch database (note that is not the same as "timestamp" thich is the moment the document has been created inside the RAGE Analytics Tracker Client). 
-2. Numeric hash codes for the fields "gameplayId", "event", "type" and "target" in case we want to display them in the Y-axis of Kibana visualizations. Kibana visualizations would use the corresponding hash code numeric value (Y-axis) and match it with the string value of the actual document, e.g. "preferred": 12323, "Menu_Start": 12324, "Alternative": 12325.
+2. Numeric hash codes for the fields "gameplayId", "event", "type" and "target" in case we want to display them in the Y-axis of Kibana visualizations. Kibana visualizations would use the corresponding hash code numeric value (Y-axis) and match it with the string value of the actual document, e.g. `"preferred": 12323, "Menu_Start": 12324, "Alternative": 12325`.
 
-This document is stored in ElasticSearch exactly as presented above. RAGE Analytics Real-time stores a "sanitized" document for each trace pulled from Kafka (added by the RAGE Analytics Back-end). All the documents pulled from Kafka are sanitized and stored inside an ElasticSearch index with the name "sessionId"
+This document is stored in ElasticSearch exactly as presented above. RAGE Analytics Real-time stores a "sanitized" document for each trace pulled from Kafka (added by the [[RAGE Analytics Back-end | Back end overview]]). All the documents pulled from Kafka are sanitized and stored inside an ElasticSearch index with the name "sessionId".
 
 ### 3.2 Compute the real-time gameplay state for the Alerts and Warnings System
 
@@ -539,8 +539,7 @@ The Storm Trident stream definition is the following:
 
 ```
 
-For further information a [RAGE Analytics Real-time Topology local test](https://github.com/e-ucm/rage-analytics-real-time/blob/master/src/test/java/es/eucm/rage/real-time/Real-timeTopologyTest.java) tests the above topology on a local cluster, receiving data from a local file ([traces.txt](https://github.com/e-ucm/rage-analytics-real-time/blob/master/src/test/resources/traces.txt)). 
-The resulting format inside the ElasticSearch `results-sessionId` index looks as the following example: 
+For further information a [RAGE Analytics Real-time Topology local test](https://github.com/e-ucm/rage-analytics-realtime/blob/master/default/src/test/java/es/eucm/rage/realtime/RealtimeTopologyTest.java) tests the above topology on a local cluster, receiving data from some local [traces files for testing](https://github.com/e-ucm/rage-analytics-realtime/tree/master/default/src/test/resources/traces). The resulting format inside the ElasticSearch `results-sessionId` index looks as the following example: 
 
 ```javascript
 {
@@ -640,12 +639,12 @@ As we can see a count of each type of trace sent by each player is stored in thi
 This is a list of considerations before implementing a new RAGE Analytics Real-time file.
 
 * The analysis package must follow the restrictions described at the [Configuring the Analysis Package](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#the-analysis-package).
-* Starting method of our topology class can be found at the [RAGE Analytics Real-time Analysis.java class](https://github.com/e-ucm/rage-analytics-real-time/blob/master/src/main/java/es/eucm/rage/real-time/Analysis.java#L50).
-* Example connecting to Kafka to pull data at the [RAGE Analytics Real-time KafkaTopology.java class](https://github.com/e-ucm/rage-analytics-real-time/blob/master/src/main/java/es/eucm/rage/real-time/topologies/KafkaTopology.java#L37).
-* Converting String data from Kafka to [JSON](https://github.com/e-ucm/rage-analytics-real-time/blob/master/src/main/java/es/eucm/rage/real-time/functions/JsonToTrace.java) objects at the [RAGE Analytics Real-time KafkaTopology.java class](https://github.com/e-ucm/rage-analytics-real-time/blob/master/src/main/java/es/eucm/rage/real-time/topologies/KafkaTopology.java#L48).
-* ElasticSearch indices names definition at the [RAGE Analytics Real-time DBUtils.java class](https://github.com/e-ucm/rage-analytics-real-time/blob/master/src/main/java/es/eucm/rage/real-time/utils/DBUtils.java#L58), methods `getTracesIndex(String sessionId)` and `getResultsIndex(String sessionId)`.
-* Topology definition (Storm Trident API) at the [RAGE Analytics Real-time Real-timeTopology.java class](https://github.com/e-ucm/rage-analytics-real-time/blob/master/src/main/java/es/eucm/rage/real-time/topologies/Real-timeTopology.java#L41).
-    * [Sanitizing traces](https://github.com/e-ucm/rage-analytics-real-time/blob/master/src/main/java/es/eucm/rage/real-time/states/DocumentBuilder.java#L82) and [defining the analysis stream](https://github.com/e-ucm/rage-analytics-real-time/blob/master/src/main/java/es/eucm/rage/real-time/topologies/Real-timeTopology.java#L48) and persisting it to [`sessionId`](https://github.com/e-ucm/rage-analytics-real-time/blob/master/src/main/java/es/eucm/rage/real-time/states/ESGameplayState.java#L173) ElasticSearch index (traces index).
-    * [Real-time GamePlay State](https://github.com/e-ucm/rage-analytics-real-time/blob/master/src/main/java/es/eucm/rage/real-time/topologies/Real-timeTopology.java#L55) analysis definition and persisting to [`results-sessionId`](https://github.com/e-ucm/rage-analytics-real-time/blob/master/src/main/java/es/eucm/rage/real-time/states/ESGameplayState.java#L69) ElasticSearch index (results index).
-* Topology [tests example](https://github.com/e-ucm/rage-analytics-real-time/blob/master/src/test/java/es/eucm/rage/real-time/Real-timeTopologyTest.java).
-* Project [dependencies](https://github.com/e-ucm/rage-analytics-real-time/blob/master/pom.xml#L37) assembled at the [jar.xml assembly file](https://github.com/e-ucm/rage-analytics-real-time/blob/master/src/assembly/jar.xml).
+* Starting method of our topology class can be found at the [RAGE Analytics Real-time Analysis.java class](https://github.com/e-ucm/rage-analytics-realtime/blob/master/default/src/main/java/es/eucm/rage/realtime/simple/Analysis.java).
+* Example connecting to Kafka to pull data at the [RAGE Analytics Real-time Kafka Topology class](https://github.com/e-ucm/rage-analytics-realtime/blob/master/common/src/main/java/es/eucm/rage/realtime/topologies/KafkaSpoutBuilder.java).
+* Converting String data from Kafka to [JSON](https://github.com/e-ucm/rage-analytics-realtime/blob/master/common/src/main/java/es/eucm/rage/realtime/functions/JsonToTrace.java) objects at the [RAGE Analytics Real-time Kafka Topology class](https://github.com/e-ucm/rage-analytics-realtime/blob/master/common/src/main/java/es/eucm/rage/realtime/topologies/KafkaSpoutBuilder.java).
+* ElasticSearch indices names definition at the [RAGE Analytics Real-time ESUtils.java class](https://github.com/e-ucm/rage-analytics-realtime/blob/master/common/src/main/java/es/eucm/rage/realtime/utils/ESUtils.java), methods `getTracesIndex(String sessionId)` and `getResultsIndex(String sessionId)`.
+* Topology definition (Storm Trident API) at the [RAGE Analytics Real-time Real-time Topology class](https://github.com/e-ucm/rage-analytics-realtime/blob/master/default/src/main/java/es/eucm/rage/realtime/simple/topologies/TopologyBuilder.java).
+    * [Sanitizing traces](https://github.com/e-ucm/rage-analytics-realtime/blob/master/common/src/main/java/es/eucm/rage/realtime/functions/DocumentBuilder.java) and [defining the analysis stream](https://github.com/e-ucm/rage-analytics-realtime/blob/master/default/src/main/java/es/eucm/rage/realtime/simple/topologies/TopologyBuilder.java) and persisting it to [`sessionId`](https://github.com/e-ucm/rage-analytics-realtime/blob/master/common/src/main/java/es/eucm/rage/realtime/states/GameplayStateUpdater.java) ElasticSearch index (traces index).
+    * [Real-time GamePlay State](https://github.com/e-ucm/rage-analytics-realtime/blob/master/default/src/main/java/es/eucm/rage/realtime/simple/topologies/TopologyBuilder.java) analysis definition and persisting to [`results-sessionId`](https://github.com/e-ucm/rage-analytics-realtime/blob/master/common/src/main/java/es/eucm/rage/realtime/states/GameplayStateUpdater.java) ElasticSearch index (results index).
+* Topology [tests example](hhttps://github.com/e-ucm/rage-analytics-realtime/blob/master/default/src/test/java/es/eucm/rage/realtime/RealtimeTopologyTest.java).
+* Project [dependencies](https://github.com/e-ucm/rage-analytics-realtime/blob/master/pom.xml) assembled at the [jar.xml assembly file](https://github.com/e-ucm/rage-analytics-realtime/blob/master/default/src/assembly/jar.xml).
