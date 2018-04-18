@@ -1,6 +1,6 @@
 ## The administration frontend
 
-The [A2](https://github.com/e-ucm/rage-analytics/wiki/A2-Overview) project has a administration view to manage the users, roles and applications. The user that logs into A2 must have the `admin` role in order to access these options. In the default installation, a `root` user with password `root` is created when the application is first launched (default `admin` username and password are configurable both in A2 and through docker-compose.yml environment variables).
+The [A2](https://github.com/e-ucm/rage-analytics/wiki/A2-Overview) project has a administration view to manage the users, roles and applications. The user that logs into A2 must have the `admin` role in order to access these options. In the default installation, a `root` user with password `root` is created when the application is first launched (default `admin` _username_ and _password_ are configurable both in A2 and through `docker-compose.yml` environment variables).
 
 The administration view has three main tabs, detailed below:
  * [Users](#users-tab)
@@ -24,8 +24,9 @@ This tab allows to add and edit the applications used by the [A2](https://github
 ![applicationsview](https://cloud.githubusercontent.com/assets/5657407/10539399/a09ce780-73ff-11e5-947e-8a5758593148.png)
 **Figure 3**.: the applications tab in the administration view allows to edit the applications information.
 
-To add a new application the admin has two options: (1) add the application from a script (`Raw` button) or
- (2) use text-fields and boxes (`Wizard` button).
+To add a new application the _admin_ has two options: 
+   1. Add the application from a script (`Raw` button)
+   1. Use text-fields and boxes (`Wizard` button).
 
 More information about applications, including their fields, can be found in the [[applications wiki page | A2 Applications]].
 
