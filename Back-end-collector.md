@@ -4,7 +4,7 @@ The Collector endpoint exposes two main REST API calls that must be done in the 
 
 1.-  `POST /api/collector/start/:trackingCode`: this method must be invoked once every time a new tracking session starts (for instance, a player connects to the game and we must send log data).
 
-_Requirements_:
+_**Requirements**_:
 
 The [`trackingCode`](https://github.com/e-ucm/rage-analytics/wiki/Tracking-code) is an unique tracking code identifying the game. This code is created in the [[frontend | Front end Overview]].
 
@@ -20,9 +20,9 @@ This API call expects an 'Authorization' header with the following format if the
 }
 ```
 
-This format is used when the user is already authenticated. The [[JSON Web Token]] is the token received when  [logging in](http://e-ucm.github.io/a2/#api-Login-Login) as an identified user in the Authorization & Authentication (A2) service. Note that if the value of the `Authorization` header is the JSON Web Token received when logging into the Authorization & Authentication system (A2) the `actor` field of the response will have the player name field value set to the authenticated user.
+This format is used when the user is already authenticated. The [[JSON Web Token]] is the token received when  [logging in](http://e-ucm.github.io/a2/#api-Login-Login) as an identified user in the [[Authorization & Authentication (A2) | A2 Overview]] service. Note that if the value of the `Authorization` header is the JSON Web Token received when logging into the [[Authorization & Authentication system (A2) | A2 Overview]] the `actor` field of the response will have the player name field value set to the authenticated user.
 
-_Response (check below for further detail)_:
+_**Response** (check below for further detail)_:
 
 ```
 {
@@ -35,7 +35,7 @@ _Response (check below for further detail)_:
 2.- `POST /api/collector/track`: This API call should be invoked after the first one has returned successfully with
 an `authToken`. This API call can be invoked every time new data must be sent to the server and analyzed. The tracking data must be sent inside the body of this API call.
 
-Note that the [[RAGE analytics back-end | Back end Overview]] expects an array of xAPI Statements as `body` of this API call, following some [xAPI tracking model](https://github.com/e-ucm/xapi-seriousgames/blob/master/xAPI%20Profile.md).
+Note that the [[RAGE analytics back-end | Back end Overview]] expects an array of [[xAPI Statements | Experience API (xAPI) Statements]] as `body` of this API call, following some [xAPI tracking model](https://github.com/e-ucm/xapi-seriousgames/blob/master/xAPI%20Profile.md).
 
 ## Collector workflow as a logged in user or an anonymous user 
 
@@ -44,24 +44,24 @@ As a Tracking client that wants send data to the Collector endpoint it must foll
 1.  Send one POST `<base_path>/collector/start/:trackingCode`
 2.  Send many POST `<base_path>/collector/track`
 
-Depending on the information sent to the start method (1. POST `<base_path>/collector/start/:trackingCode`)
-the responses might vary. Let's see the possible use cases:
+Depending on the information sent to the start method (1. `POST` to `<base_path>/collector/start/:trackingCode`)
+the responses might vary. The following use cases are possible:
 
-### Case 1 - Sending data as a Logged In user. This means that we have logged in against the [A2](https://github.com/e-ucm/a2) module and received a correct JSON Web Token
+### Case 1 - Sending data as a Logged In user. This means that we have logged in against the A2 module and received a correct JSON Web Token
 
-1.1 - We start a new session as an identified user because we have a correct JSON Web Token for the first time (session count is 1)
+1.1 - We start a new session as an identified user because we have a correct [[JSON Web Token]] for the first time (session count is 1)
 
 ![11](https://cloud.githubusercontent.com/assets/5658058/24261966/f090914c-0ff8-11e7-9331-c9178bb1844a.png)
 
-1.2 - We start a new session as the same identified user as before because we have a correct JSON Web Token for the second time (session count is 2)
+1.2 - We start a new session as the same identified user as before because we have a correct [[JSON Web Token]] for the second time (session count is 2)
 
 ![12](https://cloud.githubusercontent.com/assets/5658058/24262236/c9de0ea2-0ff9-11e7-89f3-66d1f5b2391b.png)
 
-1.3 - We provide a non JSON Web Token compliant format for the Authorization header, an error is received (400)
+1.3 - We provide a non [[JSON Web Token]] compliant format for the Authorization header, an error is received (400)
 
 ![13](https://cloud.githubusercontent.com/assets/5658058/24262009/0b6986b8-0ff9-11e7-8e89-2a239725764b.png)
 
-### Case 2 - Collecting data as an anonymous user (without logging in agains the  [A2](https://github.com/e-ucm/a2) module)
+### Case 2 - Collecting data as an anonymous user (without logging in against the  [[A2 | A2 Overview]] module)
 
 2.1 - Just start a session without providing any Authorization header or any body in the request (session count is 1)
 
