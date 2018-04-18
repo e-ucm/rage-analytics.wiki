@@ -67,11 +67,11 @@ supervisor        /bin/sh -c ./goStorm.sh su ...   Up       6700/tcp, 6701/tcp, 
 ```
 
 The following services will be launched:
-* `a2` at `http://your-ip:3000`: running [Authentication&Authorization](https://github.com/e-ucm/a2) server. Allows registering server-side applications (such as the `rage-analytics-back-end`) .
-* `back` at `http://your-ip:3000/api/proxy/gleaner/`: the [Analytics Back-end](https://github.com/e-ucm/rage-analytics-backend) server. Previously known as Gleaner-back-end.
-* `front` at `http://your-ip:3000/api/proxy/afront/`: the [Analytics Front-end](https://github.com/e-ucm/rage-analytics-frontend) server. Previously known as Gleaner-frontend.
+* `a2` at `http://your-ip:3000`: running [[Authentication&Authorization | A2 Overview ]] server. Allows registering server-side applications (such as the `rage-analytics-back-end`) .
+* `back` at `http://your-ip:3000/api/proxy/gleaner/`: the [[Analytics Back-end | Back end overview]] server. Previously known as Gleaner-back-end.
+* `front` at `http://your-ip:3000/api/proxy/afront/`: the [[Analytics Front-end | Front end overview]] server. Previously known as Gleaner-frontend.
 
-Other servers, exposed by default but which would be firewalled of in a production deployment, include
+Other servers, exposed by default but which would be fire-walled of in a production deployment, include
 * OpenLRS at `http://your-ip:8180`
 * Storm UI at `http://your-ip:8081`
 
