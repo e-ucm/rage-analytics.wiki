@@ -18,24 +18,24 @@
 
 ## General flow of data
 
-* **Step 1.** The [[RAGE Analytics Tracker | Tracker]] sends [xAPI-serious games](https://github.com/e-ucm/xapi-seriousgames) traces from the client side. This generally happens while students play tracking-enabled games; but can also be used from a test environment to test the tracker and analytics.
+* **Step 1.** The [[RAGE Analytics Tracker | Tracker]] sends [[xAPI-serious games | Experience API (xAPI) Statements]] traces from the client side. This generally happens while students play tracking-enabled games; but can also be used from a test environment to test the tracker and analytics.
 * **Step 2.** The [[RAGE Analytics Back-end Collector | Back-end-Overview]] receives the sent traces. The xAPI-formatted data is parsed into a simple-JSON format with some minor additions (assuming that traces are following the correct xAPI format) and sent to a Kafka topic.
-* **Step 3.** The [[RAGE Analytics Real-time | Real-time-Overview]] pulls the simple-JSON data from the Kafka topic. Composes the real-time state information per player (analysis) and stores the data in two ElasticSearch indices. This data is used to create dashboards. To sumarize the Inputs/Outputs of this step:
+* **Step 3.** The [[RAGE Analytics Real-time | Real-time-Overview]] pulls the simple-JSON data from the Kafka topic. Composes the real-time state information per player (analysis) and stores the data in two ElasticSearch indexes. This data is used to create dashboards. To summarize the inputs and outputs of this step are:
     * Kafka (Input): Kafka partition (identified by the `sessionId`) containing the data from step 2.
     * ElasticSearch (output 1): index (identified by `sessionId`) containing the sanitized traces for Kibana visualizations (step 4).
-    * ElasticSearch (output 2): index (identified by 'results-sessionId`) containing the game-play state per player for the Alerts and Warnings system (step 5).
-* **Step 4.** [[Kibana (FRONTEND) | Front-end-Overview]] queries one index to create the visualizations assigned.
-* **Step 5.** [[The Alerts and Warnings System (FRONTEND) | Alerts-and-warnings]] uses the second index to correctly trigger warnings or alerts depending on the configuration.
+    * ElasticSearch (output 2): index (identified by `results-sessionId`) containing the game-play state per player for the Alerts and Warnings system (step 5).
+* **Step 4.** [[Kibana (front-end) | Front-end-Overview]] queries one index to create the visualizations assigned.
+* **Step 5.** [[The Alerts and Warnings System (front-end) | Alerts-and-warnings]] uses the second index to correctly trigger warnings or alerts depending on the configuration.
 
-As we can see the workflow starts with the client-side (step 1) data collection of the infrastructure, passing through the back-end (step 2 and 3) for the analysis, to finally end in the frontend (steps 4 and 5) dashboards of the teacher.
+As we can see the work-flow starts with the client-side (_step 1_) data collection of the infrastructure, passing through the back-end (_step 2_ and _step 3_) for the analysis, to finally end in the front-end (_step 4_ and _step 5_) [[dashboards of the teacher | Default visualizations teacher]].
 
-This is a complex process that requires the communication of different modules (client, back-end, frontend) that are implemented using different programming languages (Java, JavaScript, C#, etc.) and technologies (NodeJS, Apache Kafka, Apache Storm, ElasticSearch, MongoDB, Kibana, etc.).
+This is a complex process that requires the communication of different modules (client, back-end, front-end) that are implemented using different programming languages (Java, JavaScript, C#, etc.) and technologies (NodeJS, Apache Kafka, Apache Storm, ElasticSearch, MongoDB, Kibana, etc.).
 
-Depending on which step of the process we find ourselves on, the format of the data may change. The data always follows JSON specific formats, with subtle changes in the structure. The use of different format standards for the data allows us to implement a sustainable comunication within the different modules of the RAGE Analytics infrastructure. The following JSON formats are used for the data.
+Depending on which step of the process we find ourselves on, the format of the data may change. The data always follows JSON specific formats, with subtle changes in the structure. The use of different format standards for the data allows us to implement a sustainable communication within the different modules of the RAGE Analytics infrastructure. The following JSON formats are used for the data.
 
 ## Step 1 - Tracker to Collector
 
-RAGE Analytics Tracker Client data uses [xapi-seriousgames](https://github.com/e-ucm/xapi-seriousgames) JSON structure to send the data to the RAGE Analytics Back-end Collector (step 2). Lets consider the following trace as an example.
+RAGE Analytics Tracker Client data uses [xapi-seriousgames](https://github.com/e-ucm/xapi-seriousgames) JSON structure to send the data to the RAGE Analytics [[Back-end Collector]] (_step 2_). Lets consider the following trace as an example.
 ```json
 {
     "actor": { 
@@ -78,10 +78,10 @@ For the purpose of this example, the xAPI trace carries some additional variable
 
 ## Step 2 - Collector to Real-time
 
-[[RAGE Analytics Back-end | Back-end-Overview]] outputs the data to the Kafka queue (step 3) in a simple JSON format. This JSON format collects the key information from the xapi-seriousgames input (step 2) structure into a simple JSON document adding some minor improvements to the data.
+[[RAGE Analytics Back-end | Back-end-Overview]] outputs the data to the Kafka queue (_step 3_) in a simple JSON format. This JSON format collects the key information from the xapi-seriousgames input (_step 2_) structure into a simple JSON document adding some minor improvements to the data.
 
-* Information about the version of the game and the game-play of the student is added (a student can have multiple game-plays). This is useful to the RAGE Analytics Real-time (step 3) to perform specific analysis functions (for instance aggregations by game, gameplay or session).
-* Information from the [xapi-seriousgames](https://github.com/e-ucm/xapi-seriousgames) JSON structure is extracted. Full information can be found at the [RAGE Analytics Back-end TracesConverter.js](https://github.com/e-ucm/rage-analytics-backend/blob/master/lib/tracesConverter.js). The resulting simple JSON document is sent to Kafka queue to be analysed by the RAGE Analytics Real-time (step 3). The resulting simple JSON document is the following:
+* Information about the version of the game and the game-play of the student is added (a student can have multiple game-plays). This is useful to the [[RAGE Analytics Real-time | Real time Overview]] (_step 3_) to perform specific analysis functions (for instance aggregations by game, gameplay or session).
+* Information from the [xapi-seriousgames](https://github.com/e-ucm/xapi-seriousgames) JSON structure is extracted. Full information can be found at the [RAGE Analytics Back-end TracesConverter.js](https://github.com/e-ucm/rage-analytics-backend/blob/master/lib/tracesConverter.js). The resulting simple JSON document is sent to Kafka queue to be analyzed by the [[RAGE Analytics Real-time | Real time Overview]] (_step 3_). The resulting simple JSON document is the following:
 
 ```javascript
 {
@@ -113,9 +113,9 @@ For the purpose of this example, the xAPI trace carries some additional variable
 }
 ``` 
 
-As we can se, the xapi-seriousgames structure has been greatly simplified inside a simple JSON document preserving the key information such as "timestamp", "name", "event", "target", "type", response (extracted from Actor, Verb, Object and Result sub-documents) and the additional metadata variables ("performanceAnalysis", "hasInventory" and "previousResponse") from the extensions sub-document are stored inside the "ext" sub-document.
+As we can see, the xapi-seriousgames structure has been greatly simplified inside a simple JSON document preserving the key information such as "timestamp", "name", "event", "target", "type", response (extracted from Actor, Verb, Object and Result sub-documents) and the additional metadata variables ("performanceAnalysis", "hasInventory" and "previousResponse") from the extensions sub-document are stored inside the "ext" sub-document.
 
-This transformation process is performed at the [RAGE Analytics Back-end TracesConverter.js](https://github.com/e-ucm/rage-analytics-back-end/blob/master/lib/tracesConverter.js). Some tests demmonstrating this process can be found at the [RAGE Analytics Back-end TracesConverter Tests](https://github.com/e-ucm/rage-analytics-back-end/blob/master/test/tests/tracesConverterTest.js).
+This transformation process is performed at the [RAGE Analytics Back-end TracesConverter.js](https://github.com/e-ucm/rage-analytics-backend/blob/master/lib/tracesConverter.js). Some tests demonstrating this process can be found at the [RAGE Analytics Back-end Traces Converter Tests](https://github.com/e-ucm/rage-analytics-backend/blob/master/test/tests/tracesConverterTest.js).
 
 ## Step 3 - Real-time, from Kafka to ElasticSearch
 
@@ -125,13 +125,13 @@ Consider the following key notes:
 
 * In order to facilitate the deployment of real-time computations we use [Storm Flux](http://storm.apache.org/releases/2.0.0-SNAPSHOT/flux.html), "a framework for creating and deploying Apache Storm streaming computations with less friction".
 
-* Furthermore, to facilitate our analysis API we use [Storm Trident](http://storm.apache.org/releases/1.0.2/Trident-tutorial.html), "a high-level abstraction for doing real-time computing on top of Storm".
+* Furthermore, to facilitate our analysis API we use [Storm Trident](http://storm.apache.org/releases/2.0.0-SNAPSHOT/Trident-tutorial.html), "a high-level abstraction for doing real-time computing on top of Storm".
 
-The Inputs/Outputs of this step are:
+The inputs and outputs of this step are:
 
 * Kafka (Input): Kafka partition (identified by the `sessionId`) containing the data from step 2.
 * ElasticSearch (output 1): index (identified by `sessionId`) containing the sanitized traces for Kibana visualizations (step 4).
-* ElasticSearch (output 2): index (identified by `results-sessionId`) containing the gameplay state per player for the Alerts and Warnings system (step 5).
+* ElasticSearch (output 2): index (identified by `results-sessionId`) containing the gameplay state per player for the Alerts and Warnings system (_step 5_).
 
 #### Storm Flux configuration files
 
@@ -141,7 +141,7 @@ Our computation system is deployed through Flux. RAGE Analytics Back-end exports
 * `sessionId`: this is a unique identifier that must be used as the index name when writing the analysis documents to ElasticSearch.
 * `elasticsearchUrl`: used to connect to elasticsearch without the port (the default elasticsearch port is 9300) and persist the results.
 
-More information about the Storm-Flux specification can be found at the [Storm Flux Documentation](https://github.com/apache/storm/blob/master/external/flux/README.md).
+More information about the Storm-Flux specification can be found at the [Storm Flux Documentation](https://github.com/apache/storm/blob/master/flux/README.md).
 
 The previous variables are used by the RAGE Analytics Back-end to compile a `flux.yml` configuration file with the following structure:
 
