@@ -1,4 +1,4 @@
-A High Level Overview of the data model for the Backend 2.0 infrastructure is represented in the following figure:
+A High Level Overview of the data model for the **new Back-end infrastructure** is represented in the following figure:
 
 ![image1](https://user-images.githubusercontent.com/5658058/31728693-450e109a-b42d-11e7-9da9-d1aa36114606.png)
 
@@ -62,7 +62,7 @@ List of traces with the same format as the IN flow but with an additional field
 
 **Current Gameplay State:**
 
-        List of documents, one document per player. A snapshot of the current state (aggregated core xAPI Serious Games Profile attributes)  of the behaviour of each player is stored with the following format:
+List of documents, one document per player. A snapshot of the current state (aggregated core [[xAPI | Experience API (xAPI) Statements]] Serious Games Profile attributes)  of the behavior of each player is stored with the following format:
 
 ```
 {
