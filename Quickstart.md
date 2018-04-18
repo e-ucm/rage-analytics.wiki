@@ -74,4 +74,4 @@ Check out the Sign up page of the [[Analytics Front-end | Front end overview]]: 
 
 ## Other info
 
-If you want to know how to manage users, [[A2 roles]] and [[A2 applications]] by the [[A2 | A2 Overview]] interface you can see the [[administration view | A2 Admin view]].
+If you want to know how to manage users, [[roles | A2 roles]] and [[applications | A2 applications]] by the [[A2 | A2 Overview]] interface you can see the [[administration view | A2 Admin view]].
