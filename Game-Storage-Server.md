@@ -1,10 +1,10 @@
 ## Introduction
-The Game Storage Server-Side allows game developers to store information from game-plays. Information to be stored may include:
+The **Game Storage Server-Side** allows game developers to store information from game-plays. Information to be stored may include:
 * player preferences
 * game status
 * other player saved settings
 
-This storage of information allows developers to load the information back to the game when the user starts a new game play, managing the players' preferences or the status of the game.
+This storage of information allows `developers` to load the information back to the game when the user starts a new game play, managing the players' preferences or the status of the game.
 
 Information from game-plays can be stored through `POST` requests to `/api/proxy/gamestorage/storage/<game>`. To obtain the stored information for a user, a `GET` request should be made to `/api/proxy/gamestorage/storage/<game>/<user>`
 
