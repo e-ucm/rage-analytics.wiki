@@ -16,7 +16,7 @@ The `developer` has the following set of default visualizations:
 
 * Pie chart showing the number of times each accessible has been accessed per player.
 * Line chart showing the use of [[xAPI | Experience API (xAPI) Statements]] verbs over time.
-* Bar chart showing the number of times each [[xAPI verb | Experience API (xAPI) Statements]] has been used.
+* Bar chart showing the number of times each [[xAPI | Experience API (xAPI) Statements]] verb has been used.
 * Bar chart showing for each video the number of times it has seen and skipped by players.
 
 ![developer_visualizations_2](https://cloud.githubusercontent.com/assets/19714314/19185212/eadfa950-8c80-11e6-9bc0-50b6ffd04ff9.png)
