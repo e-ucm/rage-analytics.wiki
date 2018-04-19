@@ -1,4 +1,4 @@
-The game link is a connection between the game model and the actual game. The developer must set up a correct link to the game when the game model has been created and [[configured | Tracking code]]. The game link can be added from the developer configuration page:
+The **game link** is a connection between the game model and the actual game. The `developer` must set up a correct link to the game when the game model has been created and [[configured | Tracking code]]. The game link can be added from the developer configuration page:
 
 ![add_game_links_1](https://cloud.githubusercontent.com/assets/19714314/19109870/94c2f52a-8af7-11e6-8c6a-56556fb4c379.png)
 
