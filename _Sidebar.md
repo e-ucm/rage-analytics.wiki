@@ -11,7 +11,6 @@
     * [[QuickStart | Quickstart]]
   * **[[Tracker]]**
     * [[Experience API (xAPI) Statements]]
-  * **[[Game Storage Server | Game storage server]]**
   * **[[A2 | A2 Overview]]**
     * [[Administration view | A2 Admin view]]
     * [[Applications | A2 Applications]]
@@ -49,5 +48,6 @@
   * **[[Analytics Back-end | Back end Overview]]**
     * [[Collector | Back end collector]]
     * [[Architecture Overview | Backend architecture overview]]
+  * **[[Game Storage Server | Game storage server]]**
   * **[[ Upgrading RAGE Analytics]]**
   * **[[Wiki Style Guide]]**
