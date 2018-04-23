@@ -40,7 +40,6 @@ To generate traces from your game, you can integrate one of the available [track
     * [[QuickStart | Quickstart]]
   * **[[Tracker]]**
     * [[Experience API (xAPI) Statements]]
-  * **[[Game Storage Server | Game storage server]]**
   * **[[Analytics Front-end | Front end Overview]]**
     * [[Analysis configuration]]
       * [1.Select the analysis](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#select-the-analysis)
@@ -58,4 +57,5 @@ To generate traces from your game, you can integrate one of the available [track
   * **[[Analytics Back-end | Back end Overview]]**
     * [[Collector | Back end collector]]
     * [[Architecture Overview | Backend architecture overview]]
+  * **[[Game Storage Server | Game storage server]]**
   * **[[ Upgrading RAGE Analytics]]**
