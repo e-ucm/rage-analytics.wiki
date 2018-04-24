@@ -1,6 +1,6 @@
 ## BEACONING Teacher Dashboard
 
-The **H2020 EU BEACONING Project** required a new teacher dashboard to cover the needs of the projects (e.g. games and mini-games, location-based activities). The **teacher dashboard** developed for BEACONING contains 5 sections:
+The **H2020 EU BEACONING Project** required a new teacher dashboard to cover the needs of the project (e.g. games and mini-games, location-based activities). The **teacher dashboard** developed for BEACONING contains 5 sections:
 
 ### 1. General
 
