@@ -50,6 +50,7 @@ Complete information about the system can be found here.
     * Default visualizations
       * [[Teacher | Default visualizations teacher]]
       * [[Developer | Default visualizations developer]]
+      * [[BEACONING Teacher Dashboard]]
     * [[OpenLRS Dashboards]]
   * **[[Analytics Back-end | Back end Overview]]**
     * [[Collector | Back end collector]]
