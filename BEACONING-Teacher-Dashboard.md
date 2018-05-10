@@ -58,6 +58,6 @@ This section contains visualizations for location-based games.
 * **Heat map**: the heat map shows the location of the activities carried out.
 * **Time to reach POI (min, avg, max)**: this bar chart shows for each POI (Point of Interest) the times needed to reach it (minimum, average and maximum) in 3 bars for POI.
 
-![5-location](https://user-images.githubusercontent.com/19714314/39175747-9ea10ef4-479a-11e8-9dad-5e34ee77a1e6.png)
+![5-location](https://user-images.githubusercontent.com/19714314/39865462-7d69bdea-543c-11e8-9b74-6c7bcba1f31b.png)
 
 **Figure 5**.: BEACONING Teacher Dashboard. Location visualizations.
