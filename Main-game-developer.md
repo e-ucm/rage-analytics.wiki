@@ -40,6 +40,7 @@ To generate traces from your game, you can integrate one of the available [track
     * [[QuickStart | Quickstart]]
   * **[[Tracker]]**
     * [[Experience API (xAPI) Statements]]
+    * [[xAPI SG Profile]]
   * **[[Analytics Front-end | Front end Overview]]**
     * [[Analysis configuration]]
       * [1.Select the analysis](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#select-the-analysis)
