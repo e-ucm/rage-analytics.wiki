@@ -23,6 +23,7 @@ Some [[alerts and warnings | Alerts and warnings]] can also be configured to be 
     * [[QuickStart | Quickstart]]
   * **[[Tracker]]**
     * [[Experience API (xAPI) Statements]]
+    * [[xAPI SG Profile]]
   * **[[Analytics Real-time | Real time Overview]]**
     * [[Alerts and warnings]]
   * **[[Analytics Front-end | Front end Overview]]**
