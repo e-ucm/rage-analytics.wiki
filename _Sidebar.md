@@ -11,6 +11,7 @@
     * [[QuickStart | Quickstart]]
   * **[[Tracker]]**
     * [[Experience API (xAPI) Statements]]
+    * [[xAPI SG Profile]]
   * **[[A2 | A2 Overview]]**
     * [[Administration view | A2 Admin view]]
     * [[Applications | A2 Applications]]
