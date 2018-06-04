@@ -36,6 +36,7 @@ Some [[alerts and warnings | Alerts and warnings]] can also be configured to be 
     * [[Dashboards and visualizations]]
       * [[Default teacher dashboard | Default visualizations teacher]]
       * [[Default developer dashboard | Default visualizations developer]]
+      * [[Thomas Kilmann visualizations]]
       * [[BEACONING teacher dashboard]]
     * [[OpenLRS Dashboards]]
   * **[[ Upgrading RAGE Analytics]]**
