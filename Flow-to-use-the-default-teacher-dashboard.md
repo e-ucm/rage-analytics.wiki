@@ -1,6 +1,19 @@
 ###  Visualizations we want to see
 
-The complete description of the visualizations included in the default dashboard available for `teachers` can be seen on the [[teacher dashboard wiki page | Default visualizations teacher]].
+The complete description of the visualizations included in the default dashboard available for `teachers` can be seen on the [[teacher dashboard wiki page | Default visualizations teacher]]. As a recap, the visualizations are the following:
+
+1. Videos seen/skipped
+1. Progress of players per time
+1. Number of players
+1. Correct/Incorrect options in questions
+1. Correct/Incorrect alternatives selected in questions
+1. Times in completables
+1. Score achieved in completables
+1. Number of games completed
+1. Progress in completables
+1. Alternatives selected in questions
+
+The following sections summarize the process to obtain these visualizations from the end backwards, that is, from the visualizations we want to achieved, we go back to the analysis that need to be performed to obtain those visualizations, then to the Experience API (xAPI) traces that are required for those analysis and finally, the calls that developers need to make to the tracker and the specific parameters required in those calls to successfully obtain those xAPI traces.
 
 ### Analysis performed to obtained the visualizations
 
