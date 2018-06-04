@@ -51,10 +51,10 @@ To generate traces from your game, you can integrate one of the available [track
     * [[Tracking code]]
     * [[Adding game links]]
     * [[Set up a class]]
-    * Default visualizations
-      * [[Teacher | Default visualizations teacher]]
-      * [[Developer | Default visualizations developer]]
-      * [[BEACONING Teacher Dashboard]]
+    * [[Dashboards and visualizations]]
+      * [[Default teacher dashboard | Default visualizations teacher]]
+      * [[Default developer dashboard | Default visualizations developer]]
+      * [[BEACONING teacher dashboard]]
     * [[OpenLRS Dashboards]]
   * **[[Analytics Back-end | Back end Overview]]**
     * [[Collector | Back end collector]]
