@@ -33,9 +33,9 @@ Some [[alerts and warnings | Alerts and warnings]] can also be configured to be 
       * [3.Select visualizations](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#select-visualizations)
       * [4.Configure fields](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#configure-fields)
       * [5.Test the configuration](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#test-the-configuration)
-    * Default visualizations
-      * [[Teacher | Default visualizations teacher]]
-      * [[Developer | Default visualizations developer]]
-      * [[BEACONING Teacher Dashboard]]
+    * [[Dashboards and visualizations]]
+      * [[Default teacher dashboard | Default visualizations teacher]]
+      * [[Default developer dashboard | Default visualizations developer]]
+      * [[BEACONING teacher dashboard]]
     * [[OpenLRS Dashboards]]
   * **[[ Upgrading RAGE Analytics]]**
