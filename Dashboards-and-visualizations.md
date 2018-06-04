@@ -1,7 +1,7 @@
 # Contents
 
 * **[Introduction](#introduction)**
-* **[Available Dashboards](#available-dashboards)**
+* **[Available Dashboards](#available-dashboards-and-visualizations)**
   * [[Default teacher dashboard | Default visualizations teacher]]
   * [[Default developer dashboard | Default visualizations developer]]
   * [[Thomas Kilmann visualizations]]
@@ -15,7 +15,7 @@ An additional set of visualizations was developed as requested for the H2020 EU 
 
 An additional dashboard has been developed for teachers as requested for the H2020 EU BEACONING Project. This dashboard includes location-based activities.
 
-## Available Dashboards
+## Available Dashboards and Visualizations
 
   * [[Default teacher dashboard | Default visualizations teacher]]
   * [[Default developer dashboard | Default visualizations developer]]
