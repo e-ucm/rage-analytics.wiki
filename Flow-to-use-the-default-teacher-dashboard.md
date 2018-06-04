@@ -42,7 +42,7 @@ All traces have _actor_: player id.
    * _object_: name of the alternative (question)
    * _result_:
      * _success_: true if correct; false if incorrect
-1. Times in completables: Completable (initialized & completed)
+1. Times in completables:
    * _verb_: initialized and completed
    * _object_: name of the completable
 1. Score achieved in completables:
@@ -54,7 +54,7 @@ All traces have _actor_: player id.
    * _verb_: completed
    * _object_: name of the full game
      * _objectType_: serious-game
-1. Progress in completables: Completable (progressed)
+1. Progress in completables:
    * _verb_: progressed
    * _object_: name of the completable
    * _result_:
