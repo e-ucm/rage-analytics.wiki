@@ -68,25 +68,25 @@ All traces have _actor_: player id.
 ### Tracker calls
 
 1. Videos seen/skipped:  
-`Tracker.T.accessible.Accessed("videoId", Accessible.Cutscene);` and  
-`Tracker.T.accessible.Skipped("videoId", Accessible.Cutscene);`
+`Tracker.T.accessible.Accessed(videoId, Accessible.Cutscene);` and  
+`Tracker.T.accessible.Skipped(videoId, Accessible.Cutscene);`
 1. Progress of players per time:  
-`Tracker.T.completable.Progressed("SeriousGameId", Completable.Serious-Game, progress);`
+`Tracker.T.completable.Progressed(SeriousGameId, Completable.Serious-Game, progress);`
 1. Number of players:  
-`Tracker.T.completable.Initialized("SeriousGameId", Completable.Serious-Game);`
+`Tracker.T.completable.Initialized(SeriousGameId, Completable.Serious-Game);`
 1. Correct/Incorrect options in questions:  
 `Tracker.T.alternative.Selected(questionId, response, Alternative.Question);`
 1. Correct/Incorrect alternatives selected in questions:  
 `Tracker.T.alternative.Selected(questionId, response, Alternative.Question);`
 1. Times in completables: for instance, if completable is of type quest:  
-`Tracker.T.completable.Initialized("CompletableId", Completable.Quest);` and  
-`Tracker.T.completable.Completed("CompletableId", Completable.Quest);`
+`Tracker.T.completable.Initialized(CompletableId, Completable.Quest);` and  
+`Tracker.T.completable.Completed(CompletableId, Completable.Quest);`
 1. Score achieved in completables:  
-`Tracker.T.completable.Completed("CompletableId", Completed);`
+`Tracker.T.completable.Completed(CompletableId, Completed);`
 1. Number of games completed:  
-`Tracker.T.completable.Completed("SeriosuGameId", Completed);`
+`Tracker.T.completable.Completed(SeriosuGameId, Completed);`
 1. Progress in completables: for instance, if completable is of type quest:  
-`Tracker.T.completable.Progressed("CompletableId", Completable.Quest, progress);`
+`Tracker.T.completable.Progressed(CompletableId, Completable.Quest, progress);`
 1. Alternatives selected in questions:  
 `Tracker.T.alternative.Selected(questionId, response, Alternative.Question);`
 
