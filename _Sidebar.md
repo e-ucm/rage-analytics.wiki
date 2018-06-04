@@ -45,6 +45,7 @@
     * [[Dashboards and visualizations]]
       * [[Default teacher dashboard | Default visualizations teacher]]
       * [[Default developer dashboard | Default visualizations developer]]
+      * [[Thomas Kilmann visualizations]]
       * [[BEACONING teacher dashboard]]
     * [[OpenLRS Dashboards]]
   * **[[Analytics Back-end | Back end Overview]]**
