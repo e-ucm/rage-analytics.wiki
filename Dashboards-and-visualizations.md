@@ -2,8 +2,8 @@
 
 * **[Introduction](#introduction)**
 * **[Available Dashboards](#available-dashboards)**
-  * [[Default visualizations teacher]]
-  * [[Default visualizations developer]]
+  * [[Default teacher dashboard | Default visualizations teacher]]
+  * [[Default developer dashboard | Default visualizations developer]]
   * [[BEACONING Teacher Dashboard]]
 
 ## Introduction
