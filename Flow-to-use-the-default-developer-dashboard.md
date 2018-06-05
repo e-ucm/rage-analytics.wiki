@@ -82,18 +82,18 @@ To track the previous xAPI statements, the adequate calls need to be made to the
 1. **Number of times each cutscene has been accessed**:
 1. **Number of times each completable has been completed**:
 1. **Correct/Incorrect alternatives selected in questions**:  
-`Tracker.T.alternative.Selected(questionId, response, Alternative.Question);` and `Tracker.T.setSuccess(success);` where success is a boolean value.
+`Tracker.T.Alternative.Selected(questionId, response, Alternative.Question);` and `Tracker.T.setSuccess(success);` where success is a boolean value.
 1. **Number of players**:  
-`Tracker.T.completable.Initialized(SeriousGameId, Completable.Game);`
+`Tracker.T.Completable.Initialized(SeriousGameId, Completable.Game);`
 1. **Number of times each accessible has been accessed**:
 1. **xAPI verbs use over time**:
 1. **Total number of times each xAPI verb has been used**:
 1. **Times each video has been seen or skipped**:  
-`Tracker.T.accessible.Accessed(videoId, Accessible.Cutscene);` and  
-`Tracker.T.accessible.Skipped(videoId, Accessible.Cutscene);`  
+`Tracker.T.Accessible.Accessed(videoId, Accessible.Cutscene);` and  
+`Tracker.T.Accessible.Skipped(videoId, Accessible.Cutscene);`  
 As videos can be skipped, they are of type Accessible.Cutscene.
 1. **Times in completables**:  
-`Tracker.T.completable.Initialized(CompletableId, Completable.Completable);` and  
-`Tracker.T.completable.Completed(CompletableId, Completable.Completable);`  
+`Tracker.T.Completable.Initialized(CompletableId, Completable.Completable);` and  
+`Tracker.T.Completable.Completed(CompletableId, Completable.Completable);`  
 The general type is Completable.Completable; this can be particularized for other types of completables (e.g. Completable.Level or Completable.Quest).
 1. **Traces received over time**:
