@@ -28,16 +28,26 @@ The following sections summarize the process to obtain these visualizations from
 
 ## Analysis performed to obtain the visualizations
 
-1. **Videos seen/skipped**:
-1. **Progress of players per time**:
-1. **Number of players**:
-1. **Correct/Incorrect options in questions**:
-1. **Correct/Incorrect alternatives selected in questions**:
-1. **Times in completables**:
-1. **Score achieved in completables**:
-1. **Number of games completed**:
-1. **Progress in completables**:
-1. **Alternatives selected in questions**:
+1. **Videos seen/skipped**:  
+The `results-sessionId` index stores how many times an accessible has been accessed or skipped by the player.
+1. **Progress of players per time**:  
+The gameplay state is updated: for each _progressed_ (Completable) trace, we update the _progress_ field to its latest value.
+1. **Number of players**:  
+The `results-sessionId` index stores how many times a completable (e.g. the game) has been initialized by the player.
+1. **Correct/Incorrect options in questions**:  
+The `results-sessionId` index stores how many times an alternative has been selected by the player.
+1. **Correct/Incorrect alternatives selected in questions**:  
+The `results-sessionId` index stores how many times an alternative has been selected by the player.
+1. **Times in completables**:  
+The `results-sessionId` index stores how many times a completable has been initialized or completed by the player.
+1. **Score achieved in completables**:  
+For each _progressed_ (Completable) trace, we update the _score_ field to its latest value.
+1. **Number of games completed**:  
+The `results-sessionId` index stores how many times a completable has been completed by the player.
+1. **Progress in completables**:  
+The gameplay state is updated: for each _progressed_ (Completable) trace, we update the _progress_ field to its latest value.
+1. **Alternatives selected in questions**:  
+The `results-sessionId` index stores the count of different _responses_ made in alternatives (group by _response_).
 
 ## xAPI traces required for the analysis
 
