@@ -5,7 +5,7 @@
 * [xAPI traces required for the analysis](#xAPI-traces-required-for-the-analysis)
 * [Tracker calls](#tracker-calls)
 
-###  Visualizations we want to see
+##  Visualizations we want to see
 
 The complete description of the visualizations included in the default dashboard available for `teachers` can be seen on the [[teacher dashboard wiki page | Default visualizations teacher]]. As a recap, the visualizations are the following:
 
@@ -26,7 +26,7 @@ The complete description of the visualizations included in the default dashboard
 
 The following sections summarize the process to obtain these visualizations from the end backwards, that is, from the visualizations we want to achieved, we go back to the analysis that need to be performed to obtain those visualizations, then to the Experience API (xAPI) traces that are required for those analysis and finally, the calls that developers need to make to the tracker and the specific parameters required in those calls to successfully obtain those xAPI traces.
 
-### Analysis performed to obtained the visualizations
+## Analysis performed to obtained the visualizations
 
 1. Videos seen/skipped:
 1. Progress of players per time:
@@ -39,9 +39,12 @@ The following sections summarize the process to obtain these visualizations from
 1. Progress in completables:
 1. Alternatives selected in questions:
 
-### xAPI traces required for the analysis
+## xAPI traces required for the analysis
 
-The previous analysis required some statements in xAPI, detailed below. All traces have as field `actor`, subfield `name` the player unique id.
+The previous analysis required some statements in xAPI, detailed below. 
+All traces sent by a player will have the field: 
+   * `actor`:
+     * `name`: the player unique id
 
 1. Videos seen/skipped: 
    * `verb`: accessed or skipped
@@ -49,13 +52,16 @@ The previous analysis required some statements in xAPI, detailed below. All trac
 1. Progress of players per time:
    * `verb`: progressed
    * `object`: name of the full game
-     * `objectType`: serious-game
+     * `definition`:
+       * `type`: serious-game
    * `result`:
-     * `progress`: value of progress achieved
+     * `extensions`:
+       * `progress`: value of progress achieved
 1. Number of players:
    * `verb`: initialized
    * `object`: name of the full game
-     * `objectType`: serious-game
+     * `definition`:
+       * `type`: serious-game
 1. Correct/Incorrect options in questions:
    * `verb`: selected
    * `object`: name of the alternative (question)
@@ -77,19 +83,21 @@ The previous analysis required some statements in xAPI, detailed below. All trac
 1. Number of games completed:
    * `verb`: completed
    * `object`: name of the full game
-     * `objectType`: serious-game
+     * `definition`:
+       * `type`: serious-game
 1. Progress in completables:
    * `verb`: progressed
    * `object`: name of the completable
    * `result`:
-     * `progress`: value of progress achieved
+     * `extensions`:
+       * `progress`: value of progress achieved
 1. Alternatives selected in questions:
    * `verb`: selected
    * `object`: name of the alternative (question)
    * `result`:
      * `response`: alternative selected
 
-### Tracker calls
+## Tracker calls
 
 To track the previous xAPI statements, the adequate calls need to be made to the tracker. For instance, for the [tracker implementation in Unity](https://github.com/e-ucm/unity-tracker/), the following tracker calls are required:
 
