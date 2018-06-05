@@ -115,28 +115,28 @@ All traces sent by a player will have two fields: `actor` with a subfield `name`
 To track the previous xAPI statements, the adequate calls need to be made to the tracker. For instance, for the [tracker implementation in Unity](https://github.com/e-ucm/unity-tracker/), the following tracker calls are required:
 
 1. **Videos seen/skipped**:  
-`Tracker.T.accessible.Accessed(videoId, Accessible.Cutscene);` and  
-`Tracker.T.accessible.Skipped(videoId, Accessible.Cutscene);`  
+`Tracker.T.Accessible.Accessed(videoId, Accessible.Cutscene);` and  
+`Tracker.T.Accessible.Skipped(videoId, Accessible.Cutscene);`  
 As videos can be skipped, they are of type Accessible.Cutscene.
 1. **Progress of players per time**:  
-`Tracker.T.completable.Progressed(SeriousGameId, Completable.Game, progress);` where progress is a float value.
+`Tracker.T.Completable.Progressed(SeriousGameId, Completable.Game, progress);` where progress is a float value.
 As progress is tracked in the whole game we use the type Completable.Game.
 1. **Number of players**:  
-`Tracker.T.completable.Initialized(SeriousGameId, Completable.Game);`
+`Tracker.T.Completable.Initialized(SeriousGameId, Completable.Game);`
 1. **Correct/Incorrect options in questions**:  
-`Tracker.T.alternative.Selected(questionId, response, Alternative.Question);` and `Tracker.T.setSuccess(success);` where success is a boolean value.
+`Tracker.T.Alternative.Selected(questionId, response, Alternative.Question);` and `Tracker.T.setSuccess(success);` where success is a boolean value.
 1. **Correct/Incorrect alternatives selected in questions**:  
-`Tracker.T.alternative.Selected(questionId, response, Alternative.Question);` and `Tracker.T.setSuccess(success);` where success is a boolean value.
+`Tracker.T.Alternative.Selected(questionId, response, Alternative.Question);` and `Tracker.T.setSuccess(success);` where success is a boolean value.
 1. **Times in completables**:  
-`Tracker.T.completable.Initialized(CompletableId, Completable.Completable);` and  
-`Tracker.T.completable.Completed(CompletableId, Completable.Completable);`  
+`Tracker.T.Completable.Initialized(CompletableId, Completable.Completable);` and  
+`Tracker.T.Completable.Completed(CompletableId, Completable.Completable);`  
 The general type is Completable.Completable; this can be particularized for other types of completables (e.g. Completable.Level or Completable.Quest).
 1. **Score achieved in completables**:  
-`Tracker.T.completable.Completed(CompletableId, Completed);` and `Tracker.T.setScore(score);` where score is a float value.
+`Tracker.T.Completable.Completed(CompletableId, Completed);` and `Tracker.T.setScore(score);` where score is a float value.
 1. **Number of games completed**:  
 `Tracker.T.completable.Completed(SeriousGameId, Completed);`
 1. **Progress in completables**:  
 `Tracker.T.completable.Progressed(CompletableId, Completable.Completable, progress);` where progress is a float value.
 The general type is Completable.Completable; this can be particularized for other types of completables (e.g. Completable.Level or Completable.Quest).
 1. **Alternatives selected in questions**:  
-`Tracker.T.alternative.Selected(questionId, response, Alternative.Question);`
+`Tracker.T.Alternative.Selected(questionId, response, Alternative.Question);`
