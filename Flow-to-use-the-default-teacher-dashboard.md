@@ -2,6 +2,10 @@
 
 The complete description of the visualizations included in the default dashboard available for `teachers` can be seen on the [[teacher dashboard wiki page | Default visualizations teacher]]. As a recap, the visualizations are the following:
 
+<img src="https://user-images.githubusercontent.com/19714314/29449126-d306d242-83f9-11e7-886c-fdf000c3797b.PNG" width="270">
+<img src="https://user-images.githubusercontent.com/19714314/29449125-d305e120-83f9-11e7-9179-04da147278a2.PNG" width="270">
+<img src="https://user-images.githubusercontent.com/19714314/29449124-d305d176-83f9-11e7-9670-dfcddd887adc.PNG" width="370">
+
 1. Videos seen/skipped
 1. Progress of players per time
 1. Number of players
@@ -30,55 +34,57 @@ The following sections summarize the process to obtain these visualizations from
 
 ### xAPI traces required for the analysis
 
-All traces have _actor_: player id.
+The previous analysis required some statements in xAPI, detailed below. All traces have as field `actor`, subfield `name` the player unique id.
 
 1. Videos seen/skipped: 
-   * _verb_: accessed or skipped
-   * _object_: name of the accessible (video)
+   * `verb`: accessed or skipped
+   * `object`: name of the accessible (video)
 1. Progress of players per time:
-   * _verb_: progressed
-   * _object_: name of the full game
-     * objectType: serious-game
-   * _result_:
-     * _progress_: value of progress achieved
+   * `verb`: progressed
+   * `object`: name of the full game
+     * `objectType`: serious-game
+   * `result`:
+     * `progress`: value of progress achieved
 1. Number of players:
-   * _verb_: initialized
-   * _object_: name of the full game
-     * _objectType_: serious-game
+   * `verb`: initialized
+   * `object`: name of the full game
+     * `objectType`: serious-game
 1. Correct/Incorrect options in questions:
-   * _verb_: selected
-   * _object_: name of the alternative (question)
-   * _result_:
+   * `verb`: selected
+   * `object`: name of the alternative (question)
+   * `result`:
      * _success_: true if correct; false if incorrect
 1. Correct/Incorrect alternatives selected in questions:
-   * _verb_: selected
-   * _object_: name of the alternative (question)
-   * _result_:
-     * _success_: true if correct; false if incorrect
+   * `verb`: selected
+   * `object`: name of the alternative (question)
+   * `result`:
+     * `success`: true if correct; false if incorrect
 1. Times in completables:
-   * _verb_: initialized and completed
-   * _object_: name of the completable
+   * `verb`: initialized and completed
+   * `object`: name of the completable
 1. Score achieved in completables:
-   * _verb_: completed
-   * _object_: name of the completable
-   * _result_:
-     * _score_: value of score achieved
+   * `verb`: completed
+   * `object`: name of the completable
+   * `result`:
+     * `score`: value of score achieved
 1. Number of games completed:
-   * _verb_: completed
-   * _object_: name of the full game
-     * _objectType_: serious-game
+   * `verb`: completed
+   * `object`: name of the full game
+     * `objectType`: serious-game
 1. Progress in completables:
-   * _verb_: progressed
-   * _object_: name of the completable
-   * _result_:
-     * _progress_: value of progress achieved
+   * `verb`: progressed
+   * `object`: name of the completable
+   * `result`:
+     * `progress`: value of progress achieved
 1. Alternatives selected in questions:
-   * _verb_: selected
-   * _object_: name of the alternative (question)
-   * _result_:
-     * _response_: alternative selected
+   * `verb`: selected
+   * `object`: name of the alternative (question)
+   * `result`:
+     * `response`: alternative selected
 
 ### Tracker calls
+
+To track the previous xAPI statements, the adequate calls need to be made to the tracker. For instance, for the [tracker implementation in Unity](https://github.com/e-ucm/unity-tracker/), the following tracker calls are required:
 
 1. Videos seen/skipped:  
 `Tracker.T.accessible.Accessed(videoId, Accessible.Cutscene);` and  
