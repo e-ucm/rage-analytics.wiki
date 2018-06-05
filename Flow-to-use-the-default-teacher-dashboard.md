@@ -28,33 +28,36 @@ The following sections summarize the process to obtain these visualizations from
 
 ## Analysis performed to obtain the visualizations
 
+From the xAPI traces collected, information about the version of the game and the game-play of the student is added (a student can have multiple game-plays). Also, information from the xapi-seriousgames JSON structure is extracted. This information is [transformed](https://github.com/e-ucm/rage-analytics-backend/blob/master/lib/tracesConverter.js) to a simple JSON document that is then analyzed by the RAGE Analytics Real-time.
+
+The real-time analysis uses two indices: `sessionId` containing the traces for the Kibana visualizations (each trace will contain a `timestamp` field with a correct formatted trace) and `results-sessionId` containing the gameplay state per player. The previous JSON is sanitized to obtain the the document used by Kibana to create the visualizations.
+ 
 1. **Videos seen/skipped**:  
-The `results-sessionId` index stores how many times an accessible has been accessed or skipped by the player.
+The `results-sessionId` index stores how many times an accessible has been accessed or skipped by the player. For each _accessed_ or _skipped_ (Accessible) trace, we count the amount of different _targets_ have been made (group by _target_).
 1. **Progress of players per time**:  
-The gameplay state is updated: for each _progressed_ (Completable) trace, we update the _progress_ field to its latest value.
+The `results-sessionId` index stores the progress in each completable (e.g. the game). The gameplay state is updated: for each _progressed_ (Completable) trace, we update the _progress_ field to its latest value. For each trace, the name of the player is extracted from the `name` field and add if to the document `gameplayId`.
 1. **Number of players**:  
-The `results-sessionId` index stores how many times a completable (e.g. the game) has been initialized by the player.
+The `results-sessionId` index stores how many times a completable (e.g. the game) has been initialized by the player. For each trace, the name of the player is extracted from the `name` field and add if to the document `gameplayId`.
 1. **Correct/Incorrect options in questions**:  
-The `results-sessionId` index stores how many times an alternative has been selected by the player.
+The `results-sessionId` index stores how many times an alternative has been selected by the player. For each _selected_ (Alternative) trace, we count the different _responses_ made (group by _response_). For each trace, the name of the player is extracted from the `name` field and add if to the document `gameplayId`.
 1. **Correct/Incorrect alternatives selected in questions**:  
-The `results-sessionId` index stores how many times an alternative has been selected by the player.
+The `results-sessionId` index stores how many times an alternative has been selected by the player. For each _selected_ (Alternative) trace, we count the different _responses_ made (group by _response_).
 1. **Times in completables**:  
 The `results-sessionId` index stores how many times a completable has been initialized or completed by the player.
 1. **Score achieved in completables**:  
-For each _progressed_ (Completable) trace, we update the _score_ field to its latest value.
+For each _progressed_ (Completable) trace, we update the _score_ field to its latest value. For each trace, the name of the player is extracted from the `name` field and add if to the document `gameplayId`.
 1. **Number of games completed**:  
 The `results-sessionId` index stores how many times a completable has been completed by the player.
 1. **Progress in completables**:  
-The gameplay state is updated: for each _progressed_ (Completable) trace, we update the _progress_ field to its latest value.
+The gameplay state is updated: for each _progressed_ (Completable) trace, we update the _progress_ field to its latest value. For each trace, the name of the player is extracted from the `name` field and add if to the document `gameplayId`.
 1. **Alternatives selected in questions**:  
-The `results-sessionId` index stores the count of different _responses_ made in alternatives (group by _response_).
+The `results-sessionId` index stores for how many times an alternative has been selected. For each _selected_ (Alternative) trace, we count the different _responses_ made (group by _response_). 
+
 
 ## xAPI traces required for the analysis
 
 The previous analysis required some statements in xAPI, detailed below. 
-All traces sent by a player will have the field: 
-   * `actor`:
-     * `name`: the player unique id
+All traces sent by a player will have two fields: `actor` with a subfield `name` containing the player unique id; and another field `timestamp` containing the date of the trace in a date format.
 
 1. **Videos seen/skipped**: 
    * `verb`: accessed or skipped
