@@ -134,9 +134,9 @@ The general type is Completable.Completable; this can be particularized for othe
 1. **Score achieved in completables**:  
 `Tracker.T.Completable.Completed(CompletableId, Completed);` and `Tracker.T.setScore(score);` where score is a float value.
 1. **Number of games completed**:  
-`Tracker.T.completable.Completed(SeriousGameId, Completed);`
+`Tracker.T.Completable.Completed(SeriousGameId, Completed);`
 1. **Progress in completables**:  
-`Tracker.T.completable.Progressed(CompletableId, Completable.Completable, progress);` where progress is a float value.
+`Tracker.T.Completable.Progressed(CompletableId, Completable.Completable, progress);` where progress is a float value.
 The general type is Completable.Completable; this can be particularized for other types of completables (e.g. Completable.Level or Completable.Quest).
 1. **Alternatives selected in questions**:  
 `Tracker.T.Alternative.Selected(questionId, response, Alternative.Question);`
