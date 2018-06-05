@@ -1,3 +1,10 @@
+# Contents
+
+* [Visualizations we want to see](#visualization-we-want-to-see)
+* [Analysis performed to obtained the visualizations](#analysis-performed-to-obtained-the-visualizations)
+* [xAPI traces required for the analysis](#xAPI-traces-required-for-the-analysis)
+* [Tracker calls](#tracker-calls)
+
 ###  Visualizations we want to see
 
 The complete description of the visualizations included in the default dashboard available for `teachers` can be seen on the [[teacher dashboard wiki page | Default visualizations teacher]]. As a recap, the visualizations are the following:
