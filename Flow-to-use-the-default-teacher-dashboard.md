@@ -1,7 +1,7 @@
 # Contents
 
 * [Visualizations we want to see](#visualization-we-want-to-see)
-* [Analysis performed to obtained the visualizations](#analysis-performed-to-obtained-the-visualizations)
+* [Analysis performed to obtain the visualizations](#analysis-performed-to-obtain-the-visualizations)
 * [xAPI traces required for the analysis](#xAPI-traces-required-for-the-analysis)
 * [Tracker calls](#tracker-calls)
 
@@ -26,18 +26,18 @@ The complete description of the visualizations included in the default dashboard
 
 The following sections summarize the process to obtain these visualizations from the end backwards, that is, from the visualizations we want to achieved, we go back to the analysis that need to be performed to obtain those visualizations, then to the Experience API (xAPI) traces that are required for those analysis and finally, the calls that developers need to make to the tracker and the specific parameters required in those calls to successfully obtain those xAPI traces.
 
-## Analysis performed to obtained the visualizations
+## Analysis performed to obtain the visualizations
 
-1. Videos seen/skipped:
-1. Progress of players per time:
-1. Number of players:
-1. Correct/Incorrect options in questions:
-1. Correct/Incorrect alternatives selected in questions:
-1. Times in completables:
-1. Score achieved in completables:
-1. Number of games completed:
-1. Progress in completables:
-1. Alternatives selected in questions:
+1. **Videos seen/skipped**:
+1. **Progress of players per time**:
+1. **Number of players**:
+1. **Correct/Incorrect options in questions**:
+1. **Correct/Incorrect alternatives selected in questions**:
+1. **Times in completables**:
+1. **Score achieved in completables**:
+1. **Number of games completed**:
+1. **Progress in completables**:
+1. **Alternatives selected in questions**:
 
 ## xAPI traces required for the analysis
 
@@ -46,10 +46,10 @@ All traces sent by a player will have the field:
    * `actor`:
      * `name`: the player unique id
 
-1. Videos seen/skipped: 
+1. **Videos seen/skipped**: 
    * `verb`: accessed or skipped
    * `object`: name of the accessible (video)
-1. Progress of players per time:
+1. **Progress of players per time**:
    * `verb`: progressed
    * `object`: name of the full game
      * `definition`:
@@ -57,41 +57,41 @@ All traces sent by a player will have the field:
    * `result`:
      * `extensions`:
        * `progress`: value of progress achieved
-1. Number of players:
+1. **Number of players**:
    * `verb`: initialized
    * `object`: name of the full game
      * `definition`:
        * `type`: serious-game
-1. Correct/Incorrect options in questions:
+1. **Correct/Incorrect options in questions**:
    * `verb`: selected
    * `object`: name of the alternative (question)
    * `result`:
      * `success`: true if correct; false if incorrect
-1. Correct/Incorrect alternatives selected in questions:
+1. **Correct/Incorrect alternatives selected in questions**:
    * `verb`: selected
    * `object`: name of the alternative (question)
    * `result`:
      * `success`: true if correct; false if incorrect
-1. Times in completables:
+1. **Times in completables**:
    * `verb`: initialized and completed
    * `object`: name of the completable
-1. Score achieved in completables:
+1. **Score achieved in completables**:
    * `verb`: completed
    * `object`: name of the completable
    * `result`:
      * `score`: value of score achieved
-1. Number of games completed:
+1. **Number of games completed**:
    * `verb`: completed
    * `object`: name of the full game
      * `definition`:
        * `type`: serious-game
-1. Progress in completables:
+1. **Progress in completables**:
    * `verb`: progressed
    * `object`: name of the completable
    * `result`:
      * `extensions`:
        * `progress`: value of progress achieved
-1. Alternatives selected in questions:
+1. **Alternatives selected in questions**:
    * `verb`: selected
    * `object`: name of the alternative (question)
    * `result`:
@@ -101,25 +101,29 @@ All traces sent by a player will have the field:
 
 To track the previous xAPI statements, the adequate calls need to be made to the tracker. For instance, for the [tracker implementation in Unity](https://github.com/e-ucm/unity-tracker/), the following tracker calls are required:
 
-1. Videos seen/skipped:  
+1. **Videos seen/skipped**:  
 `Tracker.T.accessible.Accessed(videoId, Accessible.Cutscene);` and  
-`Tracker.T.accessible.Skipped(videoId, Accessible.Cutscene);`
-1. Progress of players per time:  
-`Tracker.T.completable.Progressed(SeriousGameId, Completable.Serious-Game, progress);`
-1. Number of players:  
-`Tracker.T.completable.Initialized(SeriousGameId, Completable.Serious-Game);`
-1. Correct/Incorrect options in questions:  
-`Tracker.T.alternative.Selected(questionId, response, Alternative.Question);`
-1. Correct/Incorrect alternatives selected in questions:  
-`Tracker.T.alternative.Selected(questionId, response, Alternative.Question);`
-1. Times in completables: for instance, if completable is of type quest:  
-`Tracker.T.completable.Initialized(CompletableId, Completable.Quest);` and  
-`Tracker.T.completable.Completed(CompletableId, Completable.Quest);`
-1. Score achieved in completables:  
-`Tracker.T.completable.Completed(CompletableId, Completed);`
-1. Number of games completed:  
-`Tracker.T.completable.Completed(SeriosuGameId, Completed);`
-1. Progress in completables: for instance, if completable is of type quest:  
-`Tracker.T.completable.Progressed(CompletableId, Completable.Quest, progress);`
-1. Alternatives selected in questions:  
+`Tracker.T.accessible.Skipped(videoId, Accessible.Cutscene);`  
+As videos can be skipped, they are of type Accessible.Cutscene.
+1. **Progress of players per time**:  
+`Tracker.T.completable.Progressed(SeriousGameId, Completable.Game, progress);`  
+As progress is tracked in the whole game we use the type Completable.Game.
+1. **Number of players**:  
+`Tracker.T.completable.Initialized(SeriousGameId, Completable.Game);`
+1. **Correct/Incorrect options in questions**:  
+`Tracker.T.alternative.Selected(questionId, response, Alternative.Question);` and `Tracker.T.setSuccess(success);` where success is a boolean.
+1. **Correct/Incorrect alternatives selected in questions**:  
+`Tracker.T.alternative.Selected(questionId, response, Alternative.Question);` and `Tracker.T.setSuccess(success);` where success is a boolean.
+1. **Times in completables**:
+`Tracker.T.completable.Initialized(CompletableId, Completable.Completable);` and  
+`Tracker.T.completable.Completed(CompletableId, Completable.Completable);`  
+The general type is Completable.Completable; this can be particularized for other types of completables (e.g. Completable.Level or Completable.Quest).
+1. **Score achieved in completables**:  
+`Tracker.T.completable.Completed(CompletableId, Completed);` and `Tracker.T.setScore(score);` where score is a float.
+1. **Number of games completed**:  
+`Tracker.T.completable.Completed(SeriousGameId, Completed);`
+1. **Progress in completables**:
+`Tracker.T.completable.Progressed(CompletableId, Completable.Completable, progress);`  
+The general type is Completable.Completable; this can be particularized for other types of completables (e.g. Completable.Level or Completable.Quest).
+1. **Alternatives selected in questions**:  
 `Tracker.T.alternative.Selected(questionId, response, Alternative.Question);`
