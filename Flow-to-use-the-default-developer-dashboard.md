@@ -34,13 +34,17 @@ The real-time analysis uses two indices: `sessionId` containing the traces for t
 
 1. **Number of times each cutscene has been accessed**:
 1. **Number of times each completable has been completed**:
-1. **Correct/Incorrect alternatives selected in questions**:
-1. **Number of players**:
+1. **Correct/Incorrect alternatives selected in questions**:  
+The `results-sessionId` index stores how many times an alternative has been selected by the player. For each _selected_ (Alternative) trace, we count the different _responses_ made (group by _response_).
+1. **Number of players**:  
+The `results-sessionId` index stores how many times a completable (e.g. the game) has been initialized by the player. For each trace, the name of the player is extracted from the `name` field and add if to the document `gameplayId`.
 1. **Number of times each accessible has been accessed**:
 1. **xAPI verbs use over time**:
 1. **Total number of times each xAPI verb has been used**:
-1. **Times each video has been seen or skipped**:
-1. **Times in completables**:
+1. **Times each video has been seen or skipped**:  
+The `results-sessionId` index stores how many times an accessible has been accessed or skipped by the player. For each _accessed_ or _skipped_ (Accessible) trace, we count the amount of different _targets_ have been made (group by _target_).
+1. **Times in completables**:  
+The `results-sessionId` index stores how many times a completable has been initialized or completed by the player.
 1. **Traces received over time**:
 
 ## xAPI traces required for the analysis
@@ -51,12 +55,24 @@ All traces sent by a player will have two fields: `actor` with a subfield `name`
 1. **Number of times each cutscene has been accessed**:
 1. **Number of times each completable has been completed**:
 1. **Correct/Incorrect alternatives selected in questions**:
+   * `verb`: selected
+   * `object`: name of the alternative (question)
+   * `result`:
+     * `success`: true if correct; false if incorrect
 1. **Number of players**:
+   * `verb`: initialized
+   * `object`: name of the full game
+     * `definition`:
+       * `type`: serious-game
 1. **Number of times each accessible has been accessed**:
 1. **xAPI verbs use over time**:
 1. **Total number of times each xAPI verb has been used**:
-1. **Times each video has been seen or skipped**:
-1. **Times in completables**:
+1. **Times each video has been seen or skipped**:  
+   * `verb`: accessed or skipped
+   * `object`: name of the accessible (video)
+1. **Times in completables**:  
+   * `verb`: initialized and completed
+   * `object`: name of the completable
 1. **Traces received over time**:
 
 ## Tracker calls
@@ -65,11 +81,19 @@ To track the previous xAPI statements, the adequate calls need to be made to the
 
 1. **Number of times each cutscene has been accessed**:
 1. **Number of times each completable has been completed**:
-1. **Correct/Incorrect alternatives selected in questions**:
-1. **Number of players**:
+1. **Correct/Incorrect alternatives selected in questions**:  
+`Tracker.T.alternative.Selected(questionId, response, Alternative.Question);` and `Tracker.T.setSuccess(success);` where success is a boolean value.
+1. **Number of players**:  
+`Tracker.T.completable.Initialized(SeriousGameId, Completable.Game);`
 1. **Number of times each accessible has been accessed**:
 1. **xAPI verbs use over time**:
 1. **Total number of times each xAPI verb has been used**:
-1. **Times each video has been seen or skipped**:
-1. **Times in completables**:
+1. **Times each video has been seen or skipped**:  
+`Tracker.T.accessible.Accessed(videoId, Accessible.Cutscene);` and  
+`Tracker.T.accessible.Skipped(videoId, Accessible.Cutscene);`  
+As videos can be skipped, they are of type Accessible.Cutscene.
+1. **Times in completables**:  
+`Tracker.T.completable.Initialized(CompletableId, Completable.Completable);` and  
+`Tracker.T.completable.Completed(CompletableId, Completable.Completable);`  
+The general type is Completable.Completable; this can be particularized for other types of completables (e.g. Completable.Level or Completable.Quest).
 1. **Traces received over time**:
