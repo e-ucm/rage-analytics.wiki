@@ -37,10 +37,10 @@ A **gameplay** is the flow of interactions that a player performs over these gam
 
 The main types of game objects supported are:
 
-* [Completable](https://github.com/e-ucm/csharp-tracker/blob/c1f11ba7f69bd93f525aca4237a397d93afb3193/TrackerAsset/Interfaces/CompletableTracker.cs)
-* [Accessible](https://github.com/e-ucm/csharp-tracker/blob/c1f11ba7f69bd93f525aca4237a397d93afb3193/TrackerAsset/Interfaces/AccessibleTracker.cs)
-* [Alternative](https://github.com/e-ucm/csharp-tracker/blob/c1f11ba7f69bd93f525aca4237a397d93afb3193/TrackerAsset/Interfaces/AlternativeTracker.cs)
-* [GameObject](https://github.com/e-ucm/csharp-tracker/blob/c1f11ba7f69bd93f525aca4237a397d93afb3193/TrackerAsset/Interfaces/GameObjectTracker.cs)
+* [Completable](https://github.com/e-ucm/csharp-tracker/blob/c1f11ba7f69bd93f525aca4237a397d93afb3193/TrackerAsset/Interfaces/CompletableTracker.cs): for Game, Session, Level, Quest, Stage, Combat, StoryNode, Race or any other generic Completable. Methods: `Initialized`, `Progressed` and `Completed`.
+* [Accessible](https://github.com/e-ucm/csharp-tracker/blob/c1f11ba7f69bd93f525aca4237a397d93afb3193/TrackerAsset/Interfaces/AccessibleTracker.cs): for Screen, Area, Zone, Cutscene or any other generic Accessible. Methods: `Accessed` and `Skipped`.
+* [Alternative](https://github.com/e-ucm/csharp-tracker/blob/c1f11ba7f69bd93f525aca4237a397d93afb3193/TrackerAsset/Interfaces/AlternativeTracker.cs): for Question, Menu, Dialog, Path, Arena or any other generic Alternative. Methods: `Selected` and `Unlocked`.
+* [TrackedGameObject](https://github.com/e-ucm/csharp-tracker/blob/c1f11ba7f69bd93f525aca4237a397d93afb3193/TrackerAsset/Interfaces/GameObjectTracker.cs): for Enemy, NPC, Item or any other generic GameObject. Methods: `Interacted` and `Used`.
 
 ## Implementations
 
