@@ -53,7 +53,7 @@ The previous analysis required some statements in xAPI, detailed below. All trac
    * `verb`: selected
    * `object`: name of the alternative (question)
    * `result`:
-     * _success_: true if correct; false if incorrect
+     * `success`: true if correct; false if incorrect
 1. Correct/Incorrect alternatives selected in questions:
    * `verb`: selected
    * `object`: name of the alternative (question)
@@ -108,4 +108,3 @@ To track the previous xAPI statements, the adequate calls need to be made to the
 `Tracker.T.completable.Progressed(CompletableId, Completable.Quest, progress);`
 1. Alternatives selected in questions:  
 `Tracker.T.alternative.Selected(questionId, response, Alternative.Question);`
-
