@@ -49,7 +49,7 @@ For each trace received, we extract the fields _gameplayId_ and _event_ (xAPI ve
 1. **Times each video has been seen or skipped**:  
 The `results-sessionId` index stores how many times an accessible has been accessed or skipped by the player. For each _accessed_ or _skipped_ (Accessible) trace, we count the amount of different _targets_ have been made (group by _target_).
 1. **Times in completables**:  
-The `results-sessionId` index stores how many times a completable has been initialized or completed by the player.
+The `results-sessionId` index stores the completables completed by the player and the time taken to complete them.
 1. **Traces received over time**:  
 For each trace received, we extract the fields _gameplayId_ and _event_. Then, we extract the field _timestamp_ and add it to the document per 'gameplayId' (player).
 
@@ -89,8 +89,11 @@ All traces sent by a player will have two fields: `actor` with a subfield `name`
      * `definition`:
        * `type`: cutscene
 1. **Times in completables**:  
-   * `verb`: initialized and completed
+   * `verb`: completed
    * `object`: name of the completable
+   * `result`:
+     * `extensions`:
+       * `time`: time spent in the completable
 1. **Traces received over time**:
    * Any valid trace received.
 
@@ -119,8 +122,7 @@ Any valid call made to the tracker with a valid xAPI verb.
 `Tracker.T.Accessible.Skipped(videoId, Accessible.Cutscene);`  
 As videos can be skipped, they are of type Accessible.Cutscene.
 1. **Times in completables**:  
-`Tracker.T.Completable.Initialized(CompletableId, Completable.Completable);` and  
-`Tracker.T.Completable.Completed(CompletableId, Completable.Completable);`  
+`Tracker.T.Completable.Completed(CompletableId, Completable.Completable);` and `Tracker.T.setVar(time, timeValue)` where timeValue is the time spent in the completable. 
 The general type is Completable.Completable; this can be particularized for other types of completables (e.g. Completable.Level or Completable.Quest).
 1. **Traces received over time**:  
 Any valid call made to the tracker.
