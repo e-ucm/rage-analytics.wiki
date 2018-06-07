@@ -75,7 +75,7 @@ All traces sent by a player will have two fields: `actor` with a subfield `name`
    * `verb`: initialized
    * `object`: name of the full game
      * `definition`:
-       * `type`: serious-game
+       * `type`: game
 1. **Number of times each accessible has been accessed**:
    * `verb`: accessed
    * `object`: name of the accessible
@@ -106,7 +106,7 @@ The general type is Completable.Completable; this can be particularized for othe
 1. **Correct/Incorrect alternatives selected in questions**:  
 `Tracker.T.Alternative.Selected(questionId, response, Alternative.Question);` and `Tracker.T.setSuccess(success);` where success is a boolean value.
 1. **Number of players**:  
-`Tracker.T.Completable.Initialized(SeriousGameId, Completable.Game);`
+`Tracker.T.Completable.Initialized(GameId, Completable.Game);`
 1. **Number of times each accessible has been accessed**:  
 `Tracker.T.Accessible.Accessed(cutsceneId, Accessible.Accessible);`  
 The general type is Accessible.Accessible; this can be particularized for other types of accessibles (e.g. Accessible.Screen or Accessible.Cutscene).
