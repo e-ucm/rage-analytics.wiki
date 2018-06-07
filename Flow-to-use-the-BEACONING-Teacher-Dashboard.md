@@ -129,7 +129,20 @@ All traces sent by a player will have two fields: `actor` with a subfield `name`
        * `game_name`: name of the game
        * `timeSpent`: time spent on the game
 1. **Heat map**:  
+   * `verb`: progressed
+   * `object`: name of the game
+   * `result`:
+     * `extensions`:
+       * `progress`: value of progress achieved
+       * `location`: location of the player
 1. **Time to reach POI**:  
+   * `verb`: progressed
+   * `object`: name of the game
+   * `result`:
+     * `extensions`:
+       * `progress`: value of progress achieved
+       * `poiId`: identifier of POI
+       * `timeSpent`: time to reach POI
 
 ## Tracker calls
 
@@ -157,8 +170,9 @@ To track the previous xAPI statements, the adequate calls need to be made to the
 `Tracker.T.Completable.Progressed(GameId, Completable.Game, progress);` where progress is a float value and `Tracker.T.setVar(game_name, gameName)` where gameName is a string with the name of the game.
 1. **Average progress over time**:  
 `Tracker.T.Completable.Progressed(GameId, Completable.Game, progress);` where progress is a float value.
-1. **Time to complete each activity**: `Tracker.T.Completable.Completed(GameId, Completable.Game);` and `Tracker.T.setVar(game_name, gameName)` where gameName is a string with the name of the game and Tracker.T.setVar(timeSpent, timeSpentValue)` where timeSpentValue is a number with the time spent in the game.
+1. **Time to complete each activity**: `Tracker.T.Completable.Completed(GameId, Completable.Game);` and `Tracker.T.setVar(game_name, gameName)` where gameName is a string with the name of the game and `Tracker.T.setVar(timeSpent, timeSpentValue)` where timeSpentValue is a number with the time spent in the game.
 1. **Heat map**:  
+`Tracker.T.Completable.Progressed(GameId, Completable.Game, progress);` where progress is a float value and `Tracker.T.setVar(location, locationValue)` where locationValue is the location of the player.
 1. **Time to reach POI**:  
-
+`Tracker.T.Completable.Progressed(GameId, Completable.Game, progress);` where progress is a float value and `Tracker.T.setVar(poiId, poiIdenfier)` where poiIdentifier is the identifier of the POI and `Tracker.T.setVar(timeSpent, timeSpentValue)` where timeSpentValue is the time taken to reach the POI.
 
