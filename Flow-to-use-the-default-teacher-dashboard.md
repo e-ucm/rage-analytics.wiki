@@ -88,7 +88,7 @@ All traces sent by a player will have two fields: `actor` with a subfield `name`
    * `result`:
      * `success`: true if correct; false if incorrect
 1. **Times in completables**:
-   * `verb`: initialized and completed
+   * `verb`: completed
    * `object`: name of the completable
    * `result`:
      * `extensions`:
