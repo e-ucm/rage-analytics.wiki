@@ -28,7 +28,7 @@ The following sections summarize the process to obtain these visualizations from
 1. **Thomas-Kilmann classifications over time**:  
 We filter the analysis with extension thomasKilmann. For each classification, we store its value.
 1. **Games shipped, awards won and office morale**:  
-The three variables are stored as extensions with their values.
+The three variables are stored as extensions with their values. For each trace sent with the extensions games shipped or awards won, their counter is incremented by 1. For each trace sent with the extension office morale, its value is stored and then the average of all the values of this extension sent over the period of time of the dashboard is calculated.
 1. **Overall classification for the player**:  
 We filter the analysis with extension thomasKilmann. For each classification, we store its value, to then select the classification with highest value.
 1. **Distribution of answers according to the 5 TKI categories**:  
@@ -87,7 +87,9 @@ To track the previous xAPI statements, the adequate calls need to be made to the
 1. **Thomas-Kilmann classifications over time**:  
 `Tracker.T.Alternative.Selected(alternativeId, response, Alternative.Question);` and `Tracker.T.setVar(thomasKilmann, thomasKilmannValue)` where thomasKilmannValue is a string with the classification.
 1. **Games shipped, awards won and office morale**:  
-
+`Tracker.T.setVar(shippedGame, shippedGameId)` where shippedGameId is a string  
+`Tracker.T.setVar(award, awardId)` where awardId is a string  
+`Tracker.T.setVar(officeMorale, officeMoraleValue)` where officeMoraleValue is a number (float or double) between 0 and 1.   
 1. **Overall classification for the player**:  
 `Tracker.T.Alternative.Selected(questionId, response, Alternative.Question);` and `Tracker.T.setVar(thomasKilmann, thomasKilmannValue)` where thomasKilmannValue is a string with the classification.
 1. **Distribution of answers according to the 5 TKI categories**:  
