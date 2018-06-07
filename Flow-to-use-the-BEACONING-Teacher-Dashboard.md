@@ -18,7 +18,6 @@ The complete description of the visualizations included in the BEACONING Teacher
 1. Students List
 1. Total Sessions
 1. Games initialized/completed
-1. Time Picker
 1. Total Answers
 1. Questions Answered
 1. Percent of answers per minigame
@@ -33,12 +32,13 @@ The complete description of the visualizations included in the BEACONING Teacher
 
 The following sections summarize the process to obtain these visualizations from the end backwards, that is, from the visualizations we want to achieved, we go back to the analysis that need to be performed to obtain those visualizations, then to the Experience API (xAPI) traces that are required for those analysis and finally, the calls that developers need to make to the tracker and the specific parameters required in those calls to successfully obtain those xAPI traces.
 
+To cover the needs of mini-games and meta-game for BEACONING, a custom index pattern has been created including **15 new variables**: _game_name, correct_answers, wrongs_answers, skipped_answer, total_questions, timeSpent, poiId, poiAverageSpeed, averageSpeed, poiDistance, distance, totalDistance, session_id, session_id.keyword_ and _location_.
+
 ## Analysis performed to obtain the visualizations
 
 1. **Students List**:  
 1. **Total Sessions**:  
 1. **Games initialized/completed**:  
-1. **Time Picker**:  
 1. **Total Answers**:  
 1. **Questions Answered**:  
 1. **Percent of answers per minigame**:  
@@ -56,19 +56,78 @@ The following sections summarize the process to obtain these visualizations from
 The previous analysis required some statements in xAPI, detailed below. 
 All traces sent by a player will have two fields: `actor` with a subfield `name` containing the player unique id; and another field `timestamp` containing the date of the trace in a date format.
 
-1. **Students List**:  
+1. **Students List**: 
+   * `verb`: completed
+   * `object`: name of the completable
+   * `result`:
+     * `score`: value of score achieved
 1. **Total Sessions**:  
+   * `verb`: initialized
+   * `object`: name of the full game
+     * `definition`:
+       * `type`: game
 1. **Games initialized/completed**:  
-1. **Time Picker**:  
-1. **Total Answers**:  
+   * `verb`: initialized or completed
+   * `object`: name of the game
+     * `definition`:
+       * `type`: game
+1. **Total Answers**:    
+   * `verb`: completed
+   * `object`: name of the mini-game
+   * `result`:
+     * `extensions`:
+       * `correct_answers`: number of correct answers in mini-game
+       * `wrong_answers`: number of wrong answers in mini-game
 1. **Questions Answered**:  
+   * `verb`: selected
+   * `object`: name of the question
+   * `result`:
+     * `response`: answer in question
 1. **Percent of answers per minigame**:  
+   * `verb`: selected
+   * `object`: name of the question
+   * `result`:
+     * `response`: answer in question
+     * `success`: true if correct; false if incorrect
+     * `extensions`:
+       * `game_name`: name of the mini-game
 1. **Average Score of all students in all games**:  
+   * `verb`: completed
+   * `object`: name of the game
+   * `result`:
+     * `score`: value of score achieved
 1. **Average Score per student**:  
+   * `verb`: completed
+   * `object`: name of the game
+   * `result`:
+     * `score`: value of score achieved
 1. **Scores stacked per player**:  
+   * `verb`: completed
+   * `object`: name of the game
+   * `result`:
+     * `score`: value of score achieved
+     * `extensions`:
+       * `game_name`: name of the mini-game
 1. **Game and Mini-Games progress per player**:  
+   * `verb`: progressed
+   * `object`: name of the game
+   * `result`:
+     * `extensions`:
+       * `progress`: value of progress achieved
+       * `game_name`: name of the mini-game
 1. **Average progress over time**:  
+   * `verb`: progressed
+   * `object`: name of the game
+   * `result`:
+     * `extensions`:
+       * `progress`: value of progress achieved
 1. **Time to complete each activity**:  
+   * `verb`: completed
+   * `object`: name of the game
+   * `result`:
+     * `extensions`:
+       * `game_name`: name of the game
+       * `timeSpent`: time spent on the game
 1. **Heat map**:  
 1. **Time to reach POI**:  
 
@@ -77,18 +136,28 @@ All traces sent by a player will have two fields: `actor` with a subfield `name`
 To track the previous xAPI statements, the adequate calls need to be made to the tracker. For instance, for the [tracker implementation in Unity](https://github.com/e-ucm/unity-tracker/), the following tracker calls are required:
 
 1. **Students List**:  
+`Tracker.T.Completable.Completed(CompletableId, Completed);` and `Tracker.T.setScore(score);` where score is a float value.
 1. **Total Sessions**:  
+`Tracker.T.Completable.Initialized(GameId, Completable.Game);`
 1. **Games initialized/completed**:  
-1. **Time Picker**:  
+`Tracker.T.Completable.Initialized(GameId, Completed);` and `Tracker.T.Completable.Completed(GameId, Completed);`
 1. **Total Answers**:  
+`Tracker.T.Completable.Completed(MiniGameId, Completed);` and `Tracker.T.setVar(correct_answers, CorrectAnswersValue)` and `Tracker.T.setVar(wrong_answers, WrongAnswersValue)` where CorrectAnswersValue and WrongAnswersValue are the numbers of correct and incorrect answers in the mini-game.
 1. **Questions Answered**:  
+`Tracker.T.Alternative.Selected(questionId, response, Alternative.Question);`
 1. **Percent of answers per minigame**:  
+`Tracker.T.Alternative.Selected(questionId, response, Alternative.Question);` and `Tracker.T.setSuccess(success);` where success is a boolean value and `Tracker.T.setVar(game_name, gameName)` where gameName is a string with the name of the game.
 1. **Average Score of all students in all games**:  
+`Tracker.T.Completable.Completed(GameId, Completed);` and `Tracker.T.setScore(score);` where score is a float value.
 1. **Average Score per student**:  
+`Tracker.T.Completable.Completed(GameId, Completed);` and `Tracker.T.setScore(score);` where score is a float value.
 1. **Scores stacked per player**:  
+`Tracker.T.Completable.Completed(GameId, Completed);` and `Tracker.T.setScore(score);` where score is a float value and `Tracker.T.setVar(game_name, gameName)` where gameName is a string with the name of the game.
 1. **Game and Mini-Games progress per player**:  
+`Tracker.T.Completable.Progressed(GameId, Completable.Game, progress);` where progress is a float value and `Tracker.T.setVar(game_name, gameName)` where gameName is a string with the name of the game.
 1. **Average progress over time**:  
-1. **Time to complete each activity**:  
+`Tracker.T.Completable.Progressed(GameId, Completable.Game, progress);` where progress is a float value.
+1. **Time to complete each activity**: `Tracker.T.Completable.Completed(GameId, Completable.Game);` and `Tracker.T.setVar(game_name, gameName)` where gameName is a string with the name of the game and Tracker.T.setVar(timeSpent, timeSpentValue)` where timeSpentValue is a number with the time spent in the game.
 1. **Heat map**:  
 1. **Time to reach POI**:  
 
