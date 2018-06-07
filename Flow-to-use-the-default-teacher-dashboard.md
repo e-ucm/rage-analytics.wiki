@@ -62,11 +62,13 @@ All traces sent by a player will have two fields: `actor` with a subfield `name`
 1. **Videos seen/skipped**: 
    * `verb`: accessed or skipped
    * `object`: name of the accessible (video)
+     * `definition`:
+       * `type`: cutscene
 1. **Progress of players per time**:
    * `verb`: progressed
    * `object`: name of the full game
      * `definition`:
-       * `type`: serious-game
+       * `type`: game
    * `result`:
      * `extensions`:
        * `progress`: value of progress achieved
@@ -74,7 +76,7 @@ All traces sent by a player will have two fields: `actor` with a subfield `name`
    * `verb`: initialized
    * `object`: name of the full game
      * `definition`:
-       * `type`: serious-game
+       * `type`: game
 1. **Correct/Incorrect options in questions**:
    * `verb`: selected
    * `object`: name of the alternative (question)
@@ -97,7 +99,7 @@ All traces sent by a player will have two fields: `actor` with a subfield `name`
    * `verb`: completed
    * `object`: name of the full game
      * `definition`:
-       * `type`: serious-game
+       * `type`: game
 1. **Progress in completables**:
    * `verb`: progressed
    * `object`: name of the completable
