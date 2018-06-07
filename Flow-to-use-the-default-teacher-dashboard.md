@@ -43,7 +43,7 @@ The `results-sessionId` index stores how many times an alternative has been sele
 1. **Correct/Incorrect alternatives selected in questions**:  
 The `results-sessionId` index stores how many times an alternative has been selected by the player. For each _selected_ (Alternative) trace, we count the different _responses_ made (group by _response_).
 1. **Times in completables**:  
-The `results-sessionId` index stores how many times a completable has been initialized or completed by the player.
+The `results-sessionId` index stores the completables completed by the player and the time taken to complete them.
 1. **Score achieved in completables**:  
 For each _progressed_ (Completable) trace, we update the _score_ field to its latest value. For each trace, the name of the player is extracted from the `name` field and add if to the document `gameplayId`.
 1. **Number of games completed**:  
@@ -90,6 +90,9 @@ All traces sent by a player will have two fields: `actor` with a subfield `name`
 1. **Times in completables**:
    * `verb`: initialized and completed
    * `object`: name of the completable
+   * `result`:
+     * `extensions`:
+       * `time`: time spent in the completable
 1. **Score achieved in completables**:
    * `verb`: completed
    * `object`: name of the completable
@@ -130,8 +133,7 @@ As progress is tracked in the whole game we use the type Completable.Game.
 1. **Correct/Incorrect alternatives selected in questions**:  
 `Tracker.T.Alternative.Selected(questionId, response, Alternative.Question);` and `Tracker.T.setSuccess(success);` where success is a boolean value.
 1. **Times in completables**:  
-`Tracker.T.Completable.Initialized(CompletableId, Completable.Completable);` and  
-`Tracker.T.Completable.Completed(CompletableId, Completable.Completable);`  
+`Tracker.T.Completable.Completed(CompletableId, Completable.Completable);` and `Tracker.T.setVar(time, timeValue)` where timeValue is the time spent in the completable.
 The general type is Completable.Completable; this can be particularized for other types of completables (e.g. Completable.Level or Completable.Quest).
 1. **Score achieved in completables**:  
 `Tracker.T.Completable.Completed(CompletableId, Completed);` and `Tracker.T.setScore(score);` where score is a float value.
