@@ -23,6 +23,13 @@ The complete description of the Thomas Kilmann visualizations can be seen on the
 
 The following sections summarize the process to obtain these visualizations from the end backwards, that is, from the visualizations we want to achieved, we go back to the analysis that need to be performed to obtain those visualizations, then to the Experience API (xAPI) traces that are required for those analysis and finally, the calls that developers need to make to the tracker and the specific parameters required in those calls to successfully obtain those xAPI traces.
 
+There are additional values defined for the Thomas Kilmann visualizations:
+*  **`tkClassification`** is one of the following: _avoiding_, _competing_, _accomodating_, _compromising_ or _collaborating_.  
+* **`listOfBiases`** is a list of biases separated with commas. Each bias is a pair biasName:biasValue where:
+  * `biasName`: _gender_, _race_, _ability_, _occupation_, _fashion_, _otherSocial_
+  * `biasValue`: true or false
+* **`variableName`**: _gamesShipped_, _awardsWon_ or _officeMorale_
+
 ## Analysis performed to obtain the visualizations
 
 1. **Thomas-Kilmann classifications over time**:  
@@ -40,13 +47,6 @@ For each extension found of type bias, we create a new trace with only that exte
 
 The previous analysis required some statements in xAPI, detailed below. 
 All traces sent by a player will have two fields: `actor` with a subfield `name` containing the player unique id; and another field `timestamp` containing the date of the trace in a date format.  
-
-There are additional values defined for the Thomas Kilmann visualizations:
-*  **`tkClassification`** is one of the following: _avoiding_, _competing_, _accomodating_, _compromising_ or _collaborating_.  
-* **`listOfBiases`** is a list of biases separated with commas. Each bias is a pair biasName:biasValue where:
-  * `biasName`: _gender_, _race_, _ability_, _occupation_, _fashion_, _otherSocial_
-  * `biasValue`: true or false
-* **`variableName`**: _gamesShipped_, _awardsWon_ or _officeMorale_
 
 The xAPI traces required have the following fields:
 
