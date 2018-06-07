@@ -32,20 +32,26 @@ From the xAPI traces collected, information about the version of the game and th
 
 The real-time analysis uses two indices: `sessionId` containing the traces for the Kibana visualizations (each trace will contain a `timestamp` field with a correct formatted trace) and `results-sessionId` containing the gameplay state per player. The previous JSON is sanitized to obtain the the document used by Kibana to create the visualizations.
 
-1. **Number of times each cutscene has been accessed**:
-1. **Number of times each completable has been completed**:
+1. **Number of times each cutscene has been accessed**:  
+The `results-sessionId` index stores how many times an accessible (e.g. cutscene) has been accessed by the player. For each _accessed_ (Accessible) trace, we count the amount of different _targets_ have been made (group by _target_).
+1. **Number of times each completable has been completed**:  
+The `results-sessionId` index stores how many times a completable has been initialized or completed by the player. For each _completed_ (Completable) trace, we count the amount of different _targets_ have been made (group by _target_).
 1. **Correct/Incorrect alternatives selected in questions**:  
 The `results-sessionId` index stores how many times an alternative has been selected by the player. For each _selected_ (Alternative) trace, we count the different _responses_ made (group by _response_).
 1. **Number of players**:  
 The `results-sessionId` index stores how many times a completable (e.g. the game) has been initialized by the player. For each trace, the name of the player is extracted from the `name` field and add if to the document `gameplayId`.
-1. **Number of times each accessible has been accessed**:
-1. **xAPI verbs use over time**:
-1. **Total number of times each xAPI verb has been used**:
+1. **Number of times each accessible has been accessed**:  
+The `results-sessionId` index stores how many times an accessible has been accessed by the player. For each _accessed_ (Accessible) trace, we count the amount of different _targets_ have been made (group by _target_).
+1. **xAPI verbs use over time**:  
+For each trace received, we extract the fields _gameplayId_ and _event_ (xAPI verb). Then, we extract the field _timestamp_ and add it to the document per 'gameplayId' (player).
+1. **Total number of times each xAPI verb has been used**:  
+For each trace received, we extract the fields _gameplayId_ and _event_ (xAPI verb).
 1. **Times each video has been seen or skipped**:  
 The `results-sessionId` index stores how many times an accessible has been accessed or skipped by the player. For each _accessed_ or _skipped_ (Accessible) trace, we count the amount of different _targets_ have been made (group by _target_).
 1. **Times in completables**:  
 The `results-sessionId` index stores how many times a completable has been initialized or completed by the player.
-1. **Traces received over time**:
+1. **Traces received over time**:  
+For each trace received, we extract the fields _gameplayId_ and _event_. Then, we extract the field _timestamp_ and add it to the document per 'gameplayId' (player).
 
 ## xAPI traces required for the analysis
 
@@ -55,6 +61,8 @@ All traces sent by a player will have two fields: `actor` with a subfield `name`
 1. **Number of times each cutscene has been accessed**:
    * `verb`: accessed
    * `object`: name of the cutscene
+     * `definition`:
+       * `type`: cutscene
 1. **Number of times each completable has been completed**:
    * `verb`: completed
    * `object`: name of the completable
@@ -78,6 +86,8 @@ All traces sent by a player will have two fields: `actor` with a subfield `name`
 1. **Times each video has been seen or skipped**:  
    * `verb`: accessed or skipped
    * `object`: name of the accessible (video)
+     * `definition`:
+       * `type`: cutscene
 1. **Times in completables**:  
    * `verb`: initialized and completed
    * `object`: name of the completable
