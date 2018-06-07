@@ -34,12 +34,28 @@ The following sections summarize the process to obtain these visualizations from
 ## xAPI traces required for the analysis
 
 The previous analysis required some statements in xAPI, detailed below. 
-All traces sent by a player will have two fields: `actor` with a subfield `name` containing the player unique id; and another field `timestamp` containing the date of the trace in a date format.
+All traces sent by a player will have two fields: `actor` with a subfield `name` containing the player unique id; and another field `timestamp` containing the date of the trace in a date format.  
+The value **tkClassification** is one of the following: _avoiding_, _competing_, _accomodating_, _compromising_ or _collaborating_.
 
 1. **Thomas-Kilmann classifications over time**:
+   * `verb`: selected
+   * `object`: name of the alternative
+   * `result`:
+     * `extensions`:
+       * `thomasKilmann`: tkClassification
 1. **Games shipped, awards won and office morale**:
 1. **Overall classification for the player**:
+   * `verb`: selected
+   * `object`: name of the alternative
+   * `result`:
+     * `extensions`:
+       * `thomasKilmann`: tkClassification
 1. **Distribution of answers according to the 5 TKI categories**:
+   * `verb`: selected
+   * `object`: name of the alternative
+   * `result`:
+     * `extensions`:
+       * `thomasKilmann`: tkClassification
 1. **Ratio of responses for each bias**:
 
 ## Tracker calls
