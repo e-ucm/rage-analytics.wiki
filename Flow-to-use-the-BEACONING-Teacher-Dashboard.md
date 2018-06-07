@@ -1,8 +1,8 @@
 # Contents
 
-* [Visualizations we want to see](#visualization-we-want-to-see)
+* [Visualizations we want to see](#visualizations-we-want-to-see)
 * [Analysis performed to obtain the visualizations](#analysis-performed-to-obtain-the-visualizations)
-* [xAPI traces required for the analysis](#xAPI-traces-required-for-the-analysis)
+* [xAPI traces required for the analysis](#xapi-traces-required-for-the-analysis)
 * [Tracker calls](#tracker-calls)
 
 ##  Visualizations we want to see
