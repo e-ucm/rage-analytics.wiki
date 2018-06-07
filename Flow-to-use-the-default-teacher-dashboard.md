@@ -53,7 +53,6 @@ The gameplay state is updated: for each _progressed_ (Completable) trace, we upd
 1. **Alternatives selected in questions**:  
 The `results-sessionId` index stores for how many times an alternative has been selected. For each _selected_ (Alternative) trace, we count the different _responses_ made (group by _response_). 
 
-
 ## xAPI traces required for the analysis
 
 The previous analysis required some statements in xAPI, detailed below. 
