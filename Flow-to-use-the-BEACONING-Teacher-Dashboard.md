@@ -37,19 +37,33 @@ To cover the needs of mini-games and meta-game for BEACONING, a custom index pat
 ## Analysis performed to obtain the visualizations
 
 1. **Students List**:  
+For each _progressed_ (Completable) trace, we update the _score_ field to its latest value. For each trace, the name of the player is extracted from the `name` field and add if to the document `gameplayId`.
 1. **Total Sessions**:  
+The `results-sessionId` index stores how many times a completable (e.g. the game) has been initialized by the player. For each trace, the name of the player is extracted from the `name` field and add if to the document `gameplayId`.
 1. **Games initialized/completed**:  
+The `results-sessionId` index stores how many times a game (completable) has been initialized and completed by the player.
 1. **Total Answers**:  
+The `results-sessionId` index stores how many times an alternative has been selected by the player. For each _selected_ (Alternative) trace, we count the different _responses_ made (group by _response_). 
 1. **Questions Answered**:  
+The `results-sessionId` index stores how many times an alternative has been selected by the player. For each _selected_ (Alternative) trace, we count the different _responses_ made (group by _response_). 
 1. **Percent of answers per minigame**:  
+The `results-sessionId` index stores how many times an alternative has been selected by the player. For each _selected_ (Alternative) trace, we count the different _responses_ made (group by _response_). 
 1. **Average Score of all students in all games**:  
+For each _progressed_ (Completable) trace, we update the _score_ field to its latest value. For each trace, the name of the player is extracted from the `name` field and add if to the document `gameplayId`.
 1. **Average Score per student**:  
+For each _progressed_ (Completable) trace, we update the _score_ field to its latest value. For each trace, the name of the player is extracted from the `name` field and add if to the document `gameplayId`.
 1. **Scores stacked per player**:  
+For each _progressed_ (Completable) trace, we update the _score_ field to its latest value. For each trace, the name of the player is extracted from the `name` field and add if to the document `gameplayId`.
 1. **Game and Mini-Games progress per player**:  
+For each _progressed_ (Completable) trace, we update the _progress_ field to its latest value. For each trace, the name of the player is extracted from the `name` field and add if to the document `gameplayId`.
 1. **Average progress over time**:  
+For each _progressed_ (Completable) trace, we update the _progress_ field to its latest value. For each trace, the name of the player is extracted from the `name` field and add if to the document `gameplayId`.
 1. **Time to complete each activity**:  
+The `results-sessionId` index stores the activities (completables) completed by the player and the time taken to complete them.
 1. **Heat map**:  
+The `results-sessionId` index stores the progress in each completable (e.g. the location-based activity). The location is stored. For each trace, the name of the player is extracted from the `name` field and add if to the document `gameplayId`.
 1. **Time to reach POI**:  
+The `results-sessionId` index stores the progress made by the player and the time taken to reach each POI.
 
 ## xAPI traces required for the analysis
 
@@ -127,7 +141,7 @@ All traces sent by a player will have two fields: `actor` with a subfield `name`
    * `result`:
      * `extensions`:
        * `game_name`: name of the game
-       * `timeSpent`: time spent on the game
+       * `time`: time spent in the completable
 1. **Heat map**:  
    * `verb`: progressed
    * `object`: name of the game
@@ -142,7 +156,7 @@ All traces sent by a player will have two fields: `actor` with a subfield `name`
      * `extensions`:
        * `progress`: value of progress achieved
        * `poiId`: identifier of POI
-       * `timeSpent`: time to reach POI
+       * `time`: time to reach POI
 
 ## Tracker calls
 
@@ -170,9 +184,8 @@ To track the previous xAPI statements, the adequate calls need to be made to the
 `Tracker.T.Completable.Progressed(GameId, Completable.Game, progress);` where progress is a float value and `Tracker.T.setVar(game_name, gameName)` where gameName is a string with the name of the game.
 1. **Average progress over time**:  
 `Tracker.T.Completable.Progressed(GameId, Completable.Game, progress);` where progress is a float value.
-1. **Time to complete each activity**: `Tracker.T.Completable.Completed(GameId, Completable.Game);` and `Tracker.T.setVar(game_name, gameName)` where gameName is a string with the name of the game and `Tracker.T.setVar(timeSpent, timeSpentValue)` where timeSpentValue is a number with the time spent in the game.
+1. **Time to complete each activity**: `Tracker.T.Completable.Completed(GameId, Completable.Game);` and `Tracker.T.setVar(game_name, gameName)` where gameName is a string with the name of the game and `Tracker.T.setVar(time, timeValue)` where timeValue is the time spent in the completable.
 1. **Heat map**:  
 `Tracker.T.Completable.Progressed(GameId, Completable.Game, progress);` where progress is a float value and `Tracker.T.setVar(location, locationValue)` where locationValue is the location of the player.
 1. **Time to reach POI**:  
-`Tracker.T.Completable.Progressed(GameId, Completable.Game, progress);` where progress is a float value and `Tracker.T.setVar(poiId, poiIdenfier)` where poiIdentifier is the identifier of the POI and `Tracker.T.setVar(timeSpent, timeSpentValue)` where timeSpentValue is the time taken to reach the POI.
-
+`Tracker.T.Completable.Progressed(GameId, Completable.Game, progress);` where progress is a float value and `Tracker.T.setVar(poiId, poiIdenfier)` where poiIdentifier is the identifier of the POI and `Tracker.T.setVar(time, timeValue)` where timeValue is the time spent in the completable.
