@@ -20,6 +20,8 @@ Once all docker containers are up and running correctly, you should have somethi
 ![architecture-3-style-unified-and-updated pptx 6](https://cloud.githubusercontent.com/assets/19714314/19107323/ed5aba4e-8aeb-11e6-9a20-3bbe39d35a21.png)
 **Figure 2**.: docker containers architecture and flow of use from clients through A2 to storage back-ends and analysis modules.
 
+Notice that after installation, a .env file is generated inside the rage-analytics folder containing a random `root` _user_ and _password_.
+
 ## Trying the analytics platform
 
 Check out the Sign up page of the [[Analytics Front-end | Front end overview]]: its default route is `http://localhost:3000/api/proxy/afront/signup`. [[A2 | A2 overview]] can be found at `http://localhost:3000`; all other RAGE Analytics services should be accessed using this prefix. At the sign-up page you may create one account for a developer, a teacher and a student, selecting the type of account by choosing the corresponding icon.
