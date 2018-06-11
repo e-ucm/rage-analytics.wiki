@@ -77,6 +77,8 @@ Other servers, exposed by default but which would be fire-walled of in a product
 
 Exposed ports can be easily altered by modifying `docker-compose.yml` (eg.: changing the `ui` port to `8082:8081`) would expose `nimbus-ui` in `8082` instead of its currently exposed port, `8081`.
 
+When you create a clean install, a .env file is generated inside the rage-analytics folder. This .env file contains a random `root` _user_ and _password_.
+
 ## Troubleshooting
 
 The `report` command generates a text file with information that can help us diagnose any problems during installation or execution. It does not include any personally-identifiable [information](https://github.com/e-ucm/rage-analytics/blob/master/rage-analytics.sh) (in particular, neither your machine's public IP  nor your username is included; although we do want to know if you are running it as root or using a `docker` group).
