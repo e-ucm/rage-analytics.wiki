@@ -20,7 +20,7 @@ Once all docker containers are up and running correctly, you should have somethi
 ![architecture-3-style-unified-and-updated pptx 6](https://cloud.githubusercontent.com/assets/19714314/19107323/ed5aba4e-8aeb-11e6-9a20-3bbe39d35a21.png)
 **Figure 2**.: docker containers architecture and flow of use from clients through A2 to storage back-ends and analysis modules.
 
-Notice that after installation, a .env file is generated inside the rage-analytics folder containing a random `root` _user_ and _password_.
+Notice that after installation, a .env file is generated inside the rage-analytics folder containing a random `root` _user_ and _password_ (if you cannot find the file, it may be hidden by default).
 
 ## Trying the analytics platform
 
