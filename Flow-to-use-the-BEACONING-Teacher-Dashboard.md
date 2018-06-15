@@ -36,34 +36,12 @@ To cover the needs of mini-games and meta-game for BEACONING, a custom index pat
 
 ## Analysis performed to obtain the visualizations
 
-1. **Students List**:  
-For each _progressed_ (Completable) trace, we update the _score_ field to its latest value. For each trace, the name of the player is extracted from the `name` field and add if to the document `gameplayId`.
-1. **Total Sessions**:  
-The `results-sessionId` index stores how many times a completable (e.g. the game) has been initialized by the player. For each trace, the name of the player is extracted from the `name` field and add if to the document `gameplayId`.
-1. **Games initialized/completed**:  
-The `results-sessionId` index stores how many times a game (completable) has been initialized and completed by the player.
-1. **Total Answers**:  
-The `results-sessionId` index stores how many times an alternative has been selected by the player. For each _selected_ (Alternative) trace, we count the different _responses_ made (group by _response_). 
-1. **Questions Answered**:  
-The `results-sessionId` index stores how many times an alternative has been selected by the player. For each _selected_ (Alternative) trace, we count the different _responses_ made (group by _response_). 
-1. **Percent of answers per minigame**:  
-The `results-sessionId` index stores how many times an alternative has been selected by the player. For each _selected_ (Alternative) trace, we count the different _responses_ made (group by _response_). 
-1. **Average Score of all students in all games**:  
-For each _progressed_ (Completable) trace, we update the _score_ field to its latest value. For each trace, the name of the player is extracted from the `name` field and add if to the document `gameplayId`.
-1. **Average Score per student**:  
-For each _progressed_ (Completable) trace, we update the _score_ field to its latest value. For each trace, the name of the player is extracted from the `name` field and add if to the document `gameplayId`.
-1. **Scores stacked per player**:  
-For each _progressed_ (Completable) trace, we update the _score_ field to its latest value. For each trace, the name of the player is extracted from the `name` field and add if to the document `gameplayId`.
-1. **Game and Mini-Games progress per player**:  
-For each _progressed_ (Completable) trace, we update the _progress_ field to its latest value. For each trace, the name of the player is extracted from the `name` field and add if to the document `gameplayId`.
-1. **Average progress over time**:  
-For each _progressed_ (Completable) trace, we update the _progress_ field to its latest value. For each trace, the name of the player is extracted from the `name` field and add if to the document `gameplayId`.
-1. **Time to complete each activity**:  
-The `results-sessionId` index stores the activities (completables) completed by the player and the time taken to complete them.
-1. **Heat map**:  
-The `results-sessionId` index stores the progress in each completable (e.g. the location-based activity). The location is stored. For each trace, the name of the player is extracted from the `name` field and add if to the document `gameplayId`.
-1. **Time to reach POI**:  
-The `results-sessionId` index stores the progress made by the player and the time taken to reach each POI.
+For the BEACONING dashboard, a **multi-level analysis** is required to aggregate the information from children nodes to parent nodes in the tree of activities. The dashboards are filled up with the information coming from the xAPI traces aggregated to its level. The rules that define how information is passed from children to parents are called _rollup rules_. They include:
+
+* **completion and success rules**: determine when a node has been completed based on the completion of its children nodes. This includes considering whether the completion of children has been done successfully or not. This analysis affects the visualizations regarding progress and duration and the visualization of games initialized and completed.
+* **progress and duration**: progress of a node is calculated based on the completion of its children nodes. This analysis affects the visualizations regarding progress and duration.
+
+To be able to meet the established thresholds, xAPI traces are checked in the analysis and if needed they are modified, in particular: _completed_  traces are checked and its `success` field is checked to see if it actually has been completed or not. Also, the checking for completion generates a _completed_ trace when all children of a node have been successfully completed and threshold are met.
 
 ## xAPI traces required for the analysis
 
