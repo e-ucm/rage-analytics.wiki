@@ -18,7 +18,7 @@
 
 ## General flow of data
 
-* **Step 1.** The [[RAGE Analytics Tracker | Tracker]] sends [[xAPI-serious games | Experience API (xAPI) Statements]] traces from the client side. This generally happens while students play tracking-enabled games; but can also be used from a test environment to test the tracker and analytics.
+* **Step 1.** The [[RAGE Analytics Tracker | Tracker]] sends [[xAPI-serious games | Experience API (xAPI) Statements]] traces from the client side to the collector. This generally happens while students play tracking-enabled games; but can also be used from a test environment to test the tracker and analytics.
 * **Step 2.** The [[RAGE Analytics Back-end Collector | Back-end-Overview]] receives the sent traces. The xAPI-formatted data is parsed into a simple-JSON format with some minor additions (assuming that traces are following the correct xAPI format) and sent to a Kafka topic.
 * **Step 3.** The [[RAGE Analytics Real-time | Real-time-Overview]] pulls the simple-JSON data from the Kafka topic. Composes the real-time state information per player (analysis) and stores the data in two ElasticSearch indexes. This data is used to create dashboards. To summarize the inputs and outputs of this step are:
     * Kafka (Input): Kafka partition (identified by the `sessionId`) containing the data from step 2.
@@ -129,8 +129,8 @@ Consider the following key notes:
 
 The inputs and outputs of this step are:
 
-* Kafka (Input): Kafka partition (identified by the `sessionId`) containing the data from step 2.
-* ElasticSearch (output 1): index (identified by `sessionId`) containing the sanitized traces for Kibana visualizations (step 4).
+* Kafka (Input): Kafka partition (identified by the `sessionId`) containing the data from _step 2_.
+* ElasticSearch (output 1): index (identified by `sessionId`) containing the sanitized traces for Kibana visualizations (_step 4_).
 * ElasticSearch (output 2): index (identified by `results-sessionId`) containing the gameplay state per player for the Alerts and Warnings system (_step 5_).
 
 #### Storm Flux configuration files
@@ -327,7 +327,7 @@ The resulting structure of the `results-sessionId` index looks like the followin
 
 ```
 
-As we can se this index contains one document per player (identified by the `gameplayId`) that is playing the given session (identified by the `sessionId` value). This allows us to query information about the game play state of each player of a session in order to display an alerts and warnings system to the teacher. See [step 3.2](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#32-compute-the-real-time-gameplay-state-for-the-alerts-and-warnings-system) for an in-depth look at the contents of a "game play state".
+As we can see, this index contains one document per player (identified by the `gameplayId`) that is playing the given session (identified by the `sessionId` value). This allows us to query information about the game play state of each player of a session in order to display an alerts and warnings system to the teacher. See [step 3.2](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#32-compute-the-real-time-gameplay-state-for-the-alerts-and-warnings-system) for an in-depth look at the contents of a "game play state".
 
 ### 3.1 Sanitize the document for Kibana Visualizations
 
@@ -399,7 +399,7 @@ Considering the previous example, the final structure of the simple JSON documen
 
 Note that the fields "score", "progress", "health", "time" and "success" are not available so there are no changes made to that part of the document. The changes made are:
 
-1. Additional "stored" field with the moment the document has been stored inside the ElasticSearch database (note that is not the same as "timestamp" thich is the moment the document has been created inside the RAGE Analytics Tracker Client). 
+1. Additional "stored" field with the moment the document has been stored inside the ElasticSearch database (note that is not the same as "timestamp" which is the moment the document has been created inside the RAGE Analytics Tracker Client). 
 2. Numeric hash codes for the fields "gameplayId", "event", "type" and "target" in case we want to display them in the Y-axis of Kibana visualizations. Kibana visualizations would use the corresponding hash code numeric value (Y-axis) and match it with the string value of the actual document, e.g. `"preferred": 12323, "Menu_Start": 12324, "Alternative": 12325`.
 
 This document is stored in ElasticSearch exactly as presented above. RAGE Analytics Real-time stores a "sanitized" document for each trace pulled from Kafka (added by the [[RAGE Analytics Back-end | Back end overview]]). All the documents pulled from Kafka are sanitized and stored inside an ElasticSearch index with the name "sessionId".
@@ -632,7 +632,7 @@ For further information a [RAGE Analytics Real-time Topology local test](https:/
 
 ```
 
-As we can see a count of each type of trace sent by each player is stored in this index. This information is used to display an alerts and warnings system to the teacher about each player. More information about configuring the alerts and warnings system can be found [at the official configuration guide](https://github.com/e-ucm/rage-analytics/wiki/Alerts-and-warnings).
+As we can see a count of each type of trace sent by each player is stored in this index. This information is used to display an alerts and warnings system to the teacher about each player. More information about configuring the alerts and warnings system can be found [at the official alerts and warnings configuration guide](https://github.com/e-ucm/rage-analytics/wiki/Alerts-and-warnings).
 
 ### Implementing a custom RAGE Analytics Real-time Analysis
 
