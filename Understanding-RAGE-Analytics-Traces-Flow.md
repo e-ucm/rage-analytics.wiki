@@ -249,7 +249,7 @@ Note that these two ElasticSearch indexes (`sessionId` and `results-sessionId`) 
 
 #### `sessionId` index 
 
-`sessionId` is used by the Kibana visualizations. This index has a document entry for each trace sent. For a correct display of Kibana visualizations each JSON document (a.k.a. trace) must have a `timestamp` field with a correctly formated `date` type (e.g. `"timestamp": "2016-12-31T13:05:12Z")` and the aditional data used by the Kibana Visualizations (e.g. score, progress, choice, etc). An example of this index format would be:
+The `sessionId` index is used by the Kibana visualizations. This index has a document entry for each trace sent. For a correct display of Kibana visualizations each JSON document (a.k.a. trace) must have a `timestamp` field with a correctly formated `date` type (e.g. `"timestamp": "2016-12-31T13:05:12Z")` and the aditional data used by the Kibana Visualizations (e.g. score, progress, choice, etc). An example of this index format would be:
 
 ```javascript
 ...
@@ -284,12 +284,12 @@ As we can see, the `sessionId` index is composed of one document per trace recei
 
 #### `results-sessionId` index 
 
-`results-sessionId` index is composed of one document for each different player in the session (`sessionId`). Each document stores the game play state data analyzed for each different type of trace received. The data analyzed per type of trace is the following:
+The `results-sessionId` index is composed of one document for each different player in the session (`sessionId`). Each document stores the game play state data analyzed for each different type of trace received. The data analyzed and stored for each type of trace is the following:
 
-* Completable: We store how many times a completable trace has been `initialized`, `progressed` or `completed` by the player.
-* Accessible: How many times an accessible has been `accessed` or `skipped` by the player.
-* Alternative: How many times an alternative has been `selected` or `unlocked` by the player.
-* GameObject: How many times a gameObject has been `interacted` or `used` by the player.
+* Completable: how many times a completable trace has been `initialized`, `progressed` or `completed` by the player.
+* Accessible: how many times an accessible has been `accessed` or `skipped` by the player.
+* Alternative: how many times an alternative has been `selected` or `unlocked` by the player.
+* GameObject: Hhw many times a gameObject has been `interacted` or `used` by the player.
 
 The resulting structure of the `results-sessionId` index looks like the following:
 
@@ -313,7 +313,7 @@ The resulting structure of the `results-sessionId` index looks like the followin
 
 ```
 
-As we can see, this index contains one document per player (identified by the `gameplayId`) that is playing the given session (identified by the `sessionId` value). This allows us to query information about the game play state of each player of a session in order to display an alerts and warnings system to the teacher. See [step 3.2](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#32-compute-the-real-time-gameplay-state-for-the-alerts-and-warnings-system) for an in-depth look at the contents of a "game play state".
+As we can see, this index contains one document per player (identified by the `gameplayId`) who is playing the given session (identified by the `sessionId` value). This allows us to query information about the game play state of each player of a session in order to display an [[alerts and warnings]] system to the teacher. See [step 3.2](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#32-compute-the-real-time-gameplay-state-for-the-alerts-and-warnings-system) for an in-depth look at the contents of a "game play state".
 
 ### 3.1 Sanitize the document for Kibana Visualizations
 
