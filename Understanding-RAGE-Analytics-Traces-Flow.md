@@ -78,10 +78,12 @@ For the purpose of this example, the xAPI trace carries some additional variable
 
 ## Step 2 - Collector to Real-time
 
-[[RAGE Analytics Back-end | Back-end-Overview]] outputs the data to the Kafka queue (_step 3_) in a simple JSON format. This JSON format collects the key information from the xapi-seriousgames input (_step 2_) structure into a simple JSON document adding some minor improvements to the data.
+[[RAGE Analytics Back-end | Back-end-Overview]] outputs the data to the Kafka queue (_step 3_) in a simple JSON format. This JSON format collects the key information from the [xapi-seriousgames](https://github.com/e-ucm/xapi-seriousgames) input (_step 2_) structure into a simple JSON document adding some minor improvements to the data.
 
 * Information about the version of the game and the game-play of the student is added (a student can have multiple game-plays). This is useful to the [[RAGE Analytics Real-time | Real time Overview]] (_step 3_) to perform specific analysis functions (for instance aggregations by game, gameplay or session).
-* Information from the [xapi-seriousgames](https://github.com/e-ucm/xapi-seriousgames) JSON structure is extracted. Full information can be found at the [RAGE Analytics Back-end TracesConverter.js](https://github.com/e-ucm/rage-analytics-backend/blob/master/lib/tracesConverter.js). The resulting simple JSON document is sent to Kafka queue to be analyzed by the [[RAGE Analytics Real-time | Real time Overview]] (_step 3_). The resulting simple JSON document is the following:
+* Information from the [xapi-seriousgames](https://github.com/e-ucm/xapi-seriousgames) JSON structure is extracted and simplified. Full details about this can be found at the [RAGE Analytics Back-end TracesConverter.js](https://github.com/e-ucm/rage-analytics-backend/blob/master/lib/tracesConverter.js). The resulting simple JSON document is sent to Kafka queue to be analyzed by the [[RAGE Analytics Real-time | Real time Overview]] (_step 3_). 
+
+An example of the resulting simplified JSON document is the following:
 
 ```javascript
 {
@@ -113,7 +115,7 @@ For the purpose of this example, the xAPI trace carries some additional variable
 }
 ``` 
 
-As we can see, the xapi-seriousgames structure has been greatly simplified inside a simple JSON document preserving the key information such as "timestamp", "name", "event", "target", "type", response (extracted from Actor, Verb, Object and Result sub-documents) and the additional metadata variables ("performanceAnalysis", "hasInventory" and "previousResponse") from the extensions sub-document are stored inside the "ext" sub-document.
+As seen in the example, the previous [xapi-seriousgames](https://github.com/e-ucm/xapi-seriousgames) JSON structure has been greatly simplified to a simple JSON document. This document preserves the key information from the trace including: "name", "event", "target", "type", "response" (extracted from Actor, Verb, Object and Result sub-documents), "timestamp", and the additional metadata variables (in the example "performanceAnalysis", "hasInventory" and "previousResponse") from the extensions sub-document are stored inside the "ext" sub-document.
 
 This transformation process is performed at the [RAGE Analytics Back-end TracesConverter.js](https://github.com/e-ucm/rage-analytics-backend/blob/master/lib/tracesConverter.js). Some tests demonstrating this process can be found at the [RAGE Analytics Back-end Traces Converter Tests](https://github.com/e-ucm/rage-analytics-backend/blob/master/test/tests/tracesConverterTest.js).
 
@@ -135,7 +137,7 @@ The inputs and outputs of this step are:
 
 #### Storm Flux configuration files
 
-Our computation system is deployed through Flux. RAGE Analytics Back-end exports the Flux configuration file (flux.yml) with required information to perform the analysis. The configuration file has the following values:
+Our computation system is deployed through Flux. [[RAGE Analytics Back-end | Back end overview]] exports the Flux configuration file (`flux.yml`) with required information to perform the analysis. The configuration file has the following values:
 
 * `zookeeperURL`: used to connect to the kafka queue to consume traces.
 * `sessionId`: this is a unique identifier that must be used as the index name when writing the analysis documents to ElasticSearch.
@@ -154,7 +156,7 @@ config:
   topology.workers: 1
   topology.max.spout.pending: 1000
   zookeeperUrl: "{{zookeeperURL}}"             # Connects to Kafka (e.g. "localhost:2181")
-  sessionId: "{{sessionId}}"                   # Value used for the ElasticSearch indices namming (e.g. "57d95801c5b55edc3259b450")
+  sessionId: "{{sessionId}}"                   # Value used for the ElasticSearch indices naming (e.g. "57d95801c5b55edc3259b450")
   elasticsearchUrl: "{{elasticsearchUrl}}"     # Connects ElasticSearch host (without the port e.g. "localhost", default port 9200)
 
 # spout, bolts and streams definitions. Example: https://github.com/apache/storm/blob/master/external/flux/README.md#basic-word-count-example.
@@ -163,11 +165,11 @@ topologySource:
   className: "es.eucm.rage.real-time.Analysis"  # Name of the Storm Trident main class inside the "real-time-jar-with-dependencies.jar"
 ```
 
-As we can see these are the Storm Flux configuration parameters, defined inside the `flux.yml` file. The next step is to describe how we can access them from our code.
+As we can see these are the Storm Flux configuration parameters, defined inside the `flux.yml` file. There is a  [default flux.yml file](https://github.com/e-ucm/rage-analytics-realtime/blob/master/default-flux.yml) available. The next step is to describe how we can access them from our code.
 
 #### Accessing Storm Flux configuration from Storm Trident code
 
-This `flux.yml` file is executed with the Storm Trident analysis files defined within a `.jar` file (`real-time-jar-with-dependencies.jar`). Storm Flux executes a Storm Trident defined topology specifying the topology source class name. Our main analysis class is [Analysis.java](https://github.com/e-ucm/rage-analytics-realtime/blob/master/default/src/main/java/es/eucm/rage/realtime/simple/Analysis.java). The method required by Storm Flux is [`Analysis#getTopology(Map<String, Object> conf)`](https://github.com/e-ucm/rage-analytics-realtime/blob/master/default/src/main/java/es/eucm/rage/realtime/simple/Analysis.java#L37). Within the code of our analysis we can easily access the `flux.yml` configuration values (previously described):
+This `flux.yml` file is executed with the Storm Trident analysis files defined within a `.jar` file (`real-time-jar-with-dependencies.jar`). Storm Flux executes a Storm Trident defined topology specifying the topology source class name. Our main abstract analysis class is [AbstractAnalysis.java](https://github.com/e-ucm/rage-analytics-realtime/blob/master/common/src/main/java/es/eucm/rage/realtime/AbstractAnalysis.java). The method required by Storm Flux is [`AbstractAnalysis#getTopology(Map<String, Object> conf)`](https://github.com/e-ucm/rage-analytics-realtime/blob/master/common/src/main/java/es/eucm/rage/realtime/AbstractAnalysis.java#L52). Within the code of our analysis we can easily access the `flux.yml` configuration values (previously described):
 
 ```Java
 // Storm flux Start-up function
@@ -182,9 +184,10 @@ public StormTopology getTopology(Map<String, Object> conf) {
           String elasticsearchUrl= conf.get("elasticsearchUrl").toString();
     */
 
-    String sessionId = conf.get("sessionId").toString();
-    String zookeeperUrl = conf.get("zookeeperUrl").toString();
-    return buildTopology(conf, sessionId, zookeeperUrl);
+    conf.put(Config.TOPOLOGY_BUILTIN_METRICS_BUCKET_SIZE_SECS, 60);
+    String topicName = conf.get(TOPIC_NAME_FLUX_PARAM).toString();
+    String zookeeperUrl = conf.get(ZOOKEEPER_URL_FLUX_PARAM).toString();
+    return buildTopology(topicName, zookeeperUrl);
 }
 ```
 
@@ -196,57 +199,40 @@ An example on how to connect to Kibana from the Storm Trident Java API is the fo
 
 ```java
 
-	/**
-	 * A {@link Real-timeTopology} that pulls data from Kafka and passes the
-	 * traces to the topology as Map<String, Object> objects under the tuple
-	 * tag "trace".
-	 * 
-	 * Exports a tuple identified under the field keys <"versionId", "trace">
-	 * with the values <sessionId, Map<String, Object>>
-	 * 
-	 * @param sessionId
-	 */
-	public KafkaTopology(String sessionId) {
-		this.sessionId = sessionId;
+        public KafkaSpoutBuilder zookeeper(String zookeeperUrl) {
+		this.zookeeperUrl = zookeeperUrl;
+		return this;
+	}
+
+	public KafkaSpoutBuilder topic(String topic) {
+		this.topic = topic;
+		return this;
 	}
 
 	/**
-	 * Connects to Kafka topic (identified by "sessionId") using an
+	 * Connects to Kafka topic (identified by "topic") using an
 	 * {@link OpaqueTridentKafkaSpout}. Note that this spout requires an
 	 * additional implementation of opaque values persistence to work correctly.
-	 * 
-	 * @param zookeeperUrl
-	 * @param elasticStateFactory
 	 */
-	public void prepare(String zookeeperUrl, ESStateFactory elasticStateFactory) {
+	public OpaqueTridentKafkaSpout build() {
+
 		// ZooKeeper configuration for the TridentKafkaConfig
-		BrokerHosts zk = new ZkHosts(zookeeperUrl);
+		BrokerHosts zk = new ZkHosts(this.zookeeperUrl);
 
 		// Kafka configuration for the OpaqueTridentKafkaSpout
-		TridentKafkaConfig spoutConf = new TridentKafkaConfig(zk, sessionId,
-				sessionId);
+		TridentKafkaConfig spoutConf = new TridentKafkaConfig(zk, topic, topic);
 		spoutConf.scheme = new SchemeAsMultiScheme(new StringScheme());
 
 		// Spout pulling data from Kafka topic "sessionId" under the "str" field
 		// key
 		OpaqueTridentKafkaSpout spout = new OpaqueTridentKafkaSpout(spoutConf);
 
-		// Prepares a Kafka stream for the {@link Real-timeTopology} analysis
-		super.prepare(newStream("kafka-spout", spout), elasticStateFactory);
+                return spout;
 	}
 
-	@Override
-	protected Stream createTracesStream(Stream stream) {
-		// Parse string data (identified by "str") to a tuple as follows:
-		// Signature <"versionId", "trace">
-		// Value <"sessionId", Map<String, Object>> with the value of the trace
-		// received from the Kafka topic.
-		return stream.each(new Fields("str"), new JsonToTrace(sessionId),
-				new Fields("versionId", "trace"));
-	}
 ```
 
-For a full view at the code check out [RAGE Analytics Real-time Kafka Topology file](https://github.com/e-ucm/rage-analytics-realtime/blob/master/common/src/main/java/es/eucm/rage/realtime/topologies/KafkaSpoutBuilder.java) which is an extension of the [RAGE Analytics Real-time Topology file](https://github.com/e-ucm/rage-analytics-realtime/blob/master/common/src/main/java/es/eucm/rage/realtime/topologies/TopologyBuilder.java) that pulls data from a Kafka topic identified by the `sessionId` as a Storm Topology Spout.
+For a full view at the code check out [RAGE Analytics Real-time KafkaSpoutBuilder.java](https://github.com/e-ucm/rage-analytics-realtime/blob/master/common/src/main/java/es/eucm/rage/realtime/topologies/KafkaSpoutBuilder.java) that pulls data from a Kafka topic identified by the `sessionId` as a Storm Topology Spout.
 
 #### Storm Trident computation
 
