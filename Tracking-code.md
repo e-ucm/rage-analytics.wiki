@@ -11,7 +11,7 @@ The [[rage-analytics tracker | Tracker]] automatically [issues a request](https:
 
 In the game [LostInSpace](https://github.com/e-ucm/lostinspace) the `collectorHost` and the `trackingCode` are automatically parsed from this [file](https://github.com/e-ucm/lostinspace/blob/master/assets/track.txt) with the format `collectorHost;trackingCode`. This means that in order to set up the `trackingCode` all you need to do is edit this file with the value of the `collectorHost` provided when registering the server-side application [[rage-analytics back-end | Back end Overview]] and the `trackingCode` provided when creating a new game.
 
-![add_game_link_2](https://cloud.githubusercontent.com/assets/19714314/19110239/2886c538-8af9-11e6-94b9-b3b42578cf52.png)
+<img src="https://cloud.githubusercontent.com/assets/19714314/19110239/2886c538-8af9-11e6-94b9-b3b42578cf52.png" width="540">
 
 **Figure 1**.: tracking code for Lost in Space game, obtained from the developer configuration page.
 
