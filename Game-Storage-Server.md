@@ -59,11 +59,13 @@ We can see all the scores obtained by the user as well as the time when those sc
 
 When a game is now loaded and a user specified, the game shows the max score obtained by that user:
 
-![max score obtained by user](https://cloud.githubusercontent.com/assets/19714314/23608232/b92e82a6-0268-11e7-8840-3807026808e8.png)
+<img src="https://cloud.githubusercontent.com/assets/19714314/23608232/b92e82a6-0268-11e7-8840-3807026808e8.png" width="480">
+
 **Figure 1**.: Game Storage Server-Side allows to store information about users. For instance, the max score obtained by a user in QuizDemo is stored and loaded when the user access the game.
 
 The game also shows the max scores obtained and allows to obtain information about scores of other users. For instance, user `dev` has the following scores:
 
-![scores of user](https://cloud.githubusercontent.com/assets/19714314/23608231/b7e2d096-0268-11e7-933d-292b178caa1c.png)
+<img src="https://cloud.githubusercontent.com/assets/19714314/23608231/b7e2d096-0268-11e7-933d-292b178caa1c.png" width="480">
+
 **Figure 2**.: All scores obtained by a user in QuizDemo are stored so users can obtain them with their time.
 
