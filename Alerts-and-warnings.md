@@ -10,18 +10,18 @@ After configuring the basic information, we can define **alerts and warnings**:
 
 The `developer` can access and modify this information through the configuration view:
 
-![firstaidgame_analysis_config](https://cloud.githubusercontent.com/assets/19714314/19113812/995e0ed0-8b0b-11e6-8040-6416b00a7b78.png)
+<img src="https://cloud.githubusercontent.com/assets/19714314/19113812/995e0ed0-8b0b-11e6-8040-6416b00a7b78.png" width="680">
 
 **Figure 1**.: warnings set-up example for the default real-time analysis.
 
 The `teacher` will then receive the corresponding warnings and alerts in the visualizations view, on top of the [[visualizations for teachers | Default visualizations teacher]]:
 
-![alertas_general](https://user-images.githubusercontent.com/19714314/29449118-ce498e8e-83f9-11e7-946f-fd4fb6b45306.png)
+<img src="https://user-images.githubusercontent.com/19714314/29449118-ce498e8e-83f9-11e7-946f-fd4fb6b45306.png" width="480">
 
 **Figure 2**.: teachers obtain alerts and warnings information for each student at real-time.
 
 To obtain more information of a single `student`, the `teacher` may click on the `student`'s name to see the descriptions of the alerts and warnings:
 
-![alertas_general_usuario](https://user-images.githubusercontent.com/19714314/29449120-ce6fb960-83f9-11e7-8541-6c2d460253c3.png)
+<img src="https://user-images.githubusercontent.com/19714314/29449120-ce6fb960-83f9-11e7-8541-6c2d460253c3.png" width="480">
 
 **Figure 3**.: teachers can obtain user-specific information clicking on a single user. Descriptions of the user's alerts and warning will be shown.
