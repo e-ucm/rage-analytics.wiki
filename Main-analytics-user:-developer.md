@@ -62,7 +62,7 @@
 
 9. Finally, you have the [[default visualizations for developers | Default visualizations developer]] (Figure 6):
 
-![developer real time](https://cloud.githubusercontent.com/assets/19714314/19185210/e976c63e-8c80-11e6-9fc7-a45b12ccb8fe.png)
+<img src="https://cloud.githubusercontent.com/assets/19714314/19185210/e976c63e-8c80-11e6-9fc7-a45b12ccb8fe.png" width="480">
 
 **Figure 6**.: Some of the default visualizations for developers.
 
