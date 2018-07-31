@@ -21,24 +21,24 @@ The Thomas Kilmann visualizations were the following:
 * Awards won, a measure of team quality.
 * Office morale, a percentage indicating the degree to which the player’s in-game co-workers are happy with the player’s choices.
 
-![thomaskilmann2](https://user-images.githubusercontent.com/19714314/40913244-7f9c5ffe-67e3-11e8-90e4-4c406a29a073.png)
+<img src="https://user-images.githubusercontent.com/19714314/40913244-7f9c5ffe-67e3-11e8-90e4-4c406a29a073.png" width="480">
 
 **Figure 2**.: Thomas Kilmann visualization: games shipped, awards won and office morale.
 
 * Overall Thomas-Kilmann classification for the player, displaying the category that has appeared more times from the five pre-set categories. This visualization is part of the standard TKI.
 
-![thomaskilmann3](https://user-images.githubusercontent.com/19714314/40913245-7fbb1822-67e3-11e8-9e53-6d1aeec76f09.png)
+<img src="https://user-images.githubusercontent.com/19714314/40913245-7fbb1822-67e3-11e8-9e53-6d1aeec76f09.png" width="480">
 
 **Figure 3**.: Thomas Kilmann visualization: overall classification for the player.
 
 * Pie chart displaying the distribution of answers according to the 5 TKI categories.
 
-![thomaskilmann4](https://user-images.githubusercontent.com/19714314/40913246-7fdb182a-67e3-11e8-916b-2c1e55719eac.png)
+<img src="https://user-images.githubusercontent.com/19714314/40913246-7fdb182a-67e3-11e8-916b-2c1e55719eac.png" width="400">
 
 **Figure 4**.: Thomas Kilmann visualization: distribution of answers according to the 5 TKI categories.
 
 * Bar chart displaying, for each bias, the ratio of responses where it was averted (green) or exhibited (red). Note that both counts are relevant, as most possible choices to the in-game conversations did not offer the opportunity to either avert or exhibit a bias.
 
-![thomaskilmann5](https://user-images.githubusercontent.com/19714314/40913247-7ffb5176-67e3-11e8-896d-5d2c25a3ccce.png)
+<img src="https://user-images.githubusercontent.com/19714314/40913247-7ffb5176-67e3-11e8-896d-5d2c25a3ccce.png" width="480">
 
 **Figure 5**.: Thomas Kilmann visualization: ratio of responses for each bias.
