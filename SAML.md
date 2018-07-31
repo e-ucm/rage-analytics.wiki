@@ -25,7 +25,7 @@ For a correct plugin operation some parameters must be defined as static environ
 
 This plugin is very easy to use. Once it has been activated a new button will be available in the `/login` user interface of the [frontend](https://github.com/e-ucm/rage-analytics/wiki/Front-end-Overview) module.
 
-![image](https://cloud.githubusercontent.com/assets/5658058/21310501/ef834f84-c5e2-11e6-8809-6ebacd2044d2.png)
+<img src="https://cloud.githubusercontent.com/assets/5658058/21310501/ef834f84-c5e2-11e6-8809-6ebacd2044d2.png" width="300">
 
 **Figure 1**.: RAGE Analytics Frontend interface with sign-in with SAML option available.
 
