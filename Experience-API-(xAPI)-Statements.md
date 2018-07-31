@@ -8,7 +8,7 @@ The statements can also have additional fields such as the result of the activit
 
 For instance, Figure 1 depicts an xAPI statement representing that the example learner (_actor_) has answered (_verb_) the example activity (_object_) with successful result and score 80.
 
-![xapi_trace](https://user-images.githubusercontent.com/19714314/37199728-6ae25a9e-237a-11e8-8340-4b696ac09351.png)
+<img src="https://user-images.githubusercontent.com/19714314/37199728-6ae25a9e-237a-11e8-8340-4b696ac09351.png" width="480">
 
 **Figure 1**: Example of Experience API (xAPI) statement.
 
@@ -16,6 +16,6 @@ Specifically for educational or serious games, a **Experience API Serious Games 
 
 Some of the most common events that can be traced are summarized on Figure 2, retrieved from the article [Integrating learning analytics  into a game authoring tool](http://www.e-ucm.es/drafts/e-UCM_draft_315.pdf).
 
-![table_traces](https://user-images.githubusercontent.com/19714314/37199738-6fb8c300-237a-11e8-9159-9f942a60cb0e.png)
+<img src="https://user-images.githubusercontent.com/19714314/37199738-6fb8c300-237a-11e8-9159-9f942a60cb0e.png" width="480">
 
 **Figure 2**: summary of some events that can be traced using the trackers, their causes and xAPI fields.
