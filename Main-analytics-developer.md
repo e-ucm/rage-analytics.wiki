@@ -8,7 +8,7 @@ All the data tracked from games is stored for its later analysis. The analyzed i
 
 With the analyzed information, different visualizations will be shown. You can [select one of the default visualizations](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#select-visualizations) or [create your own visualizations](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#how-to-create-your-own-visualizations). For instance, the following visualization shows the progress of different players in three game levels:
 
-![](https://cloud.githubusercontent.com/assets/19714314/23369615/4492291c-fd12-11e6-8d5c-28d8ad629b15.png)
+<img src="https://cloud.githubusercontent.com/assets/19714314/23369615/4492291c-fd12-11e6-8d5c-28d8ad629b15.png" width="300">
 
 **Figure 1.**: Analytics developers can select some of default visualizations showing information such as showing progress of players.
 
