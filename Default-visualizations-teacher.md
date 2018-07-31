@@ -11,7 +11,7 @@ The `teacher` has the following set of default visualizations:
 * Total number of sessions registered.
 * Bar chart showing for each user the number of correct and incorrect alternatives selected in multiple-choice questions.
 
-![teacher1](https://user-images.githubusercontent.com/19714314/29449126-d306d242-83f9-11e7-886c-fdf000c3797b.PNG)
+<img src="https://user-images.githubusercontent.com/19714314/29449126-d306d242-83f9-11e7-886c-fdf000c3797b.PNG" width="480">
 
 **Figure 1**.: default visualizations for teacher include: videos seen and skipped by players; progress of players over time; total number of sessions; and correct and incorrect alternatives selected by each player in multiple-choice questions.
 
@@ -20,14 +20,14 @@ The `teacher` has the following set of default visualizations:
 * Bar chart showing the score achieved by players in the different completables.
 * Pie chart showing the games completed.
 
-![teacher2](https://user-images.githubusercontent.com/19714314/29449125-d305e120-83f9-11e7-9179-04da147278a2.PNG)
+<img src="https://user-images.githubusercontent.com/19714314/29449125-d305e120-83f9-11e7-9179-04da147278a2.PNG" width="480">
 
 **Figure 2**.: default visualizations for teacher include: correct and incorrect alternatives selected in multiple-choice questions; maximum, minimum and mean times of completion of each completable; score achieved by players in completables; and number of games completed.
 
 * Bar chart showing for each player the progress achieved in the different completables of the game as well as in the total game.
 * Bar chart showing the alternatives selected in each multiple-choice question.
 
-![teacher3](https://user-images.githubusercontent.com/19714314/29449124-d305d176-83f9-11e7-9670-dfcddd887adc.PNG)
+<img src="https://user-images.githubusercontent.com/19714314/29449124-d305d176-83f9-11e7-9670-dfcddd887adc.PNG" width="480">
 
 **Figure 3**.: default visualizations for teacher include: progress of players in completables and game; and alternatives selected in multiple-choice questions.
 
