@@ -1,4 +1,4 @@
-The tracking code is provided when the `developer` registers a new game (via the [[front-end | Front end Overview]]) and is used to link a player with a given game version. We use the tracking code to identify the data stored in each collection. 
+The tracking code is provided when the `developer` registers a new game (via the [[front-end | Front end Overview]]) and is used to link a player with a given game version. We use the tracking code to identify the data stored in each collection. Both games and activities have their own tracking codes.
 
 To be able to correctly send data to the collector endpoint you must follow these steps:
 
