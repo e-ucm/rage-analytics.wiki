@@ -47,6 +47,7 @@ Complete information about the system can be found here.
     * [[Tracking code]]
     * [[Adding game links]]
     * [[Set up a class]]
+    * [[Groups and Groupings]]
     * [[Dashboards and visualizations]]
       * [[Default teacher dashboard | Default visualizations teacher]]
       * [[Default developer dashboard | Default visualizations developer]]
