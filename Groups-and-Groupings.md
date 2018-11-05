@@ -1,13 +1,15 @@
 # Contents
 
-* **[Introduction: Configuring your class participants](#class-participants)**
-* **[Class Groups](#groups)**
-* **[Class Groupings](#groupings)**
+* **[Introduction](#introduction)**
+* **[Creating Class Groups](#creating-class-groups)**
+* **[Creating Class Groupings](#creating-class-groupings)**
 * **[Using Groups and Groupings in an activity](#Groups-and-Groupings-in-an-activity)**
 
-## Class participants
+## Introduction
 
-**Groups** and **Groupings**, as aggregation of students, can be created and configured within a class. For this purpose, `teachers` have to access the class in which they want to create groups or groupings.
+Groups and Groupings are different aggregations of students that can be created and configured within a class. The goal is that `teachers` can create **Groups** of students, to later assign specific activities to each group if desired. **Groupings** are aggregations of Groups, so `teachers` can assign an activity to several groups directly (that is, a Grouping).
+
+To create groups and groupings, `teachers` have to access the class in which they want to create groups or groupings.
 
 <img src="https://user-images.githubusercontent.com/19714314/47998797-cff52800-e100-11e8-8fc7-5d67c5e4f802.png" width="680">
 
@@ -25,7 +27,7 @@ This option will open a new screen that allows to add teachers, assistants, stud
 
 **Figure 3**.: Screen to configure class participants.
 
-## Groups
+## Creating Class Groups
 
 `Teachers` can add a new group by typing the name of the group in the text area and clicking on the '+' button.
 
@@ -57,7 +59,7 @@ If you go back to the class view, you can see that you are using groups in the l
 
 **Figure 8**.: List of current participants in the class with notification that class is using the selected groups.
 
-## Groupings
+## Creating Class Groupings
 
 `Teachers` can add a new grouping by typing the name of the grouping in the text area and clicking on the '+' button.
 
@@ -91,11 +93,17 @@ If you go back to the class view, you can see that you are using groupings in th
 
 ## Groups and Groupings in an activity
 
-The groups and groupings created for a class are available for every activity within the class. If `teachers` go to the activity main view, and to the _Participants_ tab, they can see the groups or groupings used.
+The groups and groupings created for a class are available to be used for every activity within the class. This way, `teachers` can assign activities to specific groups or groupings, as desired.
+
+To assign groups or groupings to an activity, `teachers` need to go to the activity main view and to the _Participants_ tab.
+
+In this tab, `teachers` can select, for instance, to assign the activity to some groups. This way, the activity will only be available for the students who belong to the groups used in the activity.
 
 <img src="https://user-images.githubusercontent.com/19714314/47998820-d97e9000-e100-11e8-8cb0-76c0c969e19f.png" width="680">
 
 **Figure 14**.: Participants tab in Activity view using groups.
+
+`Teachers` can also use groupings and assign the activity to some groupings. This way, the activity will only be available for the students who belong to the groupings used in the activity (that is, students who belong to groups which in turn belong to groupings used in the activity).
 
 <img src="https://user-images.githubusercontent.com/19714314/47998821-d97e9000-e100-11e8-8d7e-5ee94b1c6c69.png" width="680">
 
