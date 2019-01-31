@@ -1,3 +1,12 @@
+![Figure 1 the goal](https://user-images.githubusercontent.com/5658058/52060298-32c55680-256c-11e9-9f21-ec886a633a14.png)
+
+Figure 1. Example of our system interpreting multiple formats from different sources.
+
+
+
+The goal is to have a system that can parse multiple files from different sources and be able to interpret the different formats in order to be analysed by our system. Currently we have implemented the CSV and Kahoot "results.xlsx" formats.
+
+
 # CSV trace files
 
 Offline Activities form a new set of educational activities designed to be conducted and tracked offline. The data of the offline activity is uploaded to the Analytics Server by the teacher through the Analytics Frontend. 
