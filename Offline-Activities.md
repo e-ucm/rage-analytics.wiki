@@ -1,4 +1,4 @@
-# Offline Activities
+# CSV trace files
 
 Offline Activities form a new set of educational activities designed to be conducted and tracked offline. The data of the offline activity is uploaded to the Analytics Server by the teacher through the Analytics Frontend. 
 
@@ -45,3 +45,42 @@ The available visualizations that will display information regarding Offline Act
 ![Figure 3. Table displaying the uploaded CSV files](https://user-images.githubusercontent.com/5658058/52058342-85504400-2567-11e9-8f67-0075419a7a2e.png)
 
 Figure 3. UI displaying the file selector to upload a file and the previously uploaded CSV trace files.
+
+
+# Kahoot trace files
+
+If you have used Kahoot, you already know that the system has an "export results" functionality by giving the teacher the possibility of downloading all the results of a Kahoot session in a file, usually names "results.xlsx".
+
+We have implemented in our system a parser from the Kahoot results file to traces that can be interpreted by our analytics server, therefore, you can directly upload your Kahoot file in our system. In order to upload the file, you must select the Kahoot exported results file (usually named results.xlsx) and chose "Upload Kahoot trace file" in our system. A list of uploaded Kahoot files will be displayed in our system (see Figure 4 below).
+
+
+![Kahoot uploaded files](https://user-images.githubusercontent.com/5658058/52059098-33102280-2569-11e9-980a-9f99d01d5c4b.jpg)
+
+Figure 4. Kahoot "results.xlsx" files uploaded to an Activity.
+
+
+When uploaded in our system the Kahoot results file will be interpreted and parsed to a CSV trace format. The default format of a Kahoot results file is the following (see File 1)
+
+
+[results.xlsx](https://github.com/RotaruDan/rage-analytics/files/2817519/results.xlsx)
+
+File 1. Kahoot "results.xlsx" file with the example of an activity of two players answering three questions.
+
+
+The algorithm parsing the Kahoot file can be found here: [Backend Kahoot To CSV](https://github.com/e-ucm/rage-analytics-backend/blob/master/lib/offlinetraces.js#L100).
+
+
+Given the Kahoot "results.xlsx" traces file presented above, the resulting CSV traces from the file, by applying the described algorithm are the following:
+
+
+```
+[ 'nick1[asd11],1548944122449,selected,alternative,La primera pregunta,success,true,response,La respuesta 1 (correct),score,978',
+  'nick2[asdasd2],1548944152449,selected,alternative,La primera pregunta,success,false,response,La respuesta 2,score,0',
+  'nick1[asd11],1548944182449,selected,alternative,La pregunta 2,success,false,response,La respueta 2.2,score,978',
+  'nick2[asdasd2],1548944211449,selected,alternative,La pregunta 2,success,false,response,La respuesta 2.3,score,0',
+  'nick1[asd11],1548944212449,selected,alternative,Question3 avocado!,success,false,response,q3 answer2,score,978',
+  'nick2[asdasd2],1548944227449,selected,alternative,Question3 avocado!,success,true,response,q3 answer3,score,968' ]
+```
+
+
+Note that the algorithm exports an ARRAY of CSV STRINGS, one per each new trace, with a specific order (as it can bee seen in the algorithm) that can be used and interpreted by our system in order to be converted to valid a xAPI-seriousgames format.
