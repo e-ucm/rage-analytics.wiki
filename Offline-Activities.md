@@ -13,16 +13,16 @@ Offline Activities form a new set of educational activities designed to be condu
 
 The uploaded data is packed in a single file that collects the data in CSV format (comma separated values) of all the interactions of all the students that occurred during the offline activity. 
 
-The content of the data file is a simplified version of the xAPI-SG tracking model, containing only Alternative and Completable events. GameObject and Accessible events are not supported in offline activities because we want to give support only to the core events of the xAPI serious games model in order to simplify the creation of the data file (see Figure 1).
+The content of the data file is a simplified version of the xAPI-SG tracking model, containing only Alternative and Completable events. GameObject and Accessible events are not supported in offline activities because we want to give support only to the core events of the xAPI serious games model in order to simplify the creation of the data file (see Figure 2).
 
 
-![Figure 1. Diagram of the flow of uploading activities](https://user-images.githubusercontent.com/5658058/52058344-85e8da80-2567-11e9-91a7-7c112ca6a7f1.png)
+![Figure 2. Diagram of the flow of uploading activities](https://user-images.githubusercontent.com/5658058/52058344-85e8da80-2567-11e9-91a7-7c112ca6a7f1.png)
 
-Figure 1. The lifecycle of the Offline Analytics from the data file uploaded to the server to the teacher dashboard.
+Figure 2. The lifecycle of the Offline Analytics from the data file uploaded to the server to the teacher dashboard.
 
 
 
-The data file is formatted as a csv file with interactions about Alternative and Completable events. The first column is the username of the user that performed the interaction. The following columns are the same columns in the same order provided by the Tracker when saving data locally in CSV format, typically starting by the timestamp, event (xAPI-SG verb), target (xAPI-SG object) and additional identifiers and extensions (see Figure 2).
+The data file is formatted as a csv file with interactions about Alternative and Completable events. The first column is the username of the user that performed the interaction. The following columns are the same columns in the same order provided by the Tracker when saving data locally in CSV format, typically starting by the timestamp, event (xAPI-SG verb), target (xAPI-SG object) and additional identifiers and extensions (see Figure 3).
 
 
 ```
@@ -44,28 +44,28 @@ BBBB,1523618957623,selected,question,capitalportugal,success,true,response,lisbo
 
 ```
 
-Figure 2. Data file in CSV format.
+Figure 3. Data file in CSV format.
 
 
 
 The available visualizations that will display information regarding Offline Activities in the teacher dashboard are the available visualizations for the Alternative and Completable events: _Alternative Selected Correct Incorrect Per Question Id, Completable Completed Times, Total Session Players, Videos Seen Skipped, Completables Average Progress Over Time, Games Started Completed, Max Completable Scores Per Player, All Game Progress Per Player (Max Progress), Alternative Selected Question Counter Per Target Ids, Alternative Selected Correct Incorrect, and the Time Picker_ to select the time window segmentation of the dashboard. The teacher will be able to see what trace-files has been uploaded
 
 
-![Figure 3. Table displaying the uploaded CSV files](https://user-images.githubusercontent.com/5658058/52058342-85504400-2567-11e9-8f67-0075419a7a2e.png)
+![Figure 4. Table displaying the uploaded CSV files](https://user-images.githubusercontent.com/5658058/52058342-85504400-2567-11e9-8f67-0075419a7a2e.png)
 
-Figure 3. UI displaying the file selector to upload a file and the previously uploaded CSV trace files.
+Figure 4. UI displaying the file selector to upload a file and the previously uploaded CSV trace files.
 
 
 # Kahoot trace files
 
 If you have used Kahoot, you already know that the system has an "export results" functionality by giving the teacher the possibility of downloading all the results of a Kahoot session in a file, usually names "results.xlsx".
 
-We have implemented in our system a parser from the Kahoot results file to traces that can be interpreted by our analytics server, therefore, you can directly upload your Kahoot file in our system. In order to upload the file, you must select the Kahoot exported results file (usually named results.xlsx) and chose "Upload Kahoot trace file" in our system. A list of uploaded Kahoot files will be displayed in our system (see Figure 4 below).
+We have implemented in our system a parser from the Kahoot results file to traces that can be interpreted by our analytics server, therefore, you can directly upload your Kahoot file in our system. In order to upload the file, you must select the Kahoot exported results file (usually named results.xlsx) and chose "Upload Kahoot trace file" in our system. A list of uploaded Kahoot files will be displayed in our system (see Figure 5 below).
 
 
 ![Kahoot uploaded files](https://user-images.githubusercontent.com/5658058/52059098-33102280-2569-11e9-980a-9f99d01d5c4b.jpg)
 
-Figure 4. Kahoot "results.xlsx" files uploaded to an Activity.
+Figure 5. Kahoot "results.xlsx" files uploaded to an Activity.
 
 
 When uploaded in our system the Kahoot results file will be interpreted and parsed to a CSV trace format. The default format of a Kahoot results file is the following (see File 1)
@@ -91,5 +91,6 @@ Given the Kahoot "results.xlsx" traces file presented above, the resulting CSV t
   'nick2[asdasd2],1548944227449,selected,alternative,Question3 avocado!,success,true,response,q3 answer3,score,968' ]
 ```
 
+Figure 6. Example of Kahoot "results.xlsx" to CSV trace format.
 
 Note that the algorithm exports an ARRAY of CSV STRINGS, one per each new trace, with a specific order (as it can bee seen in the algorithm) that can be used and interpreted by our system in order to be converted to valid a xAPI-seriousgames format.
