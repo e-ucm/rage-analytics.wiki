@@ -30,6 +30,7 @@
       * [3.Real-time, from Kafka to Elasticsearch](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#step-3---real-time-from-kafka-to-elasticsearch)
     * [[Default real-time analysis | Default realtime analysis]]
     * [[Default Aggregation Analysis (Roll-up Algorithm)]]
+    * [[Beaconing Bundle Analysis]]
     * [[Alerts and warnings]]
     * [[Detailed Overview of the Rage Analytics Realtime]]
     * [[High Level Overview of the Rage Analytics Realtime]]
