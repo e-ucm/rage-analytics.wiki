@@ -139,7 +139,7 @@ The calculation of an average is done with (x1 + x2 + ... + xn) / n. This means 
 The result JSON produced by the Performance analysis is stored in an ElasticSearch index names "beaconing-overall-performance" and has the following format:
 
 
-````json
+```json
 {"2018": {
 		"students":[
 			{ "student": "student1", "score": "score1", "n": "n_scores1" },
@@ -158,7 +158,6 @@ The result JSON produced by the Performance analysis is stored in an ElasticSear
 		}
 	},
 "2019": {"..."}}
-
 ```
 
 
@@ -171,7 +170,14 @@ For all displays it will be used BY STUDENT:
 Apart from that and in general, it will be kept:
 1. List of ALL the complete ones and their average time.
 
+
+![](https://user-images.githubusercontent.com/5658058/52081271-16d8a980-259a-11e9-8872-eb8c2d46f5d8.jpg)
+
+
 ### Visualisation 1
+
+The minimum, average and maximum of every normalized score we find in the analysis (from 0 to 1). This average is created from student’s data and not related to your groups or all the students. 
+
 
 1. When a score is received:
     1. If it is less than the minimum: We overwrite
@@ -185,6 +191,8 @@ Apart from that and in general, it will be kept:
 
 ### Visualisation 2
 
+Student’s average time for completing all his activities compared to mean time of completion in those same activities. In a scale from 0 to n seconds, it’ll be displayed in a column your average time you took to complete all your tasks. Also there’s going to be displayed in another column, for the same completables, the average of time for all those activities, so the teacher can quickly see if the students is lasting too much in completing all his tasks.
+
 1. When a Completable is received:
     1. We save/substitute the time in our list of completeables
 2. We asked Elastic for the average time of that complete and we replaced it in the general list of completeables.
@@ -196,6 +204,9 @@ Apart from that and in general, it will be kept:
 
 ### Visualisation 3
 
+Circle diagram that represents the 100% of the answers, divided by the correct ones (green) and the incorrect ones (red). This is an aggregation of all the alternatives including: questions in minigames, incorrect alternatives during conversations with NPCs, or incorrect paths chosen in location-based games. It provides a general view of correct actions taken / mistakes made by the student. It could also be displayed as a bar chart with two bars that increase with the values or correct or incorrect options respectively.
+
+
 1. When an alternative is received:
     1. If correct: correct++
     2. If incorrect: incorrect++
@@ -205,8 +216,16 @@ Apart from that and in general, it will be kept:
 
 ### Visualisation 4
 
+Progress bar displaying your average progress in all of your active lesson plans. For all of your active lesson plans, an average of their progress is going to be displayed.
+
+
 1. When a progressed LPG is received:
     1. We check that it is from the root of the GLP and if so we continue
 2. We look in the list of active GLPs if our progress is found, if so we substitute
 3. After this we calculate the average of the progress with the values of the list
 4. We save: { progress: progress }
+
+
+### Overall data generation analysis
+To free up processing load from the analytics backend, we’ve decided to create an analysis that aggregates the values from the traces. This analysis will have the minimum for the analytics demo, aggregating just the alternatives and storing the analysis results in an ElasticSearch index called beaconing-overall with a document for each student.
+
