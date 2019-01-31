@@ -43,6 +43,7 @@
     * [[Adding game links]]
     * [[Set up a class]]
     * [[Groups and Groupings]]
+    * [[Offline Activities]]
     * [[Dashboards and visualizations]]
       * [[Default teacher dashboard | Default visualizations teacher]]
       * [[Default developer dashboard | Default visualizations developer]]
