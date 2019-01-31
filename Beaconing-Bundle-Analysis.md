@@ -136,26 +136,77 @@ String input = "20130507"; String format = "yyyyyMMdd"; SimpleDateFormat df = ne
 The calculation of an average is done with (x1 + x2 + ... + xn) / n. This means that each value contributes to the mean x/n . Ergo we need to save n = number of scores received. If we save the mean (AVG), we can say that AVG' = (AVG*n)/(n+1) + (x)/(n+1)
 
 
+The result JSON produced by the Performance analysis is stored in an ElasticSearch index names "beaconing-overall-performance" and has the following format:
+
+
 ````json
 {"2018": {
-		"students:[
-			{ student: student1, score: score1, n: n_scores1 },
-			{ student: student2, score: score2, n: n_scores2 },
-			{ student: student3, score: score3, n: n_scores3 }
+		"students":[
+			{ "student": "student1", "score": "score1", "n": "n_scores1" },
+			{ "student": "student2", "score": "score2", "n": "n_scores2" },
+			{ "student": "student3", "score": "score3", "n": "n_scores3" }
 		],
-		"weeks:
-			0: { "students":[...] },
-			2: { "students":[...] },
-			...
-			52: { "students":[...] }
+		"weeks": {
+			"0": { "students":["..."] },
+			"2": { "students":["..."] },			
+			"52": { "students":["..."] }
 		},
-		"months":{
-			0: { "students":[...] },
-			2: { "students":[...] },
-			...
-			11: { "students":[...] }
+		"months": {
+			"0": { "students":["..."] },
+			"2": { "students":["..."] },			
+			"11": { "students":["..."] }
 		}
 	},
-"2019": {...}}
+"2019": {"..."}}
 
 ```
+
+
+## Overall Analysis
+
+
+For all displays it will be used BY STUDENT:
+1. List of GLPs assigned to you. This list will be updated each time you receive a Progressed from a GLP and will contain [GLP_ID, progress].
+2. List of the completebles that you have completed saving: [Completable, Time]
+Apart from that and in general, it will be kept:
+1. List of ALL the complete ones and their average time.
+
+### Visualisation 1
+
+1. When a score is received:
+    1. If it is less than the minimum: We overwrite
+    2.If greater than maximum: Overwrite
+2. For the media:
+    1. The calculation of an average is done with (x1 + x2 + ... + xn) / n.
+    2. This means that each value contributes to the mean x/n
+    3. Ergo we need to save n = number of scores received.
+    4. If we save the mean (AVG), we can say that  AVG' = (AVG*n)/(n+1) + (x)/(n+1)
+3. Save: { min: min, max: max, avg: (avg*n)/(n+1) + (x)/(n+1) }.
+
+### Visualisation 2
+
+1. When a Completable is received:
+    1. We save/substitute the time in our list of completeables
+2. We asked Elastic for the average time of that complete and we replaced it in the general list of completeables.
+3. For each completeable of MY list:
+    1. I add it to a value called total_mine
+    2. Get the AVG value from the general list and add it to total_avg
+    3. I do total++
+4. Finally I save: { times: { mine: total_mine/total, avg: total_avg/total } } }
+
+### Visualisation 3
+
+1. When an alternative is received:
+    1. If correct: correct++
+    2. If incorrect: incorrect++
+2. For the list of responses made:
+    1. An object is generated with the following information: timestamp, GLPG, Minigame, Question, Answer, Success
+3. Save: { correct: correct, incorrect: incorrect, answers: [ {object} ] }
+
+### Visualisation 4
+
+1. When a progressed LPG is received:
+    1. We check that it is from the root of the GLP and if so we continue
+2. We look in the list of active GLPs if our progress is found, if so we substitute
+3. After this we calculate the average of the progress with the values of the list
+4. We save: { progress: progress }
