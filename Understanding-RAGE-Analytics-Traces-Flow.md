@@ -87,31 +87,34 @@ An example of the resulting simplified JSON document is the following:
 
 ```javascript
 {
+    "statement": {"the original xAPI statement"}.
     // Useful information for aggregation analysis, if needed
-    "versionId": "123213...",
-    "gameplayId": "1122233...",
+    "out": {
+        "versionId": "123213...",
+        "gameplayId": "1122233...",
 
-    // Actor.name
-    "name": "wild-grey-fox",
+        // Actor.name
+        "name": "wild-grey-fox",
 
-    // Verb.id
-    "event": "preferred",
-    // Object.id
-    "target": "Menu_Start",
-    // Object.definition.type
-    "type": "Alternative",
-    // Result.response
-    "response": "Tutorial Mode",
+        // Verb.id
+        "event": "preferred",
+        // Object.id
+        "target": "Menu_Start",
+        // Object.definition.type
+        "type": "Alternative",
+        // Result.response
+        "response": "Tutorial Mode",
 
-    // Result.extensions parsing
-    "ext" : {
-        "performanceAnalysis": 0.7,
-        "hasInventory": false,
-        "previousResponse": "Job completed!"
-    },
+        // Result.extensions parsing
+        "ext" : {
+            "performanceAnalysis": 0.7,
+            "hasInventory": false,
+            "previousResponse": "Job completed!"
+        },
 
-    // Timestamp field used by the visualizations
-    "timestamp": "2016-12-31T13:05:12Z"
+        // Timestamp field used by the visualizations
+        "timestamp": "2016-12-31T13:05:12Z"
+    }
 }
 ``` 
 
@@ -359,6 +362,8 @@ Considering the previous example, the final structure of the simple JSON documen
 
 ```javascript
 {
+"out":
+    {
     // Fields comming from Kiaban, created in RAGE Analytics Back-end (step 2) 
     "versionId": "123213...",
     "gameplayId": "1122233...",
@@ -380,6 +385,7 @@ Considering the previous example, the final structure of the simple JSON documen
     "event_hashCode": 12323,
     "target_hashCode": 12324,
     "type_hashCode": 12325    
+    }
 }
 ``` 
 
