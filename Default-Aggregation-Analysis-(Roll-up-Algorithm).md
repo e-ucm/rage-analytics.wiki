@@ -1,17 +1,16 @@
 # Roll-up Algorithm
 
-Let's imagine we have the following tree:
-
+Aggregation Analysis allows to have a multi-level structure of activities where information is passed from children to parent nodes. Let's imagine we have the following tree:
 
 ![](https://user-images.githubusercontent.com/5658058/52060299-32c55680-256c-11e9-8baa-b02a4f7ccaa1.png)
 
+**Figure 1**.: Example tree structure with one root (parent) and two children activities.
 
 Let’s imagine that we want the following expression:
 
 ```
 Root[‘result_math’] = Child1[‘result_Fourrier’] * 0,7 + Child2[‘result_derivatives’] * 0,3
 ```
-
 
 Our meta-data model would be composed by following JSON:
 
@@ -79,9 +78,9 @@ Every time a trace is received by a node (e.g. “Root”):
 
 The following diagram displays the Multi-Level-Analysis (MLA).
 
-
 ![](https://user-images.githubusercontent.com/5658058/52060297-32c55680-256c-11e9-9a5a-32dc3837e325.png)
 
+**Figure 2**.: Multi-Level-Analysis diagram.
 
 When the metadata-information regarding an aggregation analysis changes, a new event is triggered in the system to re-queue all the traces that have been sent to the analysis, so that the Real-Time analysis starts computing all the results again, but this time considering the changes.
 
