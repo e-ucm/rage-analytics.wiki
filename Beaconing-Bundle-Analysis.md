@@ -1,17 +1,24 @@
-# Beaconing Bundle Combines 3 different Analysis
+# Contents
 
+* **[Introduction](#introduction)**
+* **BEACONING Bundle Analysis**
+   * **[GLP Analysis](#glp-analysis)**
+   * **[Performance Analysis](#performance-analysis)**
+   * **[Overall Analysis](#overall-analysis)**
 
-This is a bundle of three other mayor analysis described below: GLP Analysis, Performance Analysis and Overall Analysis.
+## Introduction
 
-The Beaconing Bundle Analysis in combination with the Default Analysis will provide the full functionality of the Rage-Analytics Realtime module
+**Beaconing Bundle** Combines 3 different Analysis. This analysis a bundle of three other mayor analysis described below: GLP Analysis, Performance Analysis and Overall Analysis.
+
+The Beaconing Bundle Analysis in combination with the [Default Analysis](https://github.com/e-ucm/rage-analytics/wiki/Default-realtime-analysis) will provide the full functionality of the Rage-Analytics Realtime module.
 
 ## GLP Analysis
 
 GLP Analysis takes care of the Analytics tree, managing the control of the traces that should be bubbled upwards the tree (from leafs to parents until they reach the root level) and some functionality additional related with completing leafs and progressing the parent nodes accordingly. The GLP Analysis performs the following analysis:
 
-1. Bubble traces upwards to the parent. When a trace is bubbles the fields _originalId_(the ID of the node where the first bubbling process started) and _childId_(the ID previous node that the trace came from) are set.
+1. Bubble traces upwards to the parent. When a trace is bubbles the fields _originalId_ (the ID of the node where the first bubbling process started) and _childId_ (the ID previous node that the trace came from) are set.
 2. Each time a node is COMPLETED, the parent node (if available) will progress accordingly (proportionally to the total nodes that have been completed divided by the total children count). When all the children of a node are completed, the node progresses to 100% and completes itself as well.
-3. Each time a COMPLETED trace with success = true is received on a leaf, the analysis checks whether the score of the trace full fills the "partialThresholds" requirements of the attached node in the tree. If it is fulfilled, then the "contributes" (with "competencies" and "learningObjectives") is added to the given player in the given node in the index "results-nodeId" and the global value is computed in the "results-rootId" as well.
+3. Each time a COMPLETED trace with _success = true_ is received on a leaf, the analysis checks whether the score of the trace full fills the "partialThresholds" requirements of the attached node in the tree. If it is fulfilled, then the "contributes" (with "competencies" and "learningObjectives") is added to the given player in the given node in the index "results-nodeId" and the global value is computed in the "results-rootId" as well.
 
 
 Let's imagine the following Tree (GLP) structure, where the "rootId" is "parent-31_01_2019_19_02_09". The root has a direct child called "middle-31_01_2019_19_02_09" and, finally, middle has two children called "1-31_01_2019_19_02_09" and "2-31_01_2019_19_02_09" respectively. The analytics information is stored in an Elasticsearch index called "analytics-rootId", in this case "analytics-parent-31_01_2019_19_02_09". The format of "partialThresholds" and "contributes" is the following:
@@ -227,5 +234,5 @@ Progress bar displaying your average progress in all of your active lesson plans
 
 
 ### Overall data generation analysis
-To free up processing load from the analytics backend, we’ve decided to create an analysis that aggregates the values from the traces. This analysis will have the minimum for the analytics demo, aggregating just the alternatives and storing the analysis results in an ElasticSearch index called beaconing-overall with a document for each student.
+To free up processing load from the analytics backend, we’ve decided to create an analysis that aggregates the values from the traces. This analysis will have the minimum for the analytics demo, aggregating just the alternatives and storing the analysis results in an ElasticSearch index called "beaconing-overall" with a document for each student.
 
