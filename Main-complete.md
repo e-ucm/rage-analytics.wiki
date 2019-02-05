@@ -17,6 +17,7 @@ Complete information about the system can be found here.
     * [[QuickStart | Quickstart]]
   * **[[Tracker]]**
     * [[Experience API (xAPI) Statements]]
+    * [[xAPI SG Profile]]
   * **[[A2 | A2 Overview]]**
     * [[Administration view | A2 Admin view]]
     * [[Applications | A2 Applications]]
@@ -28,12 +29,14 @@ Complete information about the system can be found here.
       * [[SAML]]
       * [[LTI]]
   * **[[Analytics Real-time | Real time Overview]]**
-    * [[Traces flow | Understanding RAGE Analytics traces flow]]
+    * [[Traces flow | Understanding RAGE Analytics Traces Flow]]
       * [General flow of data](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#general-flow-of-data)
       * [1.Tracker to collector](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#step-1---tracker-to-collector)
-      * [2.Collector to real-time](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#step-2---collector-to-realtime)
-      * [3.Real-time, from Kafka to Elasticsearch](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#step-3---realtime-from-kafka-to-elasticsearch)
+      * [2.Collector to real-time](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#step-2---collector-to-real-time)
+      * [3.Real-time, from Kafka to Elasticsearch](https://github.com/e-ucm/rage-analytics/wiki/Understanding-RAGE-Analytics-Traces-Flow#step-3---real-time-from-kafka-to-elasticsearch)
     * [[Default real-time analysis | Default realtime analysis]]
+    * [[Default Aggregation Analysis (Roll-up Algorithm)]]
+    * [[Beaconing Bundle Analysis]]
     * [[Alerts and warnings]]
     * [[Detailed Overview of the Rage Analytics Realtime]]
     * [[High Level Overview of the Rage Analytics Realtime]]
@@ -48,9 +51,11 @@ Complete information about the system can be found here.
     * [[Adding game links]]
     * [[Set up a class]]
     * [[Groups and Groupings]]
+    * [[Offline Activities]]
     * [[Dashboards and visualizations]]
       * [[Default teacher dashboard | Default visualizations teacher]]
       * [[Default developer dashboard | Default visualizations developer]]
+      * [[Default class dashboard]]
       * [[Thomas Kilmann visualizations]]
       * [[BEACONING teacher dashboard]]
     * [[OpenLRS Dashboards]]
