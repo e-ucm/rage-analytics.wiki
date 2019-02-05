@@ -243,16 +243,16 @@ For a full view at the code check out [RAGE Analytics Real-time KafkaSpoutBuilde
 
 Using the Storm Trident API we process the data to:
 
-1. Sanitize each pulled document for Kibana Visualizations. Persists into `sessionId` ElasticSearch index as it can bee seen in the value returned from the method [`getTracesIndex`](https://github.com/e-ucm/rage-analytics-realtime/blob/master/common/src/main/java/es/eucm/rage/realtime/utils/ESUtils.java#L65).
-2. Compute the real-time gameplay state for the Alerts and Warnings System. Persists into `results-sessionId` ElasticSearch index as it can bee seen in the value returned from the method [`getResultsIndex`](https://github.com/e-ucm/rage-analytics-realtime/blob/master/common/src/main/java/es/eucm/rage/realtime/utils/ESUtils.java#L54).
+1. Sanitize each pulled document for Kibana Visualizations. Persists into `sessionId` ElasticSearch index as it can be seen in the value returned from the method [`getTracesIndex`](https://github.com/e-ucm/rage-analytics-realtime/blob/master/common/src/main/java/es/eucm/rage/realtime/utils/ESUtils.java#L65).
+2. Compute the real-time gameplay state for the Alerts and Warnings System. Persists into `results-sessionId` ElasticSearch index as it can be seen in the value returned from the method [`getResultsIndex`](https://github.com/e-ucm/rage-analytics-realtime/blob/master/common/src/main/java/es/eucm/rage/realtime/utils/ESUtils.java#L54).
 
-After the real-time analysis computation the resulting data is persisted in two different ElasticSearch indices. These indices must be named with the values of `sessionId` and `results-sessionId`. `sessionId` is a unique identifier of the class session of gameplay. A session is considered a time frame on which students play the game (e.g. a two hours exam), it has a starting date and it can end, or remain open forever. During a session multiple students play a game. Their traces are collected and processed by the system (described above). The `sessionId` value is provided to the analysis by the [[RAGE Analytics Back-end | Back end overview]] and it can be easily accessed as a configuration constant, described above (Flux deployment).
+After the real-time analysis computation the resulting data is persisted in two different ElasticSearch indexes. These indexes must be named with the values of `sessionId` and `results-sessionId`. `sessionId` is a unique identifier of the class session of gameplay. A session is considered a time frame on which students play the game (e.g. a two hours exam), it has a starting date and it can end, or remain open forever. During a session multiple students play a game. Their traces are collected and processed by the system (described above). The `sessionId` value is provided to the analysis by the [[RAGE Analytics Back-end | Back end overview]] and it can be easily accessed as a configuration constant, described above (Flux deployment).
 
 Note that these two ElasticSearch indexes (`sessionId` and `results-sessionId`) are used later in the process and they must follow a defined structure.
 
 #### `sessionId` index 
 
-The `sessionId` index is used by the Kibana visualizations. This index has a document entry for each trace sent. For a correct display of Kibana visualizations each JSON document (a.k.a. trace) must have a `timestamp` field with a correctly formated `date` type (e.g. `"timestamp": "2016-12-31T13:05:12Z")` and the aditional data used by the Kibana Visualizations (e.g. score, progress, choice, etc). An example of this index format would be:
+The `sessionId` index is used by the Kibana visualizations. This index has a document entry for each trace sent. For a correct display of Kibana visualizations each JSON document (a.k.a. trace) must have a `timestamp` field with a correctly formated `date` type (e.g. `"timestamp": "2016-12-31T13:05:12Z")` and the additional data used by the Kibana Visualizations (e.g. score, progress, choice, etc). An example of this index format would be:
 
 ```javascript
 ...
