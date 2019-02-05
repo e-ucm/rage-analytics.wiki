@@ -24,16 +24,6 @@ Some [[alerts and warnings | Alerts and warnings]] can also be configured to be 
   * **[[Tracker]]**
     * [[Experience API (xAPI) Statements]]
     * [[xAPI SG Profile]]
-  * **[[A2 | A2 Overview]]**
-    * [[Administration view | A2 Admin view]]
-    * [[Applications | A2 Applications]]
-    * [[Roles | A2 Roles]]
-    * [[Architecture | A2 Architecture]]
-    * [[Proxy | A2 Proxy]]
-    * [[JSON Web Token]]
-    * [[Login Plugins]]
-      * [[SAML]]
-      * [[LTI]]
   * **[[Analytics Real-time | Real time Overview]]**
     * [[Alerts and warnings]]
   * **[[Analytics Front-end | Front end Overview]]**
