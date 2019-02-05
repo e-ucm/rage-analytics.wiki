@@ -24,6 +24,16 @@ Some [[alerts and warnings | Alerts and warnings]] can also be configured to be 
   * **[[Tracker]]**
     * [[Experience API (xAPI) Statements]]
     * [[xAPI SG Profile]]
+  * **[[A2 | A2 Overview]]**
+    * [[Administration view | A2 Admin view]]
+    * [[Applications | A2 Applications]]
+    * [[Roles | A2 Roles]]
+    * [[Architecture | A2 Architecture]]
+    * [[Proxy | A2 Proxy]]
+    * [[JSON Web Token]]
+    * [[Login Plugins]]
+      * [[SAML]]
+      * [[LTI]]
   * **[[Analytics Real-time | Real time Overview]]**
     * [[Alerts and warnings]]
   * **[[Analytics Front-end | Front end Overview]]**
@@ -33,9 +43,11 @@ Some [[alerts and warnings | Alerts and warnings]] can also be configured to be 
       * [3.Select visualizations](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#select-visualizations)
       * [4.Configure fields](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#configure-fields)
       * [5.Test the configuration](https://github.com/e-ucm/rage-analytics/wiki/Analysis-Configuration#test-the-configuration)
+    * [[Offline Activities]]
     * [[Dashboards and visualizations]]
       * [[Default teacher dashboard | Default visualizations teacher]]
       * [[Default developer dashboard | Default visualizations developer]]
+      * [[Default class dashboard]]
       * [[Thomas Kilmann visualizations]]
       * [[BEACONING teacher dashboard]]
     * [[OpenLRS Dashboards]]
