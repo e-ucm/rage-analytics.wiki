@@ -51,9 +51,12 @@ To generate traces from your game, you can integrate one of the available [track
     * [[Tracking code]]
     * [[Adding game links]]
     * [[Set up a class]]
+    * [[Groups and Groupings]]
+    * [[Offline Activities]]
     * [[Dashboards and visualizations]]
       * [[Default teacher dashboard | Default visualizations teacher]]
       * [[Default developer dashboard | Default visualizations developer]]
+      * [[Default class dashboard]]
       * [[Thomas Kilmann visualizations]]
       * [[BEACONING teacher dashboard]]
     * [[OpenLRS Dashboards]]
@@ -62,3 +65,4 @@ To generate traces from your game, you can integrate one of the available [track
     * [[Architecture Overview | Backend architecture overview]]
   * **[[Game Storage Server | Game storage server]]**
   * **[[ Upgrading RAGE Analytics]]**
+
