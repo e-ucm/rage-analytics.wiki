@@ -4,7 +4,7 @@ The default analysis expects to receive the data as **[Experience API (xAPI)](ht
 * **Verb**: the action performed.
 * **Object**: the target on which the action is performed.
 
-The statements can also have additional fields such as the result of the activity (including score, if the activity was successful or not) or the timestamp.
+The statements can also have additional fields such as the **result** of the activity (including score, if the activity was successful or not) or the **timestamp**.
 
 For instance, Figure 1 depicts an xAPI statement representing that the example learner (_actor_) has answered (_verb_) the example activity (_object_) with successful result and score 80.
 
@@ -12,7 +12,7 @@ For instance, Figure 1 depicts an xAPI statement representing that the example l
 
 **Figure 1**: Example of Experience API (xAPI) statement.
 
-Specifically for educational or serious games, a **Experience API Serious Games (xAPI-SG) Profile** has been developed. The profile can be accessed at: [xAPI-SG Profile](http://xapi.e-ucm.es/vocab/seriousgames). Further details about the xAPI-SG Profile can be found in this article: [Applying standards to systematize learning analytics in serious games](http://www.e-ucm.es/drafts/e-UCM_draft_297.pdf).
+Specifically for educational or serious games, a **[[Experience API Serious Games (xAPI-SG) Profile | xAPI SG Profile]]** has been developed. The complete profile can be accessed at: [xAPI-SG Profile](http://xapi.e-ucm.es/vocab/seriousgames). Further details about the xAPI-SG Profile can be found in this article: [Applying standards to systematize learning analytics in serious games](http://www.e-ucm.es/drafts/e-UCM_draft_297.pdf).
 
 Some of the most common events that can be traced are summarized on Figure 2, retrieved from the article [Integrating learning analytics  into a game authoring tool](http://www.e-ucm.es/drafts/e-UCM_draft_315.pdf).
 
