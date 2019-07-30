@@ -1,0 +1,3 @@
+**Simva** (aka Simple Validator, previously known as SurveyManager) is the evolution of a tool created to integrate and ease the task of validating serious games using pre-post surveys as a control point. **Simva** allows to create more complex studies with more variety of activities and different allocations.
+
+For more information, you can access the [Simva GitHub repository](https://github.com/e-ucm/simva) or check the [Simva Swagger API](https://app.swaggerhub.com/apis/Synpheros/Simva/1.0.0).
